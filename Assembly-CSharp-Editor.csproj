@@ -53,7 +53,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\TutorialInfo\Scripts\Editor\ReadmeEditor.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\RhythmJumpPlayValidation.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\PrototypeSceneBuilder.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\RhythmSmokeTest.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\RhythmSetup.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

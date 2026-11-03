@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 namespace Beatsprint {
+[DefaultExecutionOrder(-100)]
 public sealed class PrototypeRun : MonoBehaviour {
  public enum RunState { Countdown, Running, Dying, Won }
  [SerializeField] RunnerMotor player;
@@ -10,7 +11,8 @@ public sealed class PrototypeRun : MonoBehaviour {
  [SerializeField] float finishZ = 360, countdownSeconds = 5;
  public RunState State { get; private set; }
  public bool Paused { get; private set; }
- public bool IsRunning => State == RunState.Running && !Paused;
+ public BeatClock MusicClock => beat;
+ public bool IsRunning => State == RunState.Running && !Paused && beat && beat.IsPlaying;
  public int Attempt { get; private set; }
  public int Deaths { get; private set; }
  public int Novas { get; private set; }
@@ -27,19 +29,20 @@ public sealed class PrototypeRun : MonoBehaviour {
  }
  void Update() {
   var k=Keyboard.current;
-  if(k != null && k.escapeKey.wasPressedThisFrame) Paused=!Paused;
+  if(k != null && k.escapeKey.wasPressedThisFrame) SetPaused(!Paused);
   if(k != null && k.rKey.wasPressedThisFrame && State==RunState.Won) Restart();
   if(Paused) return;
-  if(State==RunState.Countdown) { Timer=Mathf.Max(0,Timer-Time.deltaTime); if(Timer<=0) { beat.ResetClock(); State=RunState.Running; } }
+  if(State==RunState.Countdown) { Timer=(float)beat.CountdownRemaining; if(beat.IsPlaying) State=RunState.Running; }
   else if(State==RunState.Dying) { Timer-=Time.deltaTime; if(Timer<=0) FreshAttempt(); }
  }
  void FreshAttempt() {
   Attempt++; Novas=0; Paused=false; Timer=countdownSeconds; State=RunState.Countdown;
-  beat.ResetClock(); player.ResetRunner(); follow.Snap();
+  beat.RestartFrom(0,countdownSeconds); player.ResetRunner(); follow.Snap();
   foreach(var n in pickups) if(n) n.gameObject.SetActive(true);
  }
  public void Restart() { if(State==RunState.Won) FreshAttempt(); }
- public void Die() { if(!IsRunning) return; Deaths++; State=RunState.Dying; Timer=.65f; player.ShowDeath(); }
+ public void Die() { if(!IsRunning) return; Deaths++; beat.Stop(BeatClock.MusicState.Restarting); State=RunState.Dying; Timer=.65f; player.ShowDeath(); }
  public void Collect() { if(IsRunning) Novas++; }
- public void Win() { if(IsRunning) State=RunState.Won; }
+ public void Win() { if(IsRunning) { State=RunState.Won; if(player) player.CancelJumpRequests(); beat.Stop(BeatClock.MusicState.Finished); } }
+ public void SetPaused(bool value) { if(Paused==value) return; Paused=value; if(!beat) return; if(value) { if(player) player.CancelJumpRequests(); beat.Pause(); } else beat.Resume(); }
 }}

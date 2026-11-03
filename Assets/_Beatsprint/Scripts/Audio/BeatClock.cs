@@ -1,12 +1,95 @@
+using System;
 using UnityEngine;
 namespace Beatsprint {
+// Existing component/GUID retained so the prototype and HUD keep their references.
+[DefaultExecutionOrder(-200)]
+[RequireComponent(typeof(AudioSource))]
 public sealed class BeatClock : MonoBehaviour {
- [SerializeField] PrototypeRun run;
- [SerializeField, Min(30)] float bpm=120;
- [SerializeField, Min(0)] float phaseOffsetSeconds;
- public float Elapsed { get; private set; }
- public float Pulse => Elapsed<phaseOffsetSeconds ? 0 : Mathf.Exp(-8*Mathf.Repeat((Elapsed-phaseOffsetSeconds)*bpm/60,1));
- public void Configure(PrototypeRun owner,float tempo,float offset) { run=owner; bpm=tempo; phaseOffsetSeconds=offset; }
- public void ResetClock() { Elapsed=0; }
- void Update() { if(run && run.IsRunning) Elapsed+=Time.deltaTime; }
+ public enum MusicState { Waiting, Countdown, Playing, Paused, Restarting, Finished }
+ [SerializeField] MusicTrackData track;
+ [SerializeField, Min(.05f)] float preparationSeconds = .2f;
+ // Legacy generator fallback. No reference back to PrototypeRun.
+ [SerializeField, Min(.001f)] float bpm = 134;
+ [SerializeField] float phaseOffsetSeconds;
+ AudioSource source;
+ double dspStart, songStart, frozenTime, pausedRemaining, activeBpm, activeOffset;
+ long nextBeat;
+ MusicState resumeState;
+ public event Action<long> Beat;
+ public MusicState State { get; private set; } = MusicState.Waiting;
+ public MusicTrackData Track => track;
+ public double Bpm => activeBpm > 0 ? activeBpm : track ? track.Bpm : bpm;
+ public double BeatDuration => 60.0 / Bpm;
+ public double Offset => activeBpm > 0 ? activeOffset : track ? track.BeatOffsetSeconds : phaseOffsetSeconds;
+ public double MusicTime => State == MusicState.Playing ? songStart + Math.Max(0, AudioSettings.dspTime - dspStart) : frozenTime;
+ public long BeatIndex => BeatGrid.Index(MusicTime, Bpm, Offset);
+ public double BeatPhase => BeatGrid.Phase(MusicTime, Bpm, Offset);
+ public float Elapsed => (float)MusicTime;
+ public float Pulse => State == MusicState.Playing && BeatIndex >= 0 ? (float)Math.Exp(-8 * BeatPhase) : 0;
+ public bool IsPlaying => State == MusicState.Playing;
+ public double CountdownRemaining => State == MusicState.Paused ? pausedRemaining : Math.Max(0, dspStart - AudioSettings.dspTime);
+ public void Configure(PrototypeRun owner, float tempo, float offset) { bpm = tempo; phaseOffsetSeconds = offset; }
+ public void SetTrack(MusicTrackData value) { track = value; }
+ void Awake() { PrepareSource(); }
+ void PrepareSource() {
+  if (!source) source = GetComponent<AudioSource>();
+  if (!source) source = gameObject.AddComponent<AudioSource>();
+  source.playOnAwake = false; source.loop = false; source.pitch = 1;
+  source.spatialBlend = 0; source.dopplerLevel = 0;
+ }
+ // startSeconds is an API seam for future checkpoints; no course position is changed here.
+ public void RestartFrom(double startSeconds, double countdownSeconds = 5) {
+  if (double.IsNaN(startSeconds) || double.IsInfinity(startSeconds) || startSeconds < 0)
+   throw new ArgumentOutOfRangeException(nameof(startSeconds));
+  if (double.IsNaN(countdownSeconds) || double.IsInfinity(countdownSeconds) || countdownSeconds < 0)
+   throw new ArgumentOutOfRangeException(nameof(countdownSeconds));
+  Stop(MusicState.Restarting);
+  if (track && !track.IsValid) throw new InvalidOperationException("BEATSPRINT: invalid music track BPM/offset.");
+  activeBpm = track ? track.Bpm : bpm;
+  activeOffset = track ? track.BeatOffsetSeconds : phaseOffsetSeconds;
+  if (!(activeBpm > 0) || double.IsInfinity(activeBpm)) throw new InvalidOperationException("BEATSPRINT: BPM must be finite and positive.");
+  source.clip = track ? track.Clip : null;
+  if (source.clip && startSeconds >= source.clip.length) throw new ArgumentOutOfRangeException(nameof(startSeconds), "Seek must precede clip end.");
+  songStart = frozenTime = startSeconds;
+  nextBeat = BeatGrid.FirstAtOrAfter(startSeconds, Bpm, Offset);
+  if (source.clip) source.clip.LoadAudioData();
+  Schedule(countdownSeconds);
+ }
+ double Preparation {
+  get {
+   AudioSettings.GetDSPBufferSize(out int size, out int count);
+   return Math.Max(preparationSeconds, (double)size * count / Math.Max(1, AudioSettings.outputSampleRate));
+  }
+ }
+ void Schedule(double delay) {
+  dspStart = AudioSettings.dspTime + Math.Max(Preparation, delay);
+  if (source.clip && songStart < source.clip.length) {
+   source.timeSamples = Math.Min(source.clip.samples - 1, (int)Math.Round(songStart * source.clip.frequency));
+   source.PlayScheduled(dspStart);
+  }
+  State = MusicState.Countdown;
+ }
+ void Update() {
+  if (State == MusicState.Countdown && AudioSettings.dspTime >= dspStart) State = MusicState.Playing;
+  if (State != MusicState.Playing) return;
+  long current = BeatIndex;
+  // Catch up missed frames, exactly once per index. Consumers receive the index,
+  // so visuals can use the current phase instead of flashing once per delayed beat.
+  while (nextBeat <= current && State == MusicState.Playing) { long index = nextBeat++; Beat?.Invoke(index); }
+ }
+ public void Pause() {
+  if (State != MusicState.Playing && State != MusicState.Countdown) return;
+  frozenTime = MusicTime; pausedRemaining = CountdownRemaining; resumeState = State;
+  source.Stop(); State = MusicState.Paused;
+ }
+ public void Resume() {
+  if (State != MusicState.Paused) return;
+  songStart = frozenTime;
+  Schedule(resumeState == MusicState.Countdown ? pausedRemaining : 0);
+ }
+ public void Stop(MusicState state = MusicState.Waiting) {
+  PrepareSource(); source.Stop(); State = state; frozenTime = songStart = 0; nextBeat = 0;
+ }
+ public void ResetClock() { Stop(); }
+ void OnDisable() { Stop(); }
 }}
