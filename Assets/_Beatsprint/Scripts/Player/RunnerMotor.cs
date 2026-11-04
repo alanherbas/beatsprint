@@ -4,6 +4,40 @@ namespace Beatsprint {
 [RequireComponent(typeof(CharacterController))]
 public sealed class RunnerMotor : MonoBehaviour {
  [SerializeField] PrototypeRun run;
+ [SerializeField] TrackRoute route;
+ [SerializeField, Min(.01f)] float facingDamping=.08f;
+ double routeDistance;
+ float lateralOffset;
+ Vector3 initialPosition;
+ Quaternion initialRotation;
+ bool spawnCaptured;
+ public TrackRoute Route => route;
+ public bool HasRoute => route;
+ public double RouteDistance => routeDistance;
+ public float RouteLength => route?route.Length:float.PositiveInfinity;
+ public bool ReachedRouteEnd => route && routeDistance>=route.Length-.001;
+ public int LaneIndex => lane;
+ public float LateralOffset => lateralOffset;
+ public bool MotionPaused => run && run.Paused;
+ public TrackFrame PathFrame => EvaluatePath(routeDistance);
+ public void SetRoute(TrackRoute value) { route=value; }
+ public bool ValidateTrack() {
+  if(!route) return true;
+  if(route.TryRebuild(out string error)) return true;
+  Debug.LogError(error,this); return false;
+ }
+ void CaptureSpawn() {
+  if(spawnCaptured) return;
+  initialPosition=transform.position;
+  initialRotation=Quaternion.Euler(0,transform.eulerAngles.y,0);
+  spawnCaptured=true;
+ }
+ TrackFrame EvaluatePath(double distance) {
+  if(route) return route.Evaluate(distance);
+  CaptureSpawn();
+  return new TrackFrame { Center=initialPosition+initialRotation*Vector3.forward*(float)distance,
+   Forward=initialRotation*Vector3.forward, Right=initialRotation*Vector3.right, Rotation=initialRotation };
+ }
  [SerializeField] Transform visual;
  [SerializeField] GameObject feedback;
  [SerializeField, Min(.1f)] float trotSpeed=6, sprintSpeed=10;
@@ -50,7 +84,7 @@ public sealed class RunnerMotor : MonoBehaviour {
  int lane;
  float laneTime=1, laneStart, verticalSpeed, feedbackTime;
  public void Configure(PrototypeRun owner,Transform model,GameObject flash) { run=owner; visual=model; feedback=flash; }
- void Awake() { controller=GetComponent<CharacterController>(); }
+ void Awake() { controller=GetComponent<CharacterController>(); CaptureSpawn(); }
  void OnValidate() {
   gravity=-Mathf.Max(1,Mathf.Abs(gravity)); sprintSpeed=Mathf.Max(trotSpeed,sprintSpeed);
   minimumJumpHeight=Mathf.Clamp(minimumJumpHeight,.1f,4);
@@ -69,7 +103,12 @@ public sealed class RunnerMotor : MonoBehaviour {
  void OnDisable() { CancelJumpRequests(); }
  public void ResetRunner() {
   if(!controller) controller=GetComponent<CharacterController>();
-  controller.enabled=false; transform.position=new Vector3(0,.05f,0); controller.enabled=true;
+  CaptureSpawn();
+  routeDistance=0; lateralOffset=0;
+  var start=EvaluatePath(0);
+  controller.enabled=false;
+  transform.SetPositionAndRotation(start.Center+(route?Vector3.up*.05f:Vector3.zero),start.Rotation);
+  controller.enabled=true;
   jumpGate.Reset(); flight.Land(); lastMusicTime=double.NaN; extendedJumpSection=false; flightUsesExtension=false;
   lane=0; laneTime=1; laneStart=0; verticalSpeed=0; feedbackTime=0;
   if(visual) { visual.gameObject.SetActive(true); visual.localRotation=Quaternion.identity; }
@@ -89,15 +128,17 @@ public sealed class RunnerMotor : MonoBehaviour {
   if(k!=null && laneTime>=1) {
    int direction=(k.dKey.wasPressedThisFrame?1:0)-(k.aKey.wasPressedThisFrame?1:0);
    int next=Mathf.Clamp(lane+direction,-1,1);
-   if(next!=lane) { laneStart=transform.position.x; lane=next; laneTime=0; }
+   if(next!=lane) { laneStart=lateralOffset; lane=next; laneTime=0; }
   }
   laneTime=Mathf.Min(1,laneTime+dt/laneChangeSeconds);
-  float x=Mathf.Lerp(laneStart,lane*laneWidth,Mathf.SmoothStep(0,1,laneTime));
+  float nextLateral=Mathf.Lerp(laneStart,lane*(route?route.LaneSpacing:laneWidth),Mathf.SmoothStep(0,1,laneTime));
   double now=run.MusicClock.MusicTime;
   bool held=k!=null && k.spaceKey.isPressed;
   float verticalMove=AdvanceJump(now,dt,held);
   float speed=k!=null && k.wKey.isPressed?sprintSpeed:trotSpeed;
-  var collisions=controller.Move(new Vector3(x-transform.position.x,verticalMove,speed*dt));
+  var collisions=MoveAlongPath(speed,dt,verticalMove,nextLateral);
+  var pathFrame=EvaluatePath(routeDistance);
+  transform.rotation=Quaternion.Slerp(transform.rotation,pathFrame.Rotation,1-Mathf.Exp(-dt/facingDamping));
   if((collisions & CollisionFlags.Above)!=0) { flight.HitCeiling(); verticalSpeed=Mathf.Min(0,verticalSpeed); }
   if((collisions & CollisionFlags.Below)!=0 && verticalSpeed<=0) { flight.Land(); verticalSpeed=-2; }
   // Contact is resolved BEFORE deciding whether this frame's beat can launch a jump.
@@ -105,7 +146,35 @@ public sealed class RunnerMotor : MonoBehaviour {
   if(run.IsRunning) TryStartJump(now,k,held);
   if(k!=null && k.sKey.wasPressedThisFrame && run.IsRunning) { feedbackTime=.12f; if(feedback) { feedback.SetActive(true); feedback.transform.localScale=Vector3.one*.8f; } }
   if(visual) visual.localRotation=Quaternion.Euler(Mathf.Sin(Time.time*speed*2)*3,0,0);
-  if(transform.position.y<-4) run.Die();
+  if(transform.position.y<EvaluatePath(routeDistance).Center.y-4) run.Die();
+ }
+ CollisionFlags MoveAlongPath(float speed,float dt,float verticalMove,float nextLateral) {
+  // Short chords keep the capsule on the curved surface even after a slow frame.
+  int steps=Mathf.Clamp(Mathf.CeilToInt((speed*dt+Mathf.Abs(nextLateral-lateralOffset))/.25f),1,256);
+  float startLateral=lateralOffset;
+  CollisionFlags flags=CollisionFlags.None;
+  for(int i=1;i<=steps;i++) {
+   float targetLateral=Mathf.Lerp(startLateral,nextLateral,(float)i/steps);
+   double oldDistance=routeDistance;
+   double proposed=route?route.Advance(routeDistance,speed*dt/steps,(lateralOffset+targetLateral)*.5f):routeDistance+speed*dt/steps;
+   var frame=EvaluatePath(proposed);
+   var target=frame.At(targetLateral);
+   var horizontal=target-transform.position; horizontal.y=0;
+   var before=transform.position;
+   var hit=controller.Move(horizontal+Vector3.up*(verticalMove/steps));
+   flags|=hit;
+   routeDistance=proposed; lateralOffset=targetLateral;
+   // Do not accumulate progress against a non-lethal wall.
+   if((hit & CollisionFlags.Sides)!=0 && horizontal.sqrMagnitude>.000001f) {
+    var actual=transform.position-before; actual.y=0;
+    float fraction=Mathf.Clamp01(Vector3.Dot(actual,horizontal)/horizontal.sqrMagnitude);
+    routeDistance=oldDistance+(proposed-oldDistance)*fraction;
+    var actualFrame=EvaluatePath(routeDistance);
+    lateralOffset=Vector3.Dot(transform.position-actualFrame.Center,actualFrame.Right);
+   }
+   if(!run.IsRunning) break;
+  }
+  return flags;
  }
  float AdvanceJump(double now,float dt,bool held) {
   double musicalDelta=double.IsNaN(lastMusicTime)?0:System.Math.Max(0,System.Math.Min(.1,now-lastMusicTime));

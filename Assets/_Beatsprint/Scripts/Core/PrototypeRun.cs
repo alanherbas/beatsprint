@@ -18,11 +18,12 @@ public sealed class PrototypeRun : MonoBehaviour {
  public int Novas { get; private set; }
  public int TotalNovas => pickups == null ? 0 : pickups.Length;
  public float Timer { get; private set; }
- public float Progress => player ? Mathf.Clamp01(player.transform.position.z / finishZ) : 0;
+ public float Progress => player ? Mathf.Clamp01((float)player.RouteDistance / (player.HasRoute?player.RouteLength:Mathf.Max(.01f,finishZ))) : 0;
  public float DeathFade => State == RunState.Dying ? Mathf.Clamp01(1 - Timer / .65f) : 0;
  public void Configure(RunnerMotor p, BeatClock b, FollowCamera c, NovaPickup[] n, float end) { player=p; beat=b; follow=c; pickups=n; finishZ=end; }
  void Start() {
   if (!player || !beat || !follow || pickups == null) { Debug.LogError("BEATSPRINT: incomplete run references.", this); enabled=false; return; }
+  if(!player.ValidateTrack()) { enabled=false; return; }
   Application.targetFrameRate=60;
   if (!Application.isEditor) Screen.SetResolution(1920,1080,FullScreenMode.FullScreenWindow);
   FreshAttempt();
@@ -32,6 +33,7 @@ public sealed class PrototypeRun : MonoBehaviour {
   if(k != null && k.escapeKey.wasPressedThisFrame) SetPaused(!Paused);
   if(k != null && k.rKey.wasPressedThisFrame && State==RunState.Won) Restart();
   if(Paused) return;
+  if(IsRunning && player.ReachedRouteEnd) Win();
   if(State==RunState.Countdown) { Timer=(float)beat.CountdownRemaining; if(beat.IsPlaying) State=RunState.Running; }
   else if(State==RunState.Dying) { Timer-=Time.deltaTime; if(Timer<=0) FreshAttempt(); }
  }
@@ -43,6 +45,6 @@ public sealed class PrototypeRun : MonoBehaviour {
  public void Restart() { if(State==RunState.Won) FreshAttempt(); }
  public void Die() { if(!IsRunning) return; Deaths++; beat.Stop(BeatClock.MusicState.Restarting); State=RunState.Dying; Timer=.65f; player.ShowDeath(); }
  public void Collect() { if(IsRunning) Novas++; }
- public void Win() { if(IsRunning) { State=RunState.Won; if(player) player.CancelJumpRequests(); beat.Stop(BeatClock.MusicState.Finished); } }
+ public void Win() { if(IsRunning && (!player.HasRoute || player.ReachedRouteEnd)) { State=RunState.Won; if(player) player.CancelJumpRequests(); beat.Stop(BeatClock.MusicState.Finished); } }
  public void SetPaused(bool value) { if(Paused==value) return; Paused=value; if(!beat) return; if(value) { if(player) player.CancelJumpRequests(); beat.Pause(); } else beat.Resume(); }
 }}

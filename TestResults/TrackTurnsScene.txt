@@ -1,0 +1,6 @@
+Recorded from the actual Unity setup/validation run in Logs/TrackTurnsSetup.log
+PASS: Configured without rebuilding managers, music, HUD, hazards or collectibles.
+Segments: 5; length: 397.6991; hazards: 21; NOVAS: 28; backup: Assets/_Beatsprint/Scenes/Backups/Prototype_01_PreTurns.unity
+PASS: Already configured (idempotent); authored values preserved.
+Segments: 5; length: 397.6991; hazards: 21; NOVAS: 28; backup: Assets/_Beatsprint/Scenes/Backups/Prototype_01_PreTurns.unity
+PASS: Editor scene references, one manager/clock, five joined pieces, hazard colliders outside turns, no missing scripts; 2388 actual Physics raycasts confirm floor under three lanes.

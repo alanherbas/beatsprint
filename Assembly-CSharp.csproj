@@ -60,12 +60,17 @@
     <Compile Include="Assets\_Beatsprint\Scripts\Core\PrototypeRun.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\UI\PrototypeHud.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatPulse.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackRoute.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\NovaPickup.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackSegment.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackPlacement.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatClock.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\FinishGate.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\Hazard.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackCurve.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatGrid.cs" />
+    <Compile Include="Assets\_Beatsprint\Tests\TrackTurnPlayDriver.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Data\MusicTrackData.cs" />
   </ItemGroup>
   <ItemGroup>

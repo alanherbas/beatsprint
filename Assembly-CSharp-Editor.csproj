@@ -53,10 +53,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\TutorialInfo\Scripts\Editor\ReadmeEditor.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\TrackTurnPlayValidation.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\RhythmJumpPlayValidation.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\PrototypeSceneBuilder.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\TrackTurnSetup.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\RhythmSmokeTest.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\TrackTurnValidation.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\RhythmSetup.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\TrackSurfaceBuilder.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

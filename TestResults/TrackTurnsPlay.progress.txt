@@ -1,0 +1,28 @@
+Started real Play Mode test. Existing hazards are disabled at runtime after one controlled collision; assets are not saved.
+PASS: actual hazard collision caused death and stopped music.
+PASS: retry countdown, route distance, centre lane and initial orientation restored.
+PASS: pause/resume preserves music and route state.
+Inject A at s=112.033337695524 lane=0
+Applied A held=True edge=True type=Manual frame=1363
+Observed input edge; current=True lane=-1
+Inject D at s=125.093423728645 lane=-1
+Applied D held=True edge=True type=Manual frame=1449
+Observed input edge; current=True lane=0
+Inject D at s=132.09128098674 lane=0
+Applied D held=True edge=True type=Manual frame=1492
+Observed input edge; current=True lane=1
+Inject A at s=143.065227509483 lane=1
+Applied A held=True edge=True type=Manual frame=1549
+Observed input edge; current=True lane=0
+Inject A at s=250.065347679898 lane=0
+Applied A held=True edge=True type=Manual frame=2191
+Observed input edge; current=True lane=-1
+Inject D at s=263.136902250116 lane=-1
+Applied D held=True edge=True type=Manual frame=2263
+Observed input edge; current=True lane=0
+Inject D at s=270.050253227289 lane=0
+Applied D held=True edge=True type=Manual frame=2303
+Observed input edge; current=True lane=1
+Inject A at s=286.159074320222 lane=1
+Applied A held=True edge=True type=Manual frame=2410
+Observed input edge; current=True lane=0
