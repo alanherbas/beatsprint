@@ -52,15 +52,26 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.0\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\_Beatsprint\Editor\StrictBeatOverdriveSetup.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Editor\ReadmeEditor.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\FlowTuningSetup.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\TrackTurnPlayValidation.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\RhythmJumpPlayValidation.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\VisualSystemSetup.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\VisualSystemValidation.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\PrototypeSceneBuilder.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\TrackTurnSetup.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\RhythmSmokeTest.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\TrackTurnValidation.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\VisualPlayValidation.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\VisualSystemAutomation.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\VisualGeometry.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\ReactiveSkyValidation.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\RhythmSetup.cs" />
     <Compile Include="Assets\_Beatsprint\Editor\TrackSurfaceBuilder.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\VisualPunchSetup.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\ReactiveSkySetup.cs" />
+    <Compile Include="Assets\_Beatsprint\Editor\QuarterBeatFlowSetup.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

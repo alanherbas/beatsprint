@@ -1,0 +1,2 @@
+PASS: single visual/sequence/music controller, Aero Pop assigned, URP HDR/bloom/sky, three lane surfaces retained, zero colliders in new decoration, legacy pulse disabled, shaders compile, no missing scripts.
+Decoration candidates: 22; hazards: 21; NOVAS: 28.

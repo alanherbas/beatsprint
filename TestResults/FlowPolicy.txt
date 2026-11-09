@@ -1,0 +1,1 @@
+PASS: 600 profiles at 90/134/180 BPM, two offsets; 0.36..0.5s normal flights, musical grid, 1.8m apex, gravity/fall limits, phase spread <= one eighth beat; slow-frame integration and custom safety fallback.

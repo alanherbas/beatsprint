@@ -1,0 +1,5 @@
+RUNNING isolated visual tempo tests (silent temporary track clones).
+PASS 90 BPM: nine beats (indices 0..8), single subscription after disable/re-enable; bounded envelope.
+PASS 134 BPM: nine beats (indices 0..8), single subscription after disable/re-enable; bounded envelope.
+PASS 180 BPM: nine beats (indices 0..8), single subscription after disable/re-enable; bounded envelope.
+PASS: 90/134/180 BPM; pause freezes pulse/palette; temporary test clips only, saved music asset untouched.

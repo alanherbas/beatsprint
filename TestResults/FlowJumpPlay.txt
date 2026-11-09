@@ -1,0 +1,5 @@
+Started isolated CharacterController/InputSystem test.
+PASS 90 BPM: 15 jumps / 10s; max observed hold interval=0.6827s; grounded starts, unique subdivisions, aligned landings, bounded height, release.
+PASS 134 BPM: 23 jumps / 10s; max observed hold interval=0.4480s; grounded starts, unique subdivisions, aligned landings, bounded height, release.
+PASS 180 BPM: 30 jumps / 10s; max observed hold interval=0.3413s; grounded starts, unique subdivisions, aligned landings, bounded height, release.
+PASS: selected-grid takeoffs and landings, one jump per beat preserving fractional phase while held at 90/134/180 BPM, single taps, release, minimum height, W/no-W same speed, pause, death, three-second countdown and rearm. Original scene restored.

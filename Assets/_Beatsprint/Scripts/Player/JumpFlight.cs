@@ -25,6 +25,15 @@ public sealed class JumpFlight {
   double step=beatDuration/Math.Max(1,subdivisions);
   return offset+Math.Ceiling((now+minimumAirTime-offset)/step-1e-9)*step;
  }
+ public static double StableLanding(double now,double beatDuration,double offset,int subdivisions,double preferred,double minimum,double maximum) {
+  double step=beatDuration/Math.Max(1,subdivisions);
+  double first=Math.Ceiling((now+minimum-offset)/step-1e-9);
+  double last=Math.Floor((now+Math.Max(minimum,maximum)-offset)/step+1e-9);
+  // If custom physical limits leave no valid grid slot, choose the first safe slot.
+  double nearest=Math.Round((now+preferred-offset)/step,MidpointRounding.AwayFromZero);
+  double slot=last<first?first:Math.Max(first,Math.Min(last,nearest));
+  return offset+slot*step;
+ }
  public static double RepeatLanding(double now,double beatDuration,double previousLanding,double minimumAirTime) {
   double beats=Math.Max(1,Math.Ceiling((now+minimumAirTime-previousLanding)/beatDuration-1e-9));
   return previousLanding+beats*beatDuration;

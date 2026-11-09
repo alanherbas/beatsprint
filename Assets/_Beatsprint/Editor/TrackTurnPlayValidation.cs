@@ -24,7 +24,7 @@ public static class TrackTurnPlayValidation {
  static InputSettings.UpdateMode oldUpdate;
  static InputSettings.EditorInputBehaviorInPlayMode oldEditorInput;
  static int stage,frame,action,rightJumps,leftJumps;
- static bool pausedOnce,rightSeen,leftSeen,rightCamera,leftCamera;
+ static bool pausedOnce,rightSeen,leftSeen,rightCamera,leftCamera,countdownArmed;
  static double deadline,enteredAt,pauseAt,frozenMusic,lastMusic,lastTime,lastS;
  static Vector3 lastPosition,pausePosition;
  static float lastLateral;
@@ -81,6 +81,7 @@ public static class TrackTurnPlayValidation {
     stage=frame=action=rightJumps=leftJumps=0;
     var driver=motor.gameObject.AddComponent<Beatsprint.Tests.TrackTurnPlayDriver>(); driver.Tick=TickRuntime; driver.BeforeUpdate=InjectKeys;
     pausedOnce=rightSeen=leftSeen=rightCamera=leftCamera=false;
+    countdownArmed=false;
     actionCheckDistance=-1;
     enteredAt=EditorApplication.timeSinceStartup; deadline=enteredAt+25;
     Log("Started real Play Mode test. Existing hazards are disabled at runtime after one controlled collision; assets are not saved.");
@@ -108,7 +109,7 @@ public static class TrackTurnPlayValidation {
   int segment=motor.Route.Curve.SegmentAt(motor.RouteDistance);
   if(segment==1) rightJumps++;
   if(segment==3) leftJumps++;
-  double slot=(motor.LandingMusicTime-clock.Offset)/clock.BeatDuration*4;
+  double slot=(motor.LandingMusicTime-clock.Offset)/clock.BeatDuration*motor.LandingSubdivisions;
   if(Math.Abs(slot-Math.Round(slot))>.001) Finish("FAIL: jump landing lost musical subdivision during route traversal.");
  }
  static void Finish(string message) {
@@ -146,9 +147,15 @@ public static class TrackTurnPlayValidation {
    if(!motor || Time.frameCount==frame) return;
    frame=Time.frameCount;
    if(stage==0) {
+    // Start the measured attempt after Editor loading, not from a delayed Play callback.
+    if(!countdownArmed) {
+     Check(Math.Abs(run.CountdownDuration-3)<.001,"Configured countdown must be three seconds");
+     clock.RestartFrom(0,run.CountdownDuration);motor.ResetRunner();enteredAt=EditorApplication.timeSinceStartup;
+     countdownArmed=true;return;
+    }
     Keys(false,false);
     if(!run.IsRunning) { Check(motor.RouteDistance==0,"Moved during countdown"); return; }
-    Check(EditorApplication.timeSinceStartup-enteredAt>=4.8,"Countdown shorter than five seconds");
+    Check(EditorApplication.timeSinceStartup-enteredAt>=2.8,"Countdown shorter than three seconds");
     Check(clock.GetComponent<AudioSource>().isPlaying,"Music AudioSource did not start");
     stage=1; deadline=EditorApplication.timeSinceStartup+8;
    } else if(stage==1) {
@@ -174,7 +181,7 @@ public static class TrackTurnPlayValidation {
     double s=motor.RouteDistance,dt=Time.timeAsDouble-lastTime;
     if(keyboard.aKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame) Log("Observed input edge; current="+(Keyboard.current==keyboard)+" lane="+motor.LaneIndex);
     var delta=motor.transform.position-lastPosition; delta.y=0;
-    Check(delta.magnitude<=10.1*dt+Mathf.Abs(motor.LateralOffset-lastLateral)+.12,"Position discontinuity/teleport");
+    Check(delta.magnitude<=(motor.RunningSpeed+.1)*dt+Mathf.Abs(motor.LateralOffset-lastLateral)+.12,"Position discontinuity/teleport");
     Check(s+1e-6>=lastS,"Progress went backward at turn");
     Check(Math.Abs(run.Progress-(float)(s/motor.Route.Length))<.0001,"HUD progress not route-relative");
     Check(Mathf.Abs(Vector3.Dot(motor.transform.position-motor.PathFrame.Center,motor.PathFrame.Right))<4.1f,"Runner left valid lane strip");
@@ -193,7 +200,7 @@ public static class TrackTurnPlayValidation {
      Check(Math.Abs(s-motor.Route.Length)<.01 && run.Progress>=.9999f,"Premature finish");
      run.Restart();
      Check(run.State==PrototypeRun.RunState.Countdown && motor.RouteDistance==0 && motor.LaneIndex==0,"Result restart failed");
-     Finish("PASS: actual Unity Play Mode frames; five-second countdown, real hazard death/retry, route/lane/orientation reset, pause/resume, automatic right and left turns, eight A/D changes around corners, continuous position/progress, lane bounds, jumps during both turns ("+rightJumps+"/"+leftJumps+"), musical landing grid, uninterrupted music during turns, smooth camera rotation/orientation, post-turn NOVA, true endpoint victory and results restart. Controlled traversal disabled other hazard colliders only at runtime. No visual/audio perception claim.");
+     Finish("PASS: actual Unity Play Mode frames; three-second countdown, real hazard death/retry, route/lane/orientation reset, pause/resume, automatic right and left turns, eight A/D changes around corners, continuous position/progress, lane bounds, jumps during both turns ("+rightJumps+"/"+leftJumps+"), musical landing grid, uninterrupted music during turns, smooth camera rotation/orientation, post-turn NOVA, true endpoint victory and results restart. Controlled traversal disabled other hazard colliders only at runtime. No visual/audio perception claim.");
      return;
     }
     Check(clock.MusicTime>=lastMusic && clock.State==BeatClock.MusicState.Playing,"Music reset/stopped on a turn");

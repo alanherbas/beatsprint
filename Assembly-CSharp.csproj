@@ -53,8 +53,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\_Beatsprint\Scripts\Player\RunnerMotor.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Data\VisualThemeData.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\ReactiveSkyBackdrop.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\SkyAudioSignal.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\BeatReactiveVisual.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Player\FollowCamera.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Player\RhythmJumpGate.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\ReactiveSkyController.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Player\JumpFlight.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\UI\MusicDebugHud.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Core\PrototypeRun.cs" />
@@ -62,16 +67,22 @@
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatPulse.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackRoute.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\NovaPickup.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\PaletteTransitionController.cs" />
+    <Compile Include="Assets\_Beatsprint\Tests\VisualPlayProbe.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackSegment.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\VisualThemeController.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackPlacement.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatClock.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\FinishGate.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\Hazard.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\VisualDecorationSet.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackCurve.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\SkyVisualizerPanel.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatGrid.cs" />
     <Compile Include="Assets\_Beatsprint\Tests\TrackTurnPlayDriver.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Data\MusicTrackData.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Visual\VisualPunchSettings.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -81,6 +92,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
+    <None Include="Assets\_Beatsprint\Visual\Shaders\AeroSky.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />
@@ -90,6 +102,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+    <None Include="Assets\_Beatsprint\Visual\Shaders\ReactiveSky.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />

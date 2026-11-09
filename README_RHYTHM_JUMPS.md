@@ -1,4 +1,10 @@
-﻿# Saltos equilibrados: altura minima y aterrizaje musical
+> Actualización vigente: despegues en beats enteros, medios y cuartos; un beat de vuelo conservando la fase. Consulta [README_QUARTER_BEAT_FLOW.md](README_QUARTER_BEAT_FLOW.md). Las reglas anteriores de esta guía quedan como historial.
+
+> Regla vigente: despegue y aterrizaje en beats completos, con salto repetido por beat. La explicación anterior de despegue libre/octavos queda como historial. Consulta [README_BEAT_OVERDRIVE.md](README_BEAT_OVERDRIVE.md).
+
+> Actualización vigente: la Fase 03.4 unifica vuelos normales, usa octavos de beat, elimina W y cambia el countdown a tres segundos. Consulta [README_FLOW_TUNING.md](README_FLOW_TUNING.md). El texto siguiente documenta el comportamiento histórico anterior.
+
+# Saltos equilibrados: altura minima y aterrizaje musical
 
 ## Regla de balance
 El salto normal despega inmediatamente. Antes de elegir la subdivision de aterrizaje, calcula el tiempo necesario para alcanzar una altura minima util sin exceder la gravedad ni la velocidad configuradas.

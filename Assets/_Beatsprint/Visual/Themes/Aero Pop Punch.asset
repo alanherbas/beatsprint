@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a35bf48c3f07204cb63abb366fffe9d, type: 3}
+  m_Name: Aero Pop Punch
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.VisualThemeData
+  palette:
+    primary: {r: 0.02, g: 0.81, b: 0.94, a: 1}
+    secondary: {r: 1, g: 0.16, b: 0.53, a: 1}
+    accent: {r: 0.72, g: 0.98, b: 0.1, a: 1}
+    track: {r: 0.12, g: 0.4, b: 0.62, a: 1}
+    centerLane: {r: 0.55, g: 0.9, b: 0.95, a: 1}
+    edge: {r: 0.04, g: 0.94, b: 0.91, a: 1}
+    sky: {r: 0.04, g: 0.45, b: 0.9, a: 1}
+    horizon: {r: 0.48, g: 0.86, b: 1, a: 1}
+    emission: {r: 0.03, g: 0.75, b: 0.91, a: 1}
+  baseLightIntensity: 1.1
+  lightPulse: 0.07
+  baseEmission: 0.15
+  pulseEmission: 1.2
+  transitionSeconds: 2.5
+  pulseDurationBeats: 0.7
+  pulseFalloff:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  bloomIntensity: 0.38

@@ -88,7 +88,7 @@ namespace Beatsprint.Editor
                 var run = new GameObject("Run Director").AddComponent<PrototypeRun>();
                 var clock = new GameObject("Visual Beat Clock - no soundtrack").AddComponent<BeatClock>();
                 clock.Configure(run, bpm, phase);
-                var player = new GameObject("Bunnybot - A D lanes W sprint Space jump S feedback");
+                var player = new GameObject("Bunnybot - A D lanes Space jump S feedback");
                 var cc = player.AddComponent<CharacterController>();
                 cc.height = 1.65f; cc.radius = .32f; cc.center = new Vector3(0, .85f, 0); cc.skinWidth = .035f; cc.stepOffset = .15f;
                 var motor = player.AddComponent<RunnerMotor>();
@@ -163,7 +163,7 @@ namespace Beatsprint.Editor
                 if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException("Failed to save prototype scene.");
                 File.WriteAllText(marker, "BEATSPRINT Phase 01 generator-owned scene.\n");
                 AssetDatabase.SaveAssets();
-                Debug.Log($"BEATSPRINT: saved {ScenePath}. BPM {bpm}, phase {phase}, {end / 6:F1}s trot, {novas.Count} NOVAS. Open this scene and press Play.");
+                Debug.Log($"BEATSPRINT: saved {ScenePath}. BPM {bpm}, phase {phase}, {end / 10:F1}s run, {novas.Count} NOVAS. Open this scene and press Play.");
             }
             finally { if (old.IsValid() && old.isLoaded) SceneManager.SetActiveScene(old); EditorSceneManager.CloseScene(scene, true); }
         }
@@ -211,7 +211,7 @@ namespace Beatsprint.Editor
             var stats = Text("Stats", root, new Vector2(0, 1), new Vector2(375, -110), new Vector2(650, 160), 32, TextAlignmentOptions.MidlineLeft);
             var pulse = Image("Beat pulse", root, new Vector2(1, 1), new Vector2(-90, -85), new Vector2(80, 80), Color.cyan);
             Text("Beat label", root, new Vector2(1, 1), new Vector2(-90, -150), new Vector2(170, 40), 22, TextAlignmentOptions.Center).text = "VISUAL BEAT";
-            Text("Controls", root, new Vector2(.5f, 0), new Vector2(0, 65), new Vector2(1680, 80), 29, TextAlignmentOptions.Center).text = "A / D  LANES     HOLD W  SPRINT     SPACE  JUMP     S  ATTACK FX     ESC  PAUSE\nPink = hazard   /   Yellow stars = NOVAS   /   R = restart after finish";
+            Text("Controls", root, new Vector2(.5f, 0), new Vector2(0, 65), new Vector2(1680, 80), 29, TextAlignmentOptions.Center).text = "A / D  LANES     AUTO RUN     SPACE  JUMP     S  ATTACK FX     ESC  PAUSE\nPink = hazard   /   Yellow stars = NOVAS   /   R = restart after finish";
             var fade = Image("Death fade", root, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero, Color.clear);
             var fadeRect = fade.rectTransform; fadeRect.anchorMin = Vector2.zero; fadeRect.anchorMax = Vector2.one; fadeRect.offsetMin = fadeRect.offsetMax = Vector2.zero;
             var message = Text("Run message", root, new Vector2(.5f, .5f), new Vector2(0, 110), new Vector2(1250, 240), 74, TextAlignmentOptions.Center);

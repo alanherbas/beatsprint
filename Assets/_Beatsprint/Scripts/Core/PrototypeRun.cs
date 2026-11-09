@@ -8,7 +8,9 @@ public sealed class PrototypeRun : MonoBehaviour {
  [SerializeField] BeatClock beat;
  [SerializeField] FollowCamera follow;
  [SerializeField] NovaPickup[] pickups;
- [SerializeField] float finishZ = 360, countdownSeconds = 5;
+ [SerializeField] float finishZ = 360;
+ [SerializeField,Min(.25f)] float countdownSeconds = 3;
+ public float CountdownDuration => countdownSeconds;
  public RunState State { get; private set; }
  public bool Paused { get; private set; }
  public BeatClock MusicClock => beat;

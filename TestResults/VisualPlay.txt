@@ -1,0 +1,2 @@
+PASS: live Play frames with rendered Aero Pop scene; 134 BPM event count=91 exactly matched pulse subscriptions; bounded pulse/emission changed; smooth palette sequence and decorative scale pulses; fixed runtime material pool=9 across death/retry; four 1920x1080 scene captures; no runtime errors.
+Frames=2791; GameView=640x480; median interval=16.67 ms; p95=16.86 ms; mean CPU Main Thread=17.12 ms; max draws=0; max triangles=244119. Editor measurements, not a 1080p standalone benchmark.

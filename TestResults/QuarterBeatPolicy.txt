@@ -1,0 +1,1 @@
+PASS: 5400 released-tap phases, 54 ten-second-plus hold simulations at 90/134/180 BPM and 30/60/120 FPS with offsets; whole/half/quarter launch grids, bounded input latency, one-beat holds preserving phase, protected height, cancellation and no airborne launch.
