@@ -23,6 +23,64 @@ public sealed class RhythmJumpGate {
   consumedSlot = long.MinValue; LastJumpBeat = long.MinValue;
   previousTime = double.NegativeInfinity; Cancel();
  }
+ // Taps launch immediately; held repeats consume the next available musical slot.
+ public bool TickStable(double time,double duration,double offset,bool grounded,bool pressed,bool held,bool autoHold,
+                        double buffer,double tolerance,int subdivisions=4) {
+  if(time<previousTime) Reset();
+  double old=previousTime;previousTime=time;
+  if(time>pendingUntil) pendingUntil=double.NegativeInfinity;
+  if(requireRelease) {
+   if(held && !pressed) return false;
+   requireRelease=false;
+   if(!pressed) return false;
+  }
+  if(pressed && !grounded) pendingUntil=time+buffer;
+  bool manual=pressed || HasPending;
+  double step=duration/Math.Max(1,subdivisions);
+  long slot=(long)Math.Floor((time-offset)/step+1e-9);
+  double onset=offset+slot*step;
+  bool automatic=held && autoHold && slot>=0 &&
+   (time-onset<=Math.Min(tolerance,step*.5) || (old<onset && time>=onset));
+  if(!grounded || slot==consumedSlot || (!manual && !automatic)) return false;
+  consumedSlot=slot;LastJumpBeat=(long)Math.Floor((time-offset)/duration);
+  IsAutoRepeat=!manual;pendingUntil=double.NegativeInfinity;pendingSlot=long.MinValue;
+  return true;
+ }
+ // Launch only on the first observed frame crossing a grid boundary. A released
+ // tap survives until its scheduled slot; hold never supplies airborne impulses.
+ public bool TickMusical(double time,double duration,double offset,bool grounded,bool pressed,bool held,bool autoHold,
+                         double buffer,double tolerance,int subdivisions=4,bool repeatOnWholeBeats=false) {
+  if(time<previousTime) Reset();
+  double old=previousTime;previousTime=time;
+  double step=duration/Math.Max(1,subdivisions);
+  long slot=(long)Math.Floor((time-offset)/step+1e-9);
+  double onset=offset+slot*step;
+  bool crossed=!double.IsNegativeInfinity(old) && old<onset && time>=onset;
+  if(time>pendingUntil) {pendingUntil=double.NegativeInfinity;pendingSlot=long.MinValue;}
+  if(requireRelease) {
+   if(held && !pressed) return false;
+   requireRelease=false;
+   if(!pressed) return false;
+  }
+  if(pressed) {
+   pendingSlot=Math.Max(0,crossed?slot:slot+1);
+   if(!grounded && !double.IsNaN(plannedLanding))
+    pendingSlot=Math.Max(pendingSlot,(long)Math.Ceiling((plannedLanding-offset)/step-1e-9));
+   double frame=double.IsNegativeInfinity(old)?tolerance:Math.Max(tolerance,time-old);
+   pendingUntil=grounded?offset+pendingSlot*step+frame:time+buffer;
+  }
+  bool manual=HasPending && slot>=pendingSlot && crossed;
+  long wholeBeat=(long)Math.Floor((time-offset)/duration+1e-9);
+  double wholeOnset=offset+wholeBeat*duration;
+  bool crossedWhole=!double.IsNegativeInfinity(old) && old<wholeOnset && time>=wholeOnset;
+  bool automatic=held && autoHold && (repeatOnWholeBeats?crossedWhole:crossed);
+  long chosenSlot=!manual && repeatOnWholeBeats?wholeBeat*Math.Max(1,subdivisions):slot;
+  if(!grounded || chosenSlot<0 || chosenSlot==consumedSlot || (!manual && !automatic)) return false;
+  if(pressed && pendingSlot>slot) return false;
+  IsAutoRepeat=!manual;consumedSlot=chosenSlot;LastJumpBeat=chosenSlot/Math.Max(1,subdivisions);
+  pendingUntil=double.NegativeInfinity;pendingSlot=long.MinValue;
+  return true;
+ }
  public bool TickStrict(double time,double duration,double offset,bool grounded,bool pressed,bool held,bool autoHold,double buffer,double tolerance,int subdivisions=1) {
   if(time<previousTime) Reset();
   subdivisions=Math.Max(1,subdivisions);

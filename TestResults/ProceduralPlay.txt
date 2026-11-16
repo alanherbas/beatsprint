@@ -1,0 +1,1 @@
+PASS real Play Mode: actual hazard death/retry; witness A/D; 3 turns; rhythmic jump; pause/resume; all 53 NOVAS; endpoint victory/100%; results restart restores pickups; recipe/geometry unchanged; no runtime errors. Duration observed 41.984s, target 42.000s; beat events 95; Editor frame median 16.66ms, p95 17.11ms (not standalone 1080p benchmark).

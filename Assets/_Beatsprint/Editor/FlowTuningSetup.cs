@@ -21,7 +21,7 @@ public static class FlowTuningSetup {
   var run=VisualSystemSetup.Components<PrototypeRun>(scene).Single();
   var motor=VisualSystemSetup.Components<RunnerMotor>(scene).Single();
   var clock=VisualSystemSetup.Components<BeatClock>(scene).Single();
-  var route=VisualSystemSetup.Components<TrackRoute>(scene).Single();route.Rebuild();
+  var route=VisualSystemSetup.Components<RunnerMotor>(scene).Single().Route;route.Rebuild();
   var theme=VisualSystemSetup.Components<VisualThemeController>(scene).Single();
   var sky=VisualSystemSetup.Components<ReactiveSkyController>(scene).Single();
   var rs=new SerializedObject(run);rs.FindProperty("countdownSeconds").floatValue=3;rs.ApplyModifiedPropertiesWithoutUndo();

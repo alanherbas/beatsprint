@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94eddd7dcc8851c439d3dd6718df0c90, type: 3}
+  m_Name: Recipe_1B5B067136E9E8F8F8A2E50E
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.ProceduralRecipeAsset
+  recipe:
+    seed: 861966639
+    version: 5
+    generationAttempts: 2
+    configJson: '{"enabledGenerator":true,"seed":861966639,"useRandomSeed":false,"trackDurationSeconds":42.0,"bpm":134.0,"beatOffsetSeconds":0.0,"initialSafeSeconds":3.0,"finalSafeSeconds":3.0,"minStraightLength":88.0,"maxStraightLength":208.0,"minimumTurnSeparation":28.799999237060548,"turnProbability":0.6499999761581421,"obstacleDensity":0.44999998807907107,"novaDensity":0.699999988079071,"difficultyStart":0.15000000596046449,"difficultyEnd":0.6499999761581421,"beatSubdivision":2,"minimumReactionTime":0.6000000238418579,"maximumConsecutiveHazards":2,"useMovingObstacles":false,"novaPatternWeights":[{"kind":0,"weight":1.0},{"kind":1,"weight":1.0},{"kind":2,"weight":1.0},{"kind":3,"weight":1.0},{"kind":4,"weight":1.0},{"kind":5,"weight":1.0},{"kind":6,"weight":0.800000011920929},{"kind":7,"weight":1.0},{"kind":8,"weight":0.6000000238418579}],"maximumSameLaneNovas":4,"novaVariation":0.949999988079071,"novaPatternDifficulty":0.699999988079071,"minimumNovaSpacingSeconds":0.30000001192092898,"novaRestSeconds":0.20000000298023225,"maximumNovaGapSeconds":1.5,"minimumNovaGroup":3,"maximumNovaGroup":5,"trackWidth":9.0,"turnRadius":12.0,"maximumGenerationAttempts":64}'
+    repairDiagnostics:
+    - 'Attempt 1: Overlapping or non-adjacent lane transitions.'
+    speed: 16
+    duration: 42
+    length: 672
+    bpm: 134
+    beatOffsetSeconds: 0
+    frameMarginSeconds: 0.05
+    motion:
+      speed: 16
+      laneChangeSeconds: 0.16
+      radius: 0.355
+      bodyHeight: 1.65
+      jumpHeight: 1.8
+      minJumpHeight: 1.2
+      maxGravity: 60
+      maxFallSpeed: 30
+      minAirTime: 0.15
+      subdivisions: 8
+      inputSubdivisions: 4
+      normalJumpTiming:
+        targetFlightSeconds: 0.52
+        minimumFlightSeconds: 0.49
+        maximumFlightSeconds: 0.56
+        maximumLandingAdjustment: 0.03
+        quantizationTolerance: 0.00001
+      novaPickupRadius: 0.62
+    segments:
+    - kind: 0
+      length: 156.45558
+      radius: 12
+      width: 9
+    - kind: 2
+      length: 18.849556
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 92.58183
+      radius: 12
+      width: 9
+    - kind: 2
+      length: 18.849556
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 97.48851
+      radius: 12
+      width: 9
+    - kind: 1
+      length: 18.849556
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 88.85035
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 89.940384
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 90.134674
+      radius: 12
+      width: 9
+    hazards:
+    - distance: 335.82092
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.6
+    - distance: 68.0597
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.72349125
+    - distance: 96.716415
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.7375928
+    - distance: 118.208954
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.748169
+    - distance: 229.25374
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.8028126
+    - distance: 437.01492
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.9050489
+    - distance: 458.50748
+      lane: 1
+      height: 2.7
+      width: 1.65
+      depth: 0.9156251
+    - distance: 458.50748
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.9156251
+    - distance: 530.14923
+      lane: 1
+      height: 2.7
+      width: 1.65
+      depth: 0.95087904
+    - distance: 548.0597
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.9573047
+    - distance: 616.1194
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.97525877
+    - distance: 616.1194
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.97525877
+    novas:
+    - coverage: 0
+      distance: 53.731342
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 64.477615
+      lane: 1
+      height: 0.825
+    - coverage: 0
+      distance: 75.22388
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 85.970146
+      lane: 1
+      height: 0.825
+    - coverage: 0
+      distance: 96.716415
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 111.04478
+      lane: 1
+      height: 0.825
+    - coverage: 0
+      distance: 121.791046
+      lane: 1
+      height: 0.825
+    - coverage: 1
+      distance: 132.53731
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 143.28358
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 154.02985
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 164.77612
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 175.52238
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 186.26866
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 197.01492
+      lane: 1
+      height: 0.825
+    - coverage: 0
+      distance: 204.17911
+      lane: 1
+      height: 0.825
+    - coverage: 0
+      distance: 211.34328
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 218.50746
+      lane: 1
+      height: 0.825
+    - coverage: 1
+      distance: 229.25374
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 240
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 250.74626
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 261.49252
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 272.2388
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 282.98508
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 293.73135
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 308.0597
+      lane: 1
+      height: 2.0694444
+    - coverage: 0
+      distance: 313.43283
+      lane: 1
+      height: 1.5361111
+    - coverage: 0
+      distance: 333.13434
+      lane: -1
+      height: 2.0694444
+    - coverage: 0
+      distance: 338.50748
+      lane: -1
+      height: 1.5361111
+    - coverage: 1
+      distance: 354.62686
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 365.37314
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 376.11942
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 386.86566
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 397.61194
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 408.35822
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 426.26865
+      lane: 1
+      height: 0.825
+    - coverage: 0
+      distance: 437.01492
+      lane: 1
+      height: 0.825
+    - coverage: 0
+      distance: 447.7612
+      lane: 1
+      height: 0.825
+    - coverage: 1
+      distance: 458.50748
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 469.25372
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 480
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 490.74628
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 501.49252
+      lane: 0
+      height: 0.825
+    - coverage: 0
+      distance: 515.8209
+      lane: -1
+      height: 0.825
+    - coverage: 0
+      distance: 526.56714
+      lane: -1
+      height: 0.825
+    - coverage: 0
+      distance: 537.3134
+      lane: -1
+      height: 0.825
+    - coverage: 0
+      distance: 548.0597
+      lane: -1
+      height: 0.825
+    - coverage: 1
+      distance: 558.80597
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 569.55225
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 580.2985
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 591.0448
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 601.791
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 612.5373
+      lane: 0
+      height: 0.825
+    - coverage: 1
+      distance: 623.28357
+      lane: 0
+      height: 0.825
+    witness:
+    - songTime: 0
+      lane: 0
+      jump: 0
+    - songTime: 3.7298508
+      lane: 1
+      jump: 0
+    - songTime: 4.4014926
+      lane: 0
+      jump: 0
+    - songTime: 5.0731344
+      lane: 1
+      jump: 0
+    - songTime: 5.7447762
+      lane: 0
+      jump: 0
+    - songTime: 6.6402984
+      lane: 1
+      jump: 0
+    - songTime: 7.79194
+      lane: 0
+      jump: 0
+    - songTime: 12.0134325
+      lane: 1
+      jump: 0
+    - songTime: 12.908956
+      lane: 0
+      jump: 0
+    - songTime: 13.356716
+      lane: 1
+      jump: 0
+    - songTime: 13.836717
+      lane: 0
+      jump: 0
+    - songTime: 18.841791
+      lane: 1
+      jump: 0
+    - songTime: 19.14179
+      lane: 1
+      jump: 1
+    - songTime: 20.139553
+      lane: 0
+      jump: 0
+    - songTime: 20.408955
+      lane: -1
+      jump: 0
+    - songTime: 20.708956
+      lane: -1
+      jump: 1
+    - songTime: 21.706717
+      lane: 0
+      jump: 0
+    - songTime: 26.341791
+      lane: 1
+      jump: 0
+    - songTime: 28.165075
+      lane: 0
+      jump: 0
+    - songTime: 31.938807
+      lane: -1
+      jump: 0
+    - songTime: 34.43373
+      lane: 0
+      jump: 0
+    validation:
+      success: 1
+      message: Certified timed witness, swept collision clearance and 53 NOVAs.
+      collectedNovas: 53
+      simulationSteps: 6018
+      simulatedSeconds: 42
+    completionWitness:
+    - songTime: 0
+      lane: 0
+      jump: 0
+    completionValidation:
+      success: 1
+      message: Certified timed witness, swept collision clearance and 35 NOVAs.
+      collectedNovas: 35
+      simulationSteps: 6004
+      simulatedSeconds: 42
+    novaPatterns:
+    - kind: 1
+      firstNova: 0
+      count: 5
+      startTime: 3.358209
+      endTime: 6.044776
+    - kind: 0
+      firstNova: 5
+      count: 2
+      startTime: 6.9402986
+      endTime: 7.6119404
+    - kind: 4
+      firstNova: 13
+      count: 4
+      startTime: 12.313433
+      endTime: 13.656716
+    - kind: 8
+      firstNova: 24
+      count: 2
+      startTime: 19.25373
+      endTime: 19.589552
+    - kind: 8
+      firstNova: 26
+      count: 2
+      startTime: 20.820896
+      endTime: 21.156717
+    - kind: 0
+      firstNova: 34
+      count: 3
+      startTime: 26.64179
+      endTime: 27.985075
+    - kind: 7
+      firstNova: 42
+      count: 4
+      startTime: 32.238808
+      endTime: 34.25373
+    - kind: 0
+      firstNova: 7
+      count: 1
+      startTime: 8.283582
+      endTime: 8.283582
+    - kind: 0
+      firstNova: 8
+      count: 1
+      startTime: 8.955224
+      endTime: 8.955224
+    - kind: 0
+      firstNova: 9
+      count: 1
+      startTime: 9.626865
+      endTime: 9.626865
+    - kind: 0
+      firstNova: 10
+      count: 1
+      startTime: 10.298508
+      endTime: 10.298508
+    - kind: 0
+      firstNova: 11
+      count: 1
+      startTime: 10.970149
+      endTime: 10.970149
+    - kind: 0
+      firstNova: 12
+      count: 1
+      startTime: 11.641791
+      endTime: 11.641791
+    - kind: 0
+      firstNova: 17
+      count: 1
+      startTime: 14.328359
+      endTime: 14.328359
+    - kind: 0
+      firstNova: 18
+      count: 1
+      startTime: 15
+      endTime: 15
+    - kind: 0
+      firstNova: 19
+      count: 1
+      startTime: 15.671641
+      endTime: 15.671641
+    - kind: 0
+      firstNova: 20
+      count: 1
+      startTime: 16.343283
+      endTime: 16.343283
+    - kind: 0
+      firstNova: 21
+      count: 1
+      startTime: 17.014925
+      endTime: 17.014925
+    - kind: 0
+      firstNova: 22
+      count: 1
+      startTime: 17.686567
+      endTime: 17.686567
+    - kind: 0
+      firstNova: 23
+      count: 1
+      startTime: 18.35821
+      endTime: 18.35821
+    - kind: 0
+      firstNova: 28
+      count: 1
+      startTime: 22.164179
+      endTime: 22.164179
+    - kind: 0
+      firstNova: 29
+      count: 1
+      startTime: 22.835821
+      endTime: 22.835821
+    - kind: 0
+      firstNova: 30
+      count: 1
+      startTime: 23.507463
+      endTime: 23.507463
+    - kind: 0
+      firstNova: 31
+      count: 1
+      startTime: 24.179104
+      endTime: 24.179104
+    - kind: 0
+      firstNova: 32
+      count: 1
+      startTime: 24.850746
+      endTime: 24.850746
+    - kind: 0
+      firstNova: 33
+      count: 1
+      startTime: 25.522388
+      endTime: 25.522388
+    - kind: 0
+      firstNova: 37
+      count: 1
+      startTime: 28.656717
+      endTime: 28.656717
+    - kind: 0
+      firstNova: 38
+      count: 1
+      startTime: 29.328358
+      endTime: 29.328358
+    - kind: 0
+      firstNova: 39
+      count: 1
+      startTime: 30
+      endTime: 30
+    - kind: 0
+      firstNova: 40
+      count: 1
+      startTime: 30.671642
+      endTime: 30.671642
+    - kind: 0
+      firstNova: 41
+      count: 1
+      startTime: 31.343283
+      endTime: 31.343283
+    - kind: 0
+      firstNova: 46
+      count: 1
+      startTime: 34.925373
+      endTime: 34.925373
+    - kind: 0
+      firstNova: 47
+      count: 1
+      startTime: 35.597015
+      endTime: 35.597015
+    - kind: 0
+      firstNova: 48
+      count: 1
+      startTime: 36.268658
+      endTime: 36.268658
+    - kind: 0
+      firstNova: 49
+      count: 1
+      startTime: 36.9403
+      endTime: 36.9403
+    - kind: 0
+      firstNova: 50
+      count: 1
+      startTime: 37.61194
+      endTime: 37.61194
+    - kind: 0
+      firstNova: 51
+      count: 1
+      startTime: 38.28358
+      endTime: 38.28358
+    - kind: 0
+      firstNova: 52
+      count: 1
+      startTime: 38.955223
+      endTime: 38.955223
+    rejectedNovaPatterns: 0
+    repairedNovaPatterns: 2
+    novaPatternAttempts: 7

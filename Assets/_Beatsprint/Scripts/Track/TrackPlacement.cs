@@ -9,6 +9,7 @@ public sealed class TrackPlacement : MonoBehaviour {
  [SerializeField] float lateralOffset, height;
  [SerializeField] Vector3 localEuler;
  public float Distance => distance;
+ public void RebindDistance(TrackRoute value,float s) { route=value; distance=s; Apply(); }
  public void Configure(TrackRoute value,float s,int laneIndex,float lateral,float y,Vector3 rotation) {
   route=value; distance=s; lane=Mathf.Clamp(laneIndex,-1,1); lateralOffset=lateral; height=y; localEuler=rotation;
  }

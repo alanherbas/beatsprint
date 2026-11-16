@@ -52,8 +52,10 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.5.5f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.0\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\_Beatsprint\Scripts\Procedural\ProceduralGeometry.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Player\RunnerMotor.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Data\VisualThemeData.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Player\NormalJumpTiming.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\ReactiveSkyBackdrop.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\SkyAudioSignal.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\BeatReactiveVisual.cs" />
@@ -62,10 +64,15 @@
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\ReactiveSkyController.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Player\JumpFlight.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\UI\MusicDebugHud.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Data\ProceduralLevelConfig.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Core\PrototypeRun.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Data\ProceduralRecipeAsset.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\UI\PrototypeHud.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Procedural\RhythmHurdlePlacement.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Core\ProceduralLevelMode.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatPulse.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackRoute.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Procedural\ProceduralValidator.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\NovaPickup.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\PaletteTransitionController.cs" />
     <Compile Include="Assets\_Beatsprint\Tests\VisualPlayProbe.cs" />
@@ -74,15 +81,19 @@
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackPlacement.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatClock.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Procedural\ProceduralRecipe.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\FinishGate.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Level\Hazard.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\VisualDecorationSet.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Track\TrackCurve.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Procedural\ProceduralPlanner.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\SkyVisualizerPanel.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Procedural\NovaPatterns.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Audio\BeatGrid.cs" />
     <Compile Include="Assets\_Beatsprint\Tests\TrackTurnPlayDriver.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Data\MusicTrackData.cs" />
     <Compile Include="Assets\_Beatsprint\Scripts\Visual\VisualPunchSettings.cs" />
+    <Compile Include="Assets\_Beatsprint\Scripts\Procedural\NovaCoverage.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

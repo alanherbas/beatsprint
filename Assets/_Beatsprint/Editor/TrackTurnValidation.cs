@@ -15,14 +15,14 @@ public static class TrackTurnValidation {
   if(opened) scene=EditorSceneManager.OpenScene(TrackTurnSetup.ScenePath,OpenSceneMode.Additive);
   try {
    var roots=scene.GetRootGameObjects();
-   var route=roots.SelectMany(r=>r.GetComponentsInChildren<TrackRoute>(true)).Single();
+   var route=roots.SelectMany(r=>r.GetComponentsInChildren<RunnerMotor>(true)).Single().Route;
    route.Rebuild();
    var motor=roots.SelectMany(r=>r.GetComponentsInChildren<RunnerMotor>(true)).Single();
    Require(motor.Route==route,"Player route reference missing");
    Require(roots.SelectMany(r=>r.GetComponentsInChildren<PrototypeRun>(true)).Count()==1,"Duplicate run manager");
    Require(roots.SelectMany(r=>r.GetComponentsInChildren<BeatClock>(true)).Count()==1,"Duplicate music clock");
    Require(route.Curve.Count==5,"Demo must have five pieces");
-   var hazards=roots.SelectMany(r=>r.GetComponentsInChildren<Hazard>(true)).ToArray();
+   var hazards=roots.SelectMany(r=>r.GetComponentsInChildren<Hazard>(true)).Where(h=>h.gameObject.activeInHierarchy).ToArray();
    foreach(var h in hazards) {
     var anchor=h.GetComponent<TrackPlacement>();
     Require(anchor && h.GetComponent<Collider>().enabled,"Hazard lost placement/collider");

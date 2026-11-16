@@ -1,0 +1,1 @@
+PASS same-seed regeneration retained recipe 7FFA1FF02C8576F2F1AB9586; fixed hazards/NOVAs/route unchanged; one manager/clock/player; mutually exclusive routes/finish/hazards/NOVAs; no missing scripts; 2016 three-lane physics floor probes; all fascia vertices and poses match generated segment orientation; finish centred; URP/visual bindings valid. Preview changes not saved.

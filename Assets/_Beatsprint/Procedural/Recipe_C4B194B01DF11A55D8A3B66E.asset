@@ -1,0 +1,396 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94eddd7dcc8851c439d3dd6718df0c90, type: 3}
+  m_Name: Recipe_C4B194B01DF11A55D8A3B66E
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.ProceduralRecipeAsset
+  recipe:
+    seed: -1145682399
+    version: 1
+    generationAttempts: 1
+    configJson: '{"enabledGenerator":true,"seed":-1145682399,"useRandomSeed":false,"trackDurationSeconds":42.0,"bpm":134.0,"beatOffsetSeconds":0.0,"initialSafeSeconds":3.0,"finalSafeSeconds":3.0,"minStraightLength":55.0,"maxStraightLength":130.0,"minimumTurnSeparation":18.0,"turnProbability":0.6499999761581421,"obstacleDensity":0.44999998807907107,"novaDensity":0.699999988079071,"difficultyStart":0.15000000596046449,"difficultyEnd":0.6499999761581421,"beatSubdivision":2,"minimumReactionTime":0.6000000238418579,"maximumConsecutiveHazards":2,"useMovingObstacles":false,"trackWidth":9.0,"turnRadius":12.0,"maximumGenerationAttempts":64}'
+    repairDiagnostics: []
+    speed: 10
+    duration: 42
+    length: 420
+    bpm: 134
+    beatOffsetSeconds: 0
+    frameMarginSeconds: 0.05
+    motion:
+      speed: 10
+      laneChangeSeconds: 0.16
+      radius: 0.355
+      bodyHeight: 1.65
+      jumpHeight: 1.8
+      minJumpHeight: 1.2
+      maxGravity: 60
+      maxFallSpeed: 30
+      minAirTime: 0.15
+      subdivisions: 4
+    segments:
+    - kind: 0
+      length: 89.735916
+      radius: 12
+      width: 9
+    - kind: 1
+      length: 18.849556
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 108.58906
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 119.85101
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 82.97446
+      radius: 12
+      width: 9
+    hazards:
+    - distance: 33.58209
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.71644044
+    - distance: 58.208954
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.7358301
+    - distance: 134.32835
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.79576176
+    - distance: 143.28358
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.8028126
+    - distance: 143.28358
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.8028126
+    - distance: 170.14925
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.8239649
+    - distance: 197.01492
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.8451173
+    - distance: 241.79105
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.8803712
+    - distance: 261.9403
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.89623547
+    - distance: 261.9403
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.89623547
+    - distance: 284.32837
+      lane: 1
+      height: 2.7
+      width: 1.65
+      depth: 0.9138624
+    - distance: 295.5224
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.9226759
+    - distance: 295.5224
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.9226759
+    - distance: 313.43283
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.9367775
+    - distance: 313.43283
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.9367775
+    - distance: 367.16418
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.96769917
+    - distance: 367.16418
+      lane: 0
+      height: 2.7
+      width: 1.65
+      depth: 0.96769917
+    - distance: 378.35822
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.9724239
+    - distance: 378.35822
+      lane: 0
+      height: 2.7
+      width: 1.65
+      depth: 0.9724239
+    novas:
+    - distance: 35.820896
+      lane: 0
+      height: 0.825
+    - distance: 38.0597
+      lane: 0
+      height: 0.825
+    - distance: 40.298508
+      lane: 0
+      height: 0.825
+    - distance: 44.77612
+      lane: 0
+      height: 0.825
+    - distance: 47.014927
+      lane: 0
+      height: 0.825
+    - distance: 49.25373
+      lane: 0
+      height: 0.825
+    - distance: 53.731342
+      lane: 0
+      height: 0.825
+    - distance: 55.97015
+      lane: 0
+      height: 0.825
+    - distance: 62.686565
+      lane: 0
+      height: 0.825
+    - distance: 64.92538
+      lane: 0
+      height: 0.825
+    - distance: 71.64179
+      lane: 0
+      height: 0.825
+    - distance: 73.8806
+      lane: 0
+      height: 0.825
+    - distance: 76.1194
+      lane: 0
+      height: 0.825
+    - distance: 80.597015
+      lane: 0
+      height: 0.825
+    - distance: 82.83582
+      lane: 0
+      height: 0.825
+    - distance: 85.07462
+      lane: 0
+      height: 0.825
+    - distance: 89.55224
+      lane: 0
+      height: 0.825
+    - distance: 91.791046
+      lane: 0
+      height: 0.825
+    - distance: 94.029854
+      lane: 0
+      height: 0.825
+    - distance: 98.50746
+      lane: 0
+      height: 0.825
+    - distance: 100.74627
+      lane: 0
+      height: 0.825
+    - distance: 102.98508
+      lane: 0
+      height: 0.825
+    - distance: 116.41791
+      lane: 0
+      height: 0.825
+    - distance: 118.656715
+      lane: 0
+      height: 0.825
+    - distance: 125.37313
+      lane: 0
+      height: 0.825
+    - distance: 127.61194
+      lane: 0
+      height: 0.825
+    - distance: 134.32835
+      lane: 0
+      height: 0.825
+    - distance: 136.56717
+      lane: 0
+      height: 0.825
+    - distance: 138.80597
+      lane: 0
+      height: 0.825
+    - distance: 143.28358
+      lane: 0
+      height: 0.825
+    - distance: 145.52238
+      lane: 0
+      height: 0.825
+    - distance: 147.7612
+      lane: 0
+      height: 0.825
+    - distance: 161.19403
+      lane: 0
+      height: 0.825
+    - distance: 163.43283
+      lane: 0
+      height: 0.825
+    - distance: 165.67165
+      lane: 0
+      height: 0.825
+    - distance: 170.14925
+      lane: 0
+      height: 0.825
+    - distance: 172.38806
+      lane: 0
+      height: 0.825
+    - distance: 174.62686
+      lane: 0
+      height: 0.825
+    - distance: 179.10448
+      lane: 0
+      height: 0.825
+    - distance: 181.34328
+      lane: 0
+      height: 0.825
+    - distance: 188.05971
+      lane: 0
+      height: 0.825
+    - distance: 190.29851
+      lane: 0
+      height: 0.825
+    - distance: 192.53731
+      lane: 0
+      height: 0.825
+    - distance: 197.01492
+      lane: 0
+      height: 0.825
+    - distance: 199.25374
+      lane: 0
+      height: 0.825
+    - distance: 201.49254
+      lane: 0
+      height: 0.825
+    - distance: 205.97015
+      lane: 0
+      height: 0.825
+    - distance: 208.20895
+      lane: 0
+      height: 0.825
+    - distance: 214.92537
+      lane: 0
+      height: 0.825
+    - distance: 217.16418
+      lane: 0
+      height: 0.825
+    - distance: 219.40298
+      lane: 0
+      height: 0.825
+    - distance: 223.8806
+      lane: 0
+      height: 0.825
+    - distance: 226.1194
+      lane: 0
+      height: 0.825
+    - distance: 268.6567
+      lane: 0
+      height: 0.825
+    - distance: 270.8955
+      lane: 0
+      height: 0.825
+    - distance: 286.56717
+      lane: 0
+      height: 0.825
+    - distance: 288.80597
+      lane: 0
+      height: 0.825
+    - distance: 295.5224
+      lane: 0
+      height: 0.825
+    - distance: 297.7612
+      lane: 0
+      height: 0.825
+    - distance: 304.4776
+      lane: 0
+      height: 0.825
+    - distance: 306.71643
+      lane: 0
+      height: 0.825
+    - distance: 313.43283
+      lane: 0
+      height: 0.825
+    - distance: 315.67163
+      lane: 0
+      height: 0.825
+    - distance: 317.91046
+      lane: 0
+      height: 0.825
+    - distance: 322.38806
+      lane: 0
+      height: 0.825
+    - distance: 324.62686
+      lane: 0
+      height: 0.825
+    - distance: 331.3433
+      lane: 0
+      height: 0.825
+    - distance: 333.5821
+      lane: 0
+      height: 0.825
+    - distance: 340.2985
+      lane: 0
+      height: 0.825
+    - distance: 349.25372
+      lane: 1
+      height: 0.825
+    - distance: 351.49252
+      lane: 1
+      height: 0.825
+    - distance: 358.20895
+      lane: 1
+      height: 0.825
+    - distance: 360.44775
+      lane: 1
+      height: 0.825
+    - distance: 367.16418
+      lane: 1
+      height: 0.825
+    - distance: 369.40298
+      lane: 1
+      height: 0.825
+    witness:
+    - songTime: 0
+      lane: 0
+      jump: 0
+    - songTime: 34.302555
+      lane: 1
+      jump: 0
+    - songTime: 38.84
+      lane: 0
+      jump: 0
+    validation:
+      success: 1
+      message: Certified timed witness, swept collision clearance and 75 NOVAs.
+      collectedNovas: 75
+      simulationSteps: 5044
+      simulatedSeconds: 42

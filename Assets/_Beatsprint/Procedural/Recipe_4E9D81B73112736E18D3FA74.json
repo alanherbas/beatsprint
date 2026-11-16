@@ -1,0 +1,320 @@
+{
+    "seed": 1791091744,
+    "version": 2,
+    "generationAttempts": 1,
+    "configJson": "{\"enabledGenerator\":true,\"seed\":1791091744,\"useRandomSeed\":false,\"trackDurationSeconds\":42.0,\"bpm\":134.0,\"beatOffsetSeconds\":0.0,\"initialSafeSeconds\":3.0,\"finalSafeSeconds\":3.0,\"minStraightLength\":55.0,\"maxStraightLength\":130.0,\"minimumTurnSeparation\":18.0,\"turnProbability\":0.6499999761581421,\"obstacleDensity\":0.44999998807907107,\"novaDensity\":0.699999988079071,\"difficultyStart\":0.15000000596046449,\"difficultyEnd\":0.6499999761581421,\"beatSubdivision\":2,\"minimumReactionTime\":0.6000000238418579,\"maximumConsecutiveHazards\":2,\"useMovingObstacles\":false,\"novaPatternWeights\":[{\"kind\":0,\"weight\":2.0},{\"kind\":1,\"weight\":1.0},{\"kind\":2,\"weight\":1.0},{\"kind\":3,\"weight\":1.0},{\"kind\":4,\"weight\":1.0},{\"kind\":5,\"weight\":1.0},{\"kind\":6,\"weight\":0.800000011920929},{\"kind\":7,\"weight\":1.0},{\"kind\":8,\"weight\":0.6000000238418579}],\"maximumSameLaneNovas\":4,\"novaVariation\":0.75,\"novaPatternDifficulty\":0.699999988079071,\"minimumNovaSpacingSeconds\":0.30000001192092898,\"novaRestSeconds\":0.699999988079071,\"minimumNovaGroup\":3,\"maximumNovaGroup\":5,\"trackWidth\":9.0,\"turnRadius\":12.0,\"maximumGenerationAttempts\":64}",
+    "repairDiagnostics": [],
+    "speed": 10.0,
+    "duration": 42.0,
+    "length": 420.0,
+    "bpm": 134.0,
+    "beatOffsetSeconds": 0.0,
+    "frameMarginSeconds": 0.05000000074505806,
+    "motion": {
+        "speed": 10.0,
+        "laneChangeSeconds": 0.1599999964237213,
+        "radius": 0.35499998927116396,
+        "bodyHeight": 1.649999976158142,
+        "jumpHeight": 1.7999999523162842,
+        "minJumpHeight": 1.2000000476837159,
+        "maxGravity": 60.0,
+        "maxFallSpeed": 30.0,
+        "minAirTime": 0.15000000596046449,
+        "subdivisions": 4,
+        "normalJumpTiming": {
+            "targetFlightSeconds": 0.5199999809265137,
+            "minimumFlightSeconds": 0.49000000953674319,
+            "maximumFlightSeconds": 0.5600000023841858,
+            "maximumLandingAdjustment": 0.029999999329447748,
+            "quantizationTolerance": 0.000009999999747378752
+        },
+        "novaPickupRadius": 0.6200000047683716
+    },
+    "segments": [
+        {
+            "kind": 0,
+            "length": 72.52503204345703,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 1,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 75.12439727783203,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 1,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 67.28215789794922,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 1,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 62.06138610839844,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 2,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 67.60880279541016,
+            "radius": 12.0,
+            "width": 9.0
+        }
+    ],
+    "hazards": [
+        {
+            "distance": 51.49253845214844,
+            "lane": -1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.730542004108429
+        },
+        {
+            "distance": 51.49253845214844,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.730542004108429
+        },
+        {
+            "distance": 111.94029998779297,
+            "lane": -1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.778134822845459
+        },
+        {
+            "distance": 134.32835388183595,
+            "lane": 1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.79576176404953
+        },
+        {
+            "distance": 291.0447692871094,
+            "lane": -1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.9191505312919617
+        },
+        {
+            "distance": 308.9552307128906,
+            "lane": 1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.9332520961761475
+        },
+        {
+            "distance": 308.9552307128906,
+            "lane": -1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.9332520961761475
+        },
+        {
+            "distance": 373.8805847167969,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.9705340266227722
+        }
+    ],
+    "novas": [
+        {
+            "distance": 33.582088470458987,
+            "lane": -1,
+            "height": 1.8436895608901978
+        },
+        {
+            "distance": 36.94029998779297,
+            "lane": -1,
+            "height": 2.008380651473999
+        },
+        {
+            "distance": 105.223876953125,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 111.94029998779297,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 118.6567153930664,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 125.37313079833985,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 199.2537384033203,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 205.97015380859376,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 212.6865692138672,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 286.5671691894531,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 293.2835693359375,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 300.0,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "distance": 306.7164306640625,
+            "lane": 0,
+            "height": 0.824999988079071
+        }
+    ],
+    "witness": [
+        {
+            "songTime": 0.0,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 2.9661195278167726,
+            "lane": -1,
+            "jump": false
+        },
+        {
+            "songTime": 3.2661194801330568,
+            "lane": -1,
+            "jump": true
+        },
+        {
+            "songTime": 4.244029998779297,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 10.22238826751709,
+            "lane": 1,
+            "jump": false
+        },
+        {
+            "songTime": 12.717313766479493,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 20.968656539916993,
+            "lane": 1,
+            "jump": false
+        },
+        {
+            "songTime": 21.44865608215332,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 28.35671615600586,
+            "lane": 1,
+            "jump": false
+        },
+        {
+            "songTime": 30.371641159057618,
+            "lane": 0,
+            "jump": false
+        }
+    ],
+    "validation": {
+        "success": true,
+        "message": "Certified timed witness, swept collision clearance and 13 NOVAs.",
+        "collectedNovas": 13,
+        "simulationSteps": 5053,
+        "simulatedSeconds": 42.0
+    },
+    "completionWitness": [
+        {
+            "songTime": 0.0,
+            "lane": 0,
+            "jump": false
+        }
+    ],
+    "completionValidation": {
+        "success": true,
+        "message": "Certified timed witness, swept collision clearance and 3 NOVAs.",
+        "collectedNovas": 3,
+        "simulationSteps": 5041,
+        "simulatedSeconds": 42.0
+    },
+    "novaPatterns": [
+        {
+            "kind": 6,
+            "firstNova": 0,
+            "count": 2,
+            "startTime": 3.3582088947296144,
+            "endTime": 3.6940298080444338
+        },
+        {
+            "kind": 0,
+            "firstNova": 2,
+            "count": 4,
+            "startTime": 10.522388458251954,
+            "endTime": 12.537313461303711
+        },
+        {
+            "kind": 5,
+            "firstNova": 6,
+            "count": 3,
+            "startTime": 19.925373077392579,
+            "endTime": 21.26865577697754
+        },
+        {
+            "kind": 0,
+            "firstNova": 9,
+            "count": 4,
+            "startTime": 28.65671730041504,
+            "endTime": 30.671642303466798
+        }
+    ],
+    "rejectedNovaPatterns": 2,
+    "repairedNovaPatterns": 1,
+    "novaPatternAttempts": 6
+}

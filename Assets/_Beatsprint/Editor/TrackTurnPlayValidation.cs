@@ -110,7 +110,7 @@ public static class TrackTurnPlayValidation {
   if(segment==1) rightJumps++;
   if(segment==3) leftJumps++;
   double slot=(motor.LandingMusicTime-clock.Offset)/clock.BeatDuration*motor.LandingSubdivisions;
-  if(Math.Abs(slot-Math.Round(slot))>.001) Finish("FAIL: jump landing lost musical subdivision during route traversal.");
+  if(motor.LastJumpPlan.quantized && Math.Abs(slot-Math.Round(slot))>.001) Finish("FAIL: jump landing lost musical subdivision during route traversal.");
  }
  static void Finish(string message) {
   if(stage==99) return;
@@ -200,7 +200,7 @@ public static class TrackTurnPlayValidation {
      Check(Math.Abs(s-motor.Route.Length)<.01 && run.Progress>=.9999f,"Premature finish");
      run.Restart();
      Check(run.State==PrototypeRun.RunState.Countdown && motor.RouteDistance==0 && motor.LaneIndex==0,"Result restart failed");
-     Finish("PASS: actual Unity Play Mode frames; three-second countdown, real hazard death/retry, route/lane/orientation reset, pause/resume, automatic right and left turns, eight A/D changes around corners, continuous position/progress, lane bounds, jumps during both turns ("+rightJumps+"/"+leftJumps+"), musical landing grid, uninterrupted music during turns, smooth camera rotation/orientation, post-turn NOVA, true endpoint victory and results restart. Controlled traversal disabled other hazard colliders only at runtime. No visual/audio perception claim.");
+     Finish("PASS: actual Unity Play Mode frames; three-second countdown, real hazard death/retry, route/lane/orientation reset, pause/resume, automatic right and left turns, eight A/D changes around corners, continuous position/progress, lane bounds, jumps during both turns ("+rightJumps+"/"+leftJumps+"), bounded musical landing adjustment, uninterrupted music during turns, smooth camera rotation/orientation, post-turn NOVA, true endpoint victory and results restart. Controlled traversal disabled other hazard colliders only at runtime. No visual/audio perception claim.");
      return;
     }
     Check(clock.MusicTime>=lastMusic && clock.State==BeatClock.MusicState.Playing,"Music reset/stopped on a turn");

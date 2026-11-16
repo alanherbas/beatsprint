@@ -1,1 +1,1 @@
-Frames=2791; GameView=640x480; median interval=16.67 ms; p95=16.86 ms; mean CPU Main Thread=17.12 ms; max draws=0; max triangles=244119. Editor measurements, not a 1080p standalone benchmark.
+Frames=2805; GameView=640x480; median interval=16.67 ms; p95=16.73 ms; mean CPU Main Thread=16.99 ms; max draws=0; max triangles=241355. Editor measurements, not a 1080p standalone benchmark.

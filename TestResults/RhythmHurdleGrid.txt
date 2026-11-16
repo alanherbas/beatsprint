@@ -1,0 +1,1 @@
+PASS 18 variants: 90/134/180 BPM, half/quarter/eighth hurdle grids, seeds 1234/4321 and offsets 0/.137; 130 low hurdles with full collider clearance and complete collection certificates.

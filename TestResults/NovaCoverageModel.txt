@@ -1,0 +1,1 @@
+﻿PASS independent model: 120 cases (40 seeds x 90/134/180 BPM), variation .95, rest .2, max gap1.5, recipe v3. Deterministic repeat + completion witness + all-NOVA witness. NOVAs per42s route:50..57. Largest empty interval1.3433s. Uses minimal Unity attribute/JSON adapters; Unity scene was NOT executed or regenerated in this check.

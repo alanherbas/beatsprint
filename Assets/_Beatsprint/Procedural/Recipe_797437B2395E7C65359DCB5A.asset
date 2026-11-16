@@ -1,0 +1,253 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94eddd7dcc8851c439d3dd6718df0c90, type: 3}
+  m_Name: Recipe_797437B2395E7C65359DCB5A
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.ProceduralRecipeAsset
+  recipe:
+    seed: 2014162810
+    version: 2
+    generationAttempts: 1
+    configJson: '{"enabledGenerator":true,"seed":2014162810,"useRandomSeed":false,"trackDurationSeconds":42.0,"bpm":134.0,"beatOffsetSeconds":0.0,"initialSafeSeconds":3.0,"finalSafeSeconds":3.0,"minStraightLength":55.0,"maxStraightLength":130.0,"minimumTurnSeparation":18.0,"turnProbability":0.6499999761581421,"obstacleDensity":0.44999998807907107,"novaDensity":0.699999988079071,"difficultyStart":0.15000000596046449,"difficultyEnd":0.6499999761581421,"beatSubdivision":2,"minimumReactionTime":0.6000000238418579,"maximumConsecutiveHazards":2,"useMovingObstacles":false,"novaPatternWeights":[{"kind":0,"weight":2.0},{"kind":1,"weight":1.0},{"kind":2,"weight":1.0},{"kind":3,"weight":1.0},{"kind":4,"weight":1.0},{"kind":5,"weight":1.0},{"kind":6,"weight":0.800000011920929},{"kind":7,"weight":1.0},{"kind":8,"weight":0.6000000238418579}],"maximumSameLaneNovas":4,"novaVariation":0.75,"novaPatternDifficulty":0.699999988079071,"minimumNovaSpacingSeconds":0.30000001192092898,"novaRestSeconds":0.699999988079071,"minimumNovaGroup":3,"maximumNovaGroup":5,"trackWidth":9.0,"turnRadius":12.0,"maximumGenerationAttempts":64}'
+    repairDiagnostics: []
+    speed: 10
+    duration: 42
+    length: 420
+    bpm: 134
+    beatOffsetSeconds: 0
+    frameMarginSeconds: 0.05
+    motion:
+      speed: 10
+      laneChangeSeconds: 0.16
+      radius: 0.355
+      bodyHeight: 1.65
+      jumpHeight: 1.8
+      minJumpHeight: 1.2
+      maxGravity: 60
+      maxFallSpeed: 30
+      minAirTime: 0.15
+      subdivisions: 4
+      normalJumpTiming:
+        targetFlightSeconds: 0.52
+        minimumFlightSeconds: 0.49
+        maximumFlightSeconds: 0.56
+        maximumLandingAdjustment: 0.03
+        quantizationTolerance: 0.00001
+      novaPickupRadius: 0.62
+    segments:
+    - kind: 0
+      length: 98.63692
+      radius: 12
+      width: 9
+    - kind: 1
+      length: 18.849556
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 114.52182
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 57.49137
+      radius: 12
+      width: 9
+    - kind: 2
+      length: 18.849556
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 55.48503
+      radius: 12
+      width: 9
+    - kind: 0
+      length: 56.16575
+      radius: 12
+      width: 9
+    hazards:
+    - distance: 42.53731
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.72349125
+    - distance: 53.731342
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.7323047
+    - distance: 64.92538
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.7411182
+    - distance: 154.47762
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.811626
+    - distance: 154.47762
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.811626
+    - distance: 165.67165
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.8204395
+    - distance: 179.10448
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.8310157
+    - distance: 257.46268
+      lane: 1
+      height: 0.65
+      width: 1.65
+      depth: 0.8927101
+    - distance: 270.8955
+      lane: 1
+      height: 2.7
+      width: 1.65
+      depth: 0.9032862
+    - distance: 270.8955
+      lane: -1
+      height: 0.65
+      width: 1.65
+      depth: 0.9032862
+    - distance: 331.3433
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.95087904
+    - distance: 382.83582
+      lane: -1
+      height: 2.7
+      width: 1.65
+      depth: 0.9743138
+    - distance: 382.83582
+      lane: 1
+      height: 2.7
+      width: 1.65
+      depth: 0.9743138
+    novas:
+    - distance: 33.58209
+      lane: -1
+      height: 0.825
+    - distance: 38.0597
+      lane: -1
+      height: 0.825
+    - distance: 42.53731
+      lane: -1
+      height: 0.825
+    - distance: 47.014927
+      lane: -1
+      height: 0.825
+    - distance: 163.43283
+      lane: 0
+      height: 0.825
+    - distance: 170.14925
+      lane: -1
+      height: 0.825
+    - distance: 176.86568
+      lane: 0
+      height: 0.825
+    - distance: 192.53731
+      lane: -1
+      height: 0.825
+    - distance: 197.01492
+      lane: -1
+      height: 0.825
+    - distance: 201.49254
+      lane: -1
+      height: 0.825
+    - distance: 205.97015
+      lane: -1
+      height: 0.825
+    - distance: 322.38806
+      lane: 1
+      height: 0.825
+    - distance: 329.1045
+      lane: 1
+      height: 0.825
+    - distance: 335.8209
+      lane: 1
+      height: 0.825
+    - distance: 342.53732
+      lane: 1
+      height: 0.825
+    witness:
+    - songTime: 0
+      lane: 0
+      jump: 0
+    - songTime: 3.058209
+      lane: -1
+      jump: 0
+    - songTime: 4.8814926
+      lane: 0
+      jump: 0
+    - songTime: 16.714926
+      lane: -1
+      jump: 0
+    - songTime: 17.386568
+      lane: 0
+      jump: 0
+    - songTime: 18.953732
+      lane: -1
+      jump: 0
+    - songTime: 20.777016
+      lane: 0
+      jump: 0
+    - songTime: 31.938807
+      lane: 1
+      jump: 0
+    - songTime: 34.43373
+      lane: 0
+      jump: 0
+    validation:
+      success: 1
+      message: Certified timed witness, swept collision clearance and 15 NOVAs.
+      collectedNovas: 15
+      simulationSteps: 5051
+      simulatedSeconds: 42
+    completionWitness:
+    - songTime: 0
+      lane: 0
+      jump: 0
+    completionValidation:
+      success: 1
+      message: Certified timed witness, swept collision clearance and 2 NOVAs.
+      collectedNovas: 2
+      simulationSteps: 5041
+      simulatedSeconds: 42
+    novaPatterns:
+    - kind: 4
+      firstNova: 0
+      count: 4
+      startTime: 3.358209
+      endTime: 4.7014923
+    - kind: 1
+      firstNova: 4
+      count: 3
+      startTime: 16.343283
+      endTime: 17.686567
+    - kind: 4
+      firstNova: 7
+      count: 4
+      startTime: 19.25373
+      endTime: 20.597015
+    - kind: 0
+      firstNova: 11
+      count: 4
+      startTime: 32.238808
+      endTime: 34.25373
+    rejectedNovaPatterns: 1
+    repairedNovaPatterns: 0
+    novaPatternAttempts: 5

@@ -40,7 +40,7 @@ public static class VisualSystemValidation {
   Require(camera.clearFlags==CameraClearFlags.Skybox && RenderSettings.skybox.shader.name=="Beatsprint/AeroSky","Sky not applied.");
   var volume=root.GetComponent<Volume>();
   Require(volume && volume.isGlobal && volume.sharedProfile && volume.sharedProfile.TryGet<Bloom>(out var bloom) && bloom.intensity.overrideState,"Bloom profile invalid.");
-  var route=VisualSystemSetup.Components<TrackRoute>(scene).Single();
+  var route=VisualSystemSetup.Components<RunnerMotor>(scene).Single().Route;
   foreach(var segment in route.Segments) {
    Require(segment.transform.Find("Surface").GetComponent<MeshCollider>().enabled,"Track collider missing.");
    Require(segment.transform.Find("Surface").GetComponent<Renderer>().sharedMaterials.Length==3,"Three lane materials missing.");

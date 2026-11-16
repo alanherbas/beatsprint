@@ -7,6 +7,8 @@ public sealed class RunnerMotor : MonoBehaviour {
  [SerializeField] TrackRoute route;
  [SerializeField, Min(.01f)] float facingDamping=.08f;
  double routeDistance;
+ bool centerlineRhythmTiming;
+ public void SetCenterlineRhythmTiming(bool active) { centerlineRhythmTiming=active; }
  float lateralOffset;
  Vector3 initialPosition;
  Quaternion initialRotation;
@@ -41,9 +43,10 @@ public sealed class RunnerMotor : MonoBehaviour {
  [SerializeField] Transform visual;
  [SerializeField] GameObject feedback;
  [UnityEngine.Serialization.FormerlySerializedAs("sprintSpeed")]
- [SerializeField, Min(.1f)] float baseRunSpeed=10;
+ [SerializeField, Min(.1f)] float baseRunSpeed=16;
  [SerializeField, Range(0,.15f)] float bpmSpeedInfluence=.06f;
- public float RunningSpeed => baseRunSpeed*(1+bpmSpeedInfluence*Mathf.Clamp(((float)(run && run.MusicClock?run.MusicClock.Bpm:134)-134)/44,-1,1));
+ public float SpeedForBpm(double bpm) => baseRunSpeed*(1+bpmSpeedInfluence*Mathf.Clamp(((float)bpm-134)/44,-1,1));
+ public float RunningSpeed => SpeedForBpm(run && run.MusicClock?run.MusicClock.Bpm:134);
  [SerializeField, Min(1)] float laneWidth=3;
  [SerializeField, Range(.12f,.2f)] float laneChangeSeconds=.16f;
  [SerializeField, Min(.1f)] float jumpHeight=1.8f;
@@ -52,19 +55,32 @@ public sealed class RunnerMotor : MonoBehaviour {
  [SerializeField] float gravity=-25;
  public enum LandingGrid { HalfBeat=2, QuarterBeat=4, EighthBeat=8 }
  [Header("Rhythm Jump")]
- [Tooltip("Queue taps to the selected musical grid; held jumps preserve a one-beat flight and their rhythmic phase.")]
- [SerializeField] bool strictBeatJumps=true;
+ [Tooltip("Legacy setting retained for old scene data; Phase 04.1b uses immediate taps and bounded musical landing.")]
+ [SerializeField, HideInInspector] bool strictBeatJumps=true; // Legacy serialization only.
  public enum RhythmGrid { WholeBeat=1, HalfBeat=2, QuarterBeat=4 }
  [SerializeField] RhythmGrid rhythmSubdivision=RhythmGrid.QuarterBeat;
- [Tooltip("Used only with Strict Beat Jumps disabled.")]
+ [Tooltip("Landing grid used by stable normal jumps. Eighth Beat improves alignment within the bounded correction.")]
  [SerializeField] LandingGrid landingSubdivision = LandingGrid.EighthBeat;
- public int LandingSubdivisions => strictBeatJumps?(int)rhythmSubdivision:(int)landingSubdivision;
- [Header("Free takeoff tuning - inactive in Strict Beat mode")]
- [SerializeField, Range(.2f,.8f)] float normalJumpDuration=.44f;
+ public int LandingSubdivisions => (int)landingSubdivision;
+ public int AutoJumpSubdivisions => (int)rhythmSubdivision;
+ [Header("Stable normal jump - Phase 04.1b")]
+ [SerializeField] NormalJumpTiming normalJumpTiming=new NormalJumpTiming {matchBeatCadence=true};
+ public NormalJumpTiming NormalTiming => normalJumpTiming;
+ [SerializeField] JumpTimingPlan lastJumpPlan;
+ public JumpTimingPlan LastJumpPlan => lastJumpPlan;
+ [SerializeField] double lastEffectiveFlight;
+ public double LastEffectiveFlight => lastEffectiveFlight;
+ public event System.Action<JumpTimingPlan,double> JumpLanded;
+ void LandFlight(double now) {
+  if(flight.Active) { lastEffectiveFlight=now-LastJumpPlan.takeoff; JumpLanded?.Invoke(LastJumpPlan,LastEffectiveFlight); }
+  flight.Land(); verticalSpeed=-2;
+ }
+ [Header("Legacy tuning (retained for migration)")]
+ [SerializeField, HideInInspector, Range(.2f,.8f)] float normalJumpDuration=.44f;
  [SerializeField, Range(.2f,.8f)] float minimumNormalFlight=.36f, maximumNormalFlight=.5f;
- [SerializeField, Range(0,1)] float normalBpmInfluence=.35f;
+ [SerializeField, HideInInspector, Range(0,1)] float normalBpmInfluence=.35f;
  [Header("Shared jump controls")]
- [Tooltip("Physical minimum. Strict mode uses a later whole beat if necessary to protect height.")]
+ [Tooltip("Physical minimum. Physical safety prevails over an impossible rhythmic landing.")]
  [SerializeField, Range(.12f,.5f)] float minimumAirTime = .15f;
  [SerializeField] bool enableAutoJumpOnHold = true;
  [SerializeField] bool enableExtendedJumpOnHold = true;
@@ -79,7 +95,7 @@ public sealed class RunnerMotor : MonoBehaviour {
  [SerializeField, Range(.35f,1.5f)] float minimumJumpDuration = .55f, maximumJumpDuration = 1.1f;
  [SerializeField, Range(0,.1f)] float landingLeadSeconds = .04f;
  [Header("Shared physical limits")]
- [SerializeField, Range(20,120)] float maximumJumpGravity = 120;
+ [SerializeField, Range(20,240)] float maximumJumpGravity = 220;
  [SerializeField, Min(1)] float maximumFallSpeed = 30;
  readonly RhythmJumpGate jumpGate = new RhythmJumpGate();
  readonly JumpFlight flight = new JumpFlight();
@@ -100,6 +116,8 @@ public sealed class RunnerMotor : MonoBehaviour {
  public void Configure(PrototypeRun owner,Transform model,GameObject flash) { run=owner; visual=model; feedback=flash; }
  void Awake() { controller=GetComponent<CharacterController>(); CaptureSpawn(); }
  void OnValidate() {
+  if(normalJumpTiming==null) normalJumpTiming=new NormalJumpTiming();
+  normalJumpTiming.Validate();
   gravity=-Mathf.Max(1,Mathf.Abs(gravity)); baseRunSpeed=Mathf.Max(.1f,baseRunSpeed);
   bpmSpeedInfluence=Mathf.Clamp(bpmSpeedInfluence,0,.15f);
   maximumNormalFlight=Mathf.Max(minimumNormalFlight,maximumNormalFlight);
@@ -111,7 +129,7 @@ public sealed class RunnerMotor : MonoBehaviour {
   jumpDuration=Mathf.Clamp(jumpDuration,minimumJumpDuration,maximumJumpDuration);
   extendedJumpDuration=Mathf.Clamp(extendedJumpDuration,jumpDuration,1.5f);
   maximumFallSpeed=Mathf.Clamp(maximumFallSpeed,1,60);
-  maximumJumpGravity=Mathf.Clamp(maximumJumpGravity,20,120);
+  maximumJumpGravity=Mathf.Clamp(maximumJumpGravity,20,240);
   minimumAirTime=Mathf.Clamp(minimumAirTime,.12f,.5f);
  }
  public void CancelJumpRequests() {
@@ -157,7 +175,7 @@ public sealed class RunnerMotor : MonoBehaviour {
   var pathFrame=EvaluatePath(routeDistance);
   transform.rotation=Quaternion.Slerp(transform.rotation,pathFrame.Rotation,1-Mathf.Exp(-dt/facingDamping));
   if((collisions & CollisionFlags.Above)!=0) { flight.HitCeiling(); verticalSpeed=Mathf.Min(0,verticalSpeed); }
-  if((collisions & CollisionFlags.Below)!=0 && verticalSpeed<=0) { flight.Land(); verticalSpeed=-2; }
+  if((collisions & CollisionFlags.Below)!=0 && verticalSpeed<=0) LandFlight(now);
   // Contact is resolved BEFORE deciding whether this frame's beat can launch a jump.
   // A beat landing can therefore rebound in this very frame, without a grounded cooldown.
   if(run.IsRunning) TryStartJump(now,k,held);
@@ -173,7 +191,7 @@ public sealed class RunnerMotor : MonoBehaviour {
   for(int i=1;i<=steps;i++) {
    float targetLateral=Mathf.Lerp(startLateral,nextLateral,(float)i/steps);
    double oldDistance=routeDistance;
-   double proposed=route?route.Advance(routeDistance,speed*dt/steps,(lateralOffset+targetLateral)*.5f):routeDistance+speed*dt/steps;
+   double proposed=route?(centerlineRhythmTiming?System.Math.Min(route.Length,routeDistance+speed*dt/steps):route.Advance(routeDistance,speed*dt/steps,(lateralOffset+targetLateral)*.5f)):routeDistance+speed*dt/steps;
    var frame=EvaluatePath(proposed);
    var target=frame.At(targetLateral);
    var horizontal=target-transform.position; horizontal.y=0;
@@ -197,7 +215,7 @@ public sealed class RunnerMotor : MonoBehaviour {
   // Consume absolute musical elapsed time; dropping time on slow frames prolongs flight.
   double musicalDelta=double.IsNaN(lastMusicTime)?0:System.Math.Max(0,now-lastMusicTime);
   lastMusicTime=now;
-  if(controller.isGrounded && verticalSpeed<=0) { flight.Land(); verticalSpeed=-2; }
+  if(controller.isGrounded && verticalSpeed<=0) LandFlight(now);
   if(flight.Active) {
    float displacement=(float)flight.Step(musicalDelta,held && flightUsesExtension);
    flight.LimitFallSpeed(maximumFallSpeed);
@@ -211,37 +229,21 @@ public sealed class RunnerMotor : MonoBehaviour {
   var clock=run.MusicClock;
   bool pressed=keyboard!=null && keyboard.spaceKey.wasPressedThisFrame;
   bool grounded=controller.isGrounded && !flight.Active;
-  bool launch=strictBeatJumps
-   ? jumpGate.TickStrict(now,clock.BeatDuration,clock.Offset,grounded,pressed,held,enableAutoJumpOnHold,rhythmJumpBuffer,beatFrameTolerance,(int)rhythmSubdivision)
-   : jumpGate.Tick(now,clock.BeatDuration,clock.Offset,grounded,pressed,held,enableAutoJumpOnHold,rhythmJumpBuffer,beatFrameTolerance,(int)landingSubdivision);
+  bool launch=jumpGate.TickMusical(now,clock.BeatDuration,clock.Offset,grounded,pressed,held,
+   enableAutoJumpOnHold,rhythmJumpBuffer,beatFrameTolerance,AutoJumpSubdivisions,normalJumpTiming.matchBeatCadence && !extendedJumpSection);
   if(!launch) return;
-  double duration, height=System.Math.Max(jumpHeight,minimumJumpHeight);
+  double height=System.Math.Max(jumpHeight,minimumJumpHeight);
+  var plan=normalJumpTiming.Plan(now,clock.BeatDuration,clock.Offset,LandingSubdivisions,
+   height,maximumJumpGravity,maximumFallSpeed,minimumAirTime,minimumJumpHeight);
+  height=plan.height;
+  double duration=plan.Duration;
   flightUsesExtension=extendedJumpSection && enableExtendedJumpOnHold;
-  if(strictBeatJumps) {
-   double minimum=System.Math.Max(minimumAirTime,JumpFlight.MinimumFlightTime(minimumJumpHeight,maximumJumpGravity,maximumFallSpeed));
-   // Special sections choose their longer beat-aligned flight at takeoff. No extra
-   // impulse or midair gravity change can pull a strict landing off the beat grid.
-   if(extendedJumpSection) minimum=System.Math.Max(minimum,held && enableExtendedJumpOnHold?extendedJumpDuration:jumpDuration);
-   // A quarter-beat input changes launch phase, not flight length: 1.25 -> 2.25.
-   double landing=clock.Offset+(jumpGate.LastJumpSubdivision+(int)rhythmSubdivision)*clock.BeatDuration/(int)rhythmSubdivision;
-   while(landing-now+1e-9<minimum) landing+=clock.BeatDuration;
-   duration=landing-now;
-   height=System.Math.Max(minimumJumpHeight,JumpFlight.BeatHopHeight(height,duration,maximumJumpGravity,maximumFallSpeed));
-   flightUsesExtension=false;
-  } else if(!extendedJumpSection) {
-   double requiredAirTime=System.Math.Max(System.Math.Max(minimumAirTime,minimumNormalFlight),
-    JumpFlight.MinimumFlightTime(height,maximumJumpGravity,maximumFallSpeed));
-   double preferred=normalJumpDuration+(System.Math.Max(minimumNormalFlight,System.Math.Min(maximumNormalFlight,clock.BeatDuration))-normalJumpDuration)*normalBpmInfluence;
-   // Same bounded nearest-grid rule for taps and holds. Never add a whole beat merely
-   // because the previous frame missed a deadline; preserve the desired apex instead.
-   double landing=JumpFlight.StableLanding(now,clock.BeatDuration,clock.Offset,(int)landingSubdivision,
-    preferred,requiredAirTime,maximumNormalFlight);
-   duration=landing-now;
-  } else {
-   duration=JumpFlight.Duration(clock.BeatDuration,jumpDuration,beatsPerJump,
-                               bpmSynchronization,minimumJumpDuration,maximumJumpDuration,landingLeadSeconds);
-   duration=System.Math.Max(duration,System.Math.Sqrt(8*height/maximumJumpGravity));
+  if(extendedJumpSection) {
+   height=System.Math.Max(jumpHeight,minimumJumpHeight);plan.height=height;
+   duration=System.Math.Max(jumpDuration,JumpFlight.MinimumFlightTime(height,maximumJumpGravity,maximumFallSpeed));
+   plan.landing=now+duration;plan.naturalLanding=plan.landing;plan.quantized=false;
   }
+  lastJumpPlan=plan;
   double extended=flightUsesExtension?System.Math.Min(1.5,System.Math.Max(duration,extendedJumpDuration)):duration;
   jumpGate.PlanLanding(now+(flightUsesExtension && held?extended:duration));
   flight.Start(height,duration,extended);

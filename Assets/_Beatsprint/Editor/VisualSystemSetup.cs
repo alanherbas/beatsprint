@@ -26,7 +26,7 @@ public static class VisualSystemSetup {
    var roots=scene.GetRootGameObjects();
    if(roots.Any(r=>r.name==ObjectName)) { VisualSystemValidation.Validate(scene);Debug.Log("Aero Pop already configured; authored values preserved.");return;}
    var clock=Components<BeatClock>(scene).Single();
-   var route=Components<TrackRoute>(scene).Single();route.Rebuild();
+   var route=Components<RunnerMotor>(scene).Single().Route;route.Rebuild();
    var camera=Components<Camera>(scene).Single(c=>c.CompareTag("MainCamera"));
    var sun=Components<Light>(scene).First(l=>l.type==LightType.Directional);
    if(!UniversalRenderPipeline.asset || !UniversalRenderPipeline.asset.supportsHDR) throw new InvalidOperationException("Active URP pipeline with HDR required.");

@@ -19,7 +19,7 @@ public static class ReactiveSkySetup {
   string before=VisualSystemValidation.GameplayFingerprint(scene);
   var theme=VisualSystemSetup.Components<VisualThemeController>(scene).Single();
   var clock=VisualSystemSetup.Components<BeatClock>(scene).Single();
-  var route=VisualSystemSetup.Components<TrackRoute>(scene).Single();route.Rebuild();
+  var route=VisualSystemSetup.Components<RunnerMotor>(scene).Single().Route;route.Rebuild();
   var root=new GameObject("Reactive Sky - Multi Visualizer");root.transform.SetParent(theme.transform,false);
   var signal=root.AddComponent<SkyAudioSignal>();signal.clock=clock;signal.musicSource=clock.GetComponent<AudioSource>();
   var sky=root.AddComponent<ReactiveSkyController>();sky.clock=clock;sky.signal=signal;sky.theme=theme;
@@ -62,7 +62,7 @@ public static class ReactiveSkySetup {
  public static void FrameBackgroundAndTest() {
   var scene=EditorSceneManager.OpenScene(VisualSystemSetup.ScenePath);
   var sky=VisualSystemSetup.Components<ReactiveSkyController>(scene).Single();
-  var route=VisualSystemSetup.Components<TrackRoute>(scene).Single();route.Rebuild();
+  var route=VisualSystemSetup.Components<RunnerMotor>(scene).Single().Route;route.Rebuild();
   foreach(Transform station in sky.transform) {
    var words=station.name.Split(' ');
    if(words.Length!=5 || !int.TryParse(words[2],out int index) || !int.TryParse(words[4],out int layer)) continue;

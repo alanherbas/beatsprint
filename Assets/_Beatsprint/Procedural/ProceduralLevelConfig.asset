@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f7089e17ef864d41aaa1dd1c744e101, type: 3}
+  m_Name: ProceduralLevelConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.ProceduralLevelConfig
+  enabledGenerator: 1
+  seed: 1880298261
+  useRandomSeed: 0
+  trackDurationSeconds: 42
+  bpm: 134
+  beatOffsetSeconds: 0
+  initialSafeSeconds: 3
+  finalSafeSeconds: 3
+  minStraightLength: 88
+  maxStraightLength: 208
+  minimumTurnSeparation: 28.8
+  turnProbability: 0.65
+  obstacleDensity: 0.45
+  novaDensity: 0.7
+  difficultyStart: 0.15
+  difficultyEnd: 0.65
+  beatSubdivision: 2
+  hurdleBeatSubdivision: 2
+  minimumReactionTime: 0.6
+  maximumConsecutiveHazards: 2
+  useMovingObstacles: 0
+  novaPatternWeights:
+  - kind: 0
+    weight: 1
+  - kind: 1
+    weight: 1
+  - kind: 2
+    weight: 1
+  - kind: 3
+    weight: 1
+  - kind: 4
+    weight: 1
+  - kind: 5
+    weight: 1
+  - kind: 6
+    weight: 0.8
+  - kind: 7
+    weight: 1
+  - kind: 8
+    weight: 0.6
+  maximumSameLaneNovas: 4
+  novaVariation: 0.95
+  novaPatternDifficulty: 0.7
+  minimumNovaSpacingSeconds: 0.3
+  novaRestSeconds: 0.2
+  maximumNovaGapSeconds: 1.5
+  minimumNovaGroup: 3
+  maximumNovaGroup: 5
+  trackWidth: 9
+  turnRadius: 12
+  maximumGenerationAttempts: 64

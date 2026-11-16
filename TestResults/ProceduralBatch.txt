@@ -1,0 +1,2 @@
+PASS 180 seed/tempo cases generated twice + serialized replay; valid first attempt=99, repaired by deterministic retry=81, expected rejected cases (including conservative short-flight fixture)=9, failed=0; unique geometries=180; elapsed=32.58s. Geometry/connections/lanes, all-NOVA witness, reaction sweep, timing, probability/density edges, jump states, bounded retries checked.
+180 BPM short-flight fixture: conservative 50ms swept certificate rejected; nominal full-body ballistic clearance passed. Real hurdle traversal also covered by isolated Play test.

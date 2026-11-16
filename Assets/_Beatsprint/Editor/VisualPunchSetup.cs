@@ -19,7 +19,7 @@ public static class VisualPunchSetup {
   string before=VisualSystemValidation.GameplayFingerprint(scene);
   var settings=controller.gameObject.AddComponent<VisualPunchSettings>();
   var clock=VisualSystemSetup.Components<BeatClock>(scene).Single();
-  var route=VisualSystemSetup.Components<TrackRoute>(scene).Single();
+  var route=VisualSystemSetup.Components<RunnerMotor>(scene).Single().Route;
   var themes=new VisualThemeData[3];
   for(int i=0;i<3;i++) {
    themes[i]=UnityEngine.Object.Instantiate(controller.InitialTheme);
