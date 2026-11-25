@@ -1,0 +1,24 @@
+PASS parkour physics/input suite
+PASS 3s scheduled countdown; controls blocked
+PASS W forward and acceleration
+PASS Stop without auto-run; music keeps advancing
+PASS S backward
+PASS Normalized free diagonal movement, no lanes
+PASS Camera-relative 90-degree movement
+PASS Actual mouse delta and 180-degree look behind
+PASS Free held jump: one impulse, protected normal height
+PASS Variable-height short tap
+PASS Second airborne press supplies no double jump
+PASS Coyote jump after actually leaving floor
+PASS Aerial input buffer launches on landing
+PASS Slide under actual roof; cannot stand inside; capsule recovers
+PASS Camera sphere obstruction excludes walls
+PASS Real marked ledge grab, swept climb and top landing
+PASS Invalid/unmarked ledge refused; solid wall blocks movement
+PASS Void death once; checkpoint spawn/music/capsule/countdown restore
+PASS Pause/resume and physical-height rejection in chase
+PASS Chase advances without player input and kills once
+PASS Physical arrival victory independent of song duration
+PASS Results restart resets checkpoint and chase
+PASS Audio ends naturally without ending level; post-clip checkpoint retry uses silent DSP timeline
+Editor frames median=16.66ms p95=16.98ms; not a standalone 1080p benchmark.

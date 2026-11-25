@@ -14,7 +14,7 @@ public sealed class SkyVisualizerPanel : MonoBehaviour {
   mesh=new Mesh {name="Reactive Sky pooled geometry"};mesh.MarkDynamic();
   var indices=new int[Count*6];
   for(int i=0;i<Count;i++) {int v=i*4,t=i*6;indices[t]=v;indices[t+1]=v+1;indices[t+2]=v+2;indices[t+3]=v+2;indices[t+4]=v+1;indices[t+5]=v+3;}
-  mesh.vertices=vertices;mesh.triangles=indices;mesh.bounds=new Bounds(Vector3.zero,new Vector3(26,18,2));
+  mesh.vertices=vertices;mesh.triangles=indices;mesh.bounds=new Bounds(Vector3.zero,new Vector3(26,24,2));
   GetComponent<MeshFilter>().sharedMesh=mesh;view=GetComponent<MeshRenderer>();
  }
  public void SetVisible(bool value) {if(!view) view=GetComponent<MeshRenderer>();view.enabled=value;}
@@ -54,7 +54,8 @@ public sealed class SkyVisualizerPanel : MonoBehaviour {
   if(mode==SkyVisualizerMode.Oscilloscope) y=sample*3;
   else if(mode==SkyVisualizerMode.DJWaveform) y=Mathf.Sin(u*38-time*scroll*4)*(.45f+rms*1.6f)+sample*1.7f;
   else y=Mathf.Sin(u*13-time*scroll*2)*1.3f+Mathf.Sin(u*24+time*.7f)*(.2f+rms);
-  return new Vector3((u-.5f)*20,y*(1+beat*.18f),0);
+  float expressive=signal?signal.VisualResponseScale:1;
+  return new Vector3((u-.5f)*20,Mathf.Clamp(y*expressive,-7,7)*(1+beat*.18f),0);
  }
  Color Shade(int i,float weight,float beat,Color a,Color b,Color c) {
   Color color=i<32?Color.Lerp(a,b,i/32f):i<64?Color.Lerp(b,c,(i-32)/32f):Color.Lerp(c,a,(i-64)/32f);

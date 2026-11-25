@@ -1,0 +1,25 @@
+PASS rhythm HUD elastic landing and assigned gameplay audio suite
+PASS Scene has real assigned clips, 6 pooled voices, normal music source, silent test listener only.
+PASS Real short jump landing: squash min=0.8526, damped overshoot max=1.0306, physics root/capsule unchanged.
+PASS PERFECT evaluated from current clock, visible +100 and accumulated STYLE100, captured uGUI with camera.
+PASS GOOD visible +50, total150; one persistent animated judgement.
+PASS FREE remains valid with zero points, no penalty and no judgement spam.
+PASS 0.5s pause freezes judgement and rejects pending actions.
+PASS Enable cycle retains exactly one evaluation/award per action.
+PASS source Jump: clip=Phase051B_Jump, volume=0.550, samples=2646, isPlaying=true (listener muted for test).
+PASS source LandSoft: clip=Phase051B_LandSoft, volume=0.550, samples=2646, isPlaying=true (listener muted for test).
+PASS source LandHard: clip=Phase051B_LandHard, volume=0.550, samples=3970, isPlaying=true (listener muted for test).
+PASS source Slide: clip=Phase051B_Slide, volume=0.550, samples=3087, isPlaying=true (listener muted for test).
+PASS source LedgeGrab: clip=Phase051B_LedgeGrab, volume=0.550, samples=1985, isPlaying=true (listener muted for test).
+PASS source Climb: clip=Phase051B_Climb, volume=0.550, samples=3308, isPlaying=true (listener muted for test).
+PASS source Bounce: clip=Phase051B_Bounce, volume=0.550, samples=3308, isPlaying=true (listener muted for test).
+PASS source Perfect: clip=Phase051B_Perfect, volume=0.350, samples=2646, isPlaying=true (listener muted for test).
+PASS source Good: clip=Phase051B_Good, volume=0.350, samples=2205, isPlaying=true (listener muted for test).
+PASS source NovaCollect: clip=Phase051B_NovaCollect, volume=0.500, samples=2205, isPlaying=true (listener muted for test).
+PASS source Checkpoint: clip=Phase051B_Checkpoint, volume=0.500, samples=4410, isPlaying=true (listener muted for test).
+PASS source Death: clip=Phase051B_Death, volume=0.550, samples=5292, isPlaying=true (listener muted for test).
+PASS All12 persisted original sound assets individually dispatched with nonzero source gain; no outside-speaker playback.
+PASS Distinct sound burst respects6 voices; identical sounds suppressed in the same frame and per-type cooldown.
+PASS Accepted checkpoint plays once; repeated activation supplies no extra cue. Begin actual hard fall.
+PASS Actual hard fall impact=14.70m/s selects LandHard; camera impulse max=0.122m; death emits one cue.
+PASS Death/checkpoint/countdown/respawn resets visible style and voices correctly.

@@ -34,7 +34,7 @@ public static class ProceduralLevelBaker {
   for(int i=0;i<SceneManager.sceneCount;i++) if(SceneManager.GetSceneAt(i).isDirty) throw new InvalidOperationException("Save pending scene edits first.");
  }
  public static void Generate(bool newSeed=false,bool configuredRandom=false,ProceduralRecipe restored=null,ProceduralLevelConfig overrideConfig=null) {
-  RequireClean();var c=overrideConfig?overrideConfig:Config();if(!c.enabledGenerator) throw new InvalidOperationException("Generator disabled in config.");
+  RequireClean();var bakeTimer=System.Diagnostics.Stopwatch.StartNew();long managedBefore=GC.GetTotalMemory(false);var c=overrideConfig?overrideConfig:Config();if(!c.enabledGenerator) throw new InvalidOperationException("Generator disabled in config.");
   if(newSeed || (configuredRandom && c.useRandomSeed)) {c.seed=Guid.NewGuid().GetHashCode();EditorUtility.SetDirty(c);AssetDatabase.SaveAssets();}
   string scratch="Assets/_Beatsprint/Scenes/Procedural_Work_"+Guid.NewGuid().ToString("N")+".unity";
   if(!AssetDatabase.CopyAsset(Source,scratch)) throw new IOException("Cannot prepare working scene.");
@@ -53,12 +53,18 @@ public static class ProceduralLevelBaker {
     c.bpm=(float)clock.Bpm;c.beatOffsetSeconds=(float)clock.Offset;EditorUtility.SetDirty(c);
     Debug.Log("Generation BPM/offset synchronized from MusicTrackData.");
    }
+   if(restored==null) MusicAnalysisEditor.BindSource(c,clock.Track);
+   var planTimer=System.Diagnostics.Stopwatch.StartNew();
    var profile=Motion(motor);var recipe=restored??ProceduralPlanner.Generate(c,profile,c.seed);
+   planTimer.Stop();
+   if(c.analysisProfile && recipe.challenges!=null) MusicalIntensitySetup.SaveDiagnostics(recipe,c.analysisProfile.profile);
    if(restored!=null && restored.version==1 && restored.witness.Any(a=>a.jump)) {
     var current=JsonUtility.FromJson<ProceduralRecipe>(JsonUtility.ToJson(restored));current.version=ProceduralRecipe.CurrentVersion;
     var actual=ProceduralValidator.Validate(current,profile,true);
     if(!actual.success) throw new InvalidOperationException("Legacy jump witness does not fit current physics: "+actual.message);
    }
+   if(recipe.musicPlanning!=null && recipe.musicPlanning.requestedMode!=ProceduralMusicMode.BPMOnly && !recipe.musicPlanning.usedAnalysis) Debug.LogWarning("BEATSPRINT MusicAware fallback to BPMOnly: "+recipe.musicPlanning.fallbackReason);
+   if(!MusicGameplayMapper.ValidateStored(recipe.musicPlanning,out string musicError)) throw new InvalidOperationException(musicError);
    var validation=ProceduralValidator.Validate(recipe,profile,true);
    if(!validation.success) throw new InvalidOperationException("Recipe rejected: "+validation.message);
    if(Math.Abs(recipe.speed-profile.speed)>.001 || Math.Abs(recipe.bpm-clock.Bpm)>.001 || Math.Abs(recipe.beatOffsetSeconds-clock.Offset)>.001)
@@ -96,6 +102,8 @@ public static class ProceduralLevelBaker {
     .Concat(roots.SelectMany(r=>r.GetComponentsInChildren<FinishGate>(true)).Select(x=>x.gameObject)).Distinct().ToArray();
    var poses=ProceduralSceneGeometry.RemapDecoration(roots,original,route);
    mode.config=c;mode.recipeAsset=asset;mode.Configure(motor,run,clock,follow,original,route,oldObjects,root,oldNovas,novas,poses);
+   if(c.expressiveSettings && recipe.musicPlanning!=null && recipe.musicPlanning.usedAnalysis && recipe.musicPlanning.requestedMode==ProceduralMusicMode.MusicAwareExpressive) MusicalIntensitySetup.BindVisuals(scene,c,clock);
+   else foreach(var oldProvider in ProceduralSceneGeometry.All<MusicFeatureProvider>(scene)) oldProvider.enabled=false;
    // Cache both sets of renderers so palette transitions include the selected route.
    foreach(var visual in ProceduralSceneGeometry.All<VisualThemeController>(scene)) {
     var so=new SerializedObject(visual);var targets=so.FindProperty("targets");var all=ProceduralSceneGeometry.All<Renderer>(scene);targets.arraySize=all.Length;
@@ -115,7 +123,7 @@ public static class ProceduralLevelBaker {
    } catch {
     Restore(sourceBackup,Source);Restore(outputBackup,Output);throw;
    }
-   Directory.CreateDirectory("TestResults");File.WriteAllText("TestResults/ProceduralGeneration.txt",$"PASS version={recipe.version}; seed={recipe.seed}; hash={hash}; segments={pieces.Length}; turns={recipe.segments.Count(x=>x.kind!=TrackPieceKind.Straight)}; obstacles={recipe.hazards.Length}; NOVAS={novas.Length}; target={recipe.duration:F3}s; validated={validation.simulatedSeconds:F3}s; length={route.Length:F3}m\n{validation.message}\n");
+   Directory.CreateDirectory("TestResults");File.WriteAllText("TestResults/ProceduralGeneration.txt",$"PASS version={recipe.version}; seed={recipe.seed}; hash={hash}; segments={pieces.Length}; turns={recipe.segments.Count(x=>x.kind!=TrackPieceKind.Straight)}; obstacles={recipe.hazards.Length}; NOVAS={novas.Length}; target={recipe.duration:F3}s; validated={validation.simulatedSeconds:F3}s; length={route.Length:F3}m\n{validation.message}\nPlanning={planTimer.Elapsed.TotalMilliseconds:F3}ms; editor bake so far={bakeTimer.Elapsed.TotalMilliseconds:F3}ms; observed managed heap delta={GC.GetTotalMemory(false)-managedBefore} bytes (not peak memory).\n");
    File.WriteAllText("Assets/_Beatsprint/Procedural/Recipe_"+hash+".json",JsonUtility.ToJson(recipe,true));
    AssetDatabase.SaveAssets();Debug.Log(File.ReadAllText("TestResults/ProceduralGeneration.txt"));
   } finally {

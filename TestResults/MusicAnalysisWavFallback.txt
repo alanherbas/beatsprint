@@ -1,0 +1,2 @@
+Status=Complete; profile=1F6855544C95A17C0E98C40C89CF76C003C68046B25A2D3FA211EF5FA7817D51; PCM=Original PCM WAV blocks; duration=185.172900s; sampleRate=48000; channels=2; windows=8678; onsets=250; impacts=5; sections=18; elapsed=2150.083ms; estimated managed buffers/features=429056 bytes; observed managed heap delta=7073792 bytes; native PCM estimate=0 bytes (clip load ownership restored on dispose). Original WAV SHA/import unchanged; no playback requested.
+PASS native PCM budget forces bounded original-WAV reader; source/import unchanged.

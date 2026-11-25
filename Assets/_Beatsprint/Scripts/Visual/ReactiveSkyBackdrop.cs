@@ -18,11 +18,12 @@ public sealed class ReactiveSkyBackdrop : MonoBehaviour {
   var material=theme.RuntimeSky;
   AppliedTime=(float)(visuals.clock.MusicTime%10000);
   material.SetFloat("_BackdropStrength",enableBackdrop?Mathf.Clamp01(backdropIntensity):0);
-  material.SetFloat("_SkyMotion",AppliedTime*Mathf.Clamp01(layerMovementSpeed));
-  material.SetFloat("_WaveAmplitude",Mathf.Clamp(largeWaveAmplitude,.02f,.35f));
+  material.SetFloat("_SkyMotion",(float)(visuals.MotionTime%10000)*Mathf.Clamp01(layerMovementSpeed));
+  float expression=visuals.signal && visuals.signal.UseExpressiveProfile?visuals.signal.VisualResponseScale:1;
+  material.SetFloat("_WaveAmplitude",Mathf.Clamp(largeWaveAmplitude*expression,.02f,.35f));
   material.SetFloat("_BeatPulse",Mathf.Clamp01(visuals.Pulse));
   material.SetFloat("_AudioEnergy",visuals.signal?visuals.signal.Rms*Mathf.Clamp01(audioInfluence):0);
-  material.SetFloat("_Overdrive",Mathf.Clamp01(visualizerOverdrive));
+  material.SetFloat("_Overdrive",Mathf.Clamp01(visualizerOverdrive*(visuals.signal && visuals.signal.UseExpressiveProfile?Mathf.Lerp(.25f,1.1f,visuals.signal.ExpressiveIntensity):1)));
   var bands=visuals.signal?visuals.signal.Bands:null;
   material.SetVector("_SpectrumA",bands!=null?new Vector4(bands[0],bands[1],bands[2],bands[3]):Vector4.zero);
   material.SetVector("_SpectrumB",bands!=null?new Vector4(bands[4],bands[5],bands[6],bands[7]):Vector4.zero);

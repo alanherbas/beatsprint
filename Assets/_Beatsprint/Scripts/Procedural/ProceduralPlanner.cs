@@ -4,7 +4,15 @@ using UnityEngine;
 
 namespace Beatsprint {
 public static class ProceduralPlanner {
+#if UNITY_EDITOR
+ public static ProceduralRecipe LastRejectedCandidate {get;private set;}
+#endif
  public const float FrameMarginSeconds=.05f;
+ public static string ConfigSnapshot(ProceduralLevelConfig config) {
+  // Unity object instance IDs vary across Editor launches. Profile content and
+  // parameter snapshots are stored explicitly in musicPlanning instead.
+  return System.Text.RegularExpressions.Regex.Replace(JsonUtility.ToJson(config),"\"(analysisSettings|analysisProfile|expressiveSettings)\":\\{[^}]*\\}","\"$1\":null");
+ }
  public static double DifficultyAt(ProceduralLevelConfig c,double fraction) {
   fraction=Math.Max(0,Math.Min(1,fraction));
   double middle=c.difficultyEnd>=c.difficultyStart?Math.Max(c.difficultyStart,c.difficultyEnd/1.1):c.difficultyEnd;
@@ -13,6 +21,7 @@ public static class ProceduralPlanner {
  struct Layout { public int straights,turns; public double weight; }
  public static ProceduralRecipe Generate(ProceduralLevelConfig config,ProceduralMotionProfile motion,int seed) {
   CheckConfig(config,motion);
+  var musicPlanning=MusicGameplayMapper.Build(config);
   var random=new ProceduralRandom(seed);
   double target=(double)motion.speed*config.trackDurationSeconds;
   var layouts=Layouts(config,target);
@@ -20,20 +29,35 @@ public static class ProceduralPlanner {
   string last="No candidate.";
   var diagnostics=new List<string>();
   for(int attempt=1;attempt<=config.maximumGenerationAttempts;attempt++) {
-   var recipe=new ProceduralRecipe { seed=seed, configJson=JsonUtility.ToJson(config), speed=motion.speed,
+   var recipe=new ProceduralRecipe { seed=seed, configJson=ConfigSnapshot(config), speed=motion.speed,
     duration=config.trackDurationSeconds, bpm=config.bpm, beatOffsetSeconds=config.beatOffsetSeconds,
-    motion=motion.Copy(), generationAttempts=attempt, frameMarginSeconds=FrameMarginSeconds };
-   recipe.segments=BuildSegments(config,target,layouts,ref random);
+    musicPlanning=musicPlanning,motion=motion.Copy(), generationAttempts=attempt, frameMarginSeconds=FrameMarginSeconds };
+   // Reserve the second half of the bounded search for an alternating-turn
+   // ribbon. Its headings stay within one quadrant, so long songs cannot
+   // repeatedly fold the road back onto itself. Full geometry and gameplay
+   // validation still run; this is a candidate strategy, not a bypass.
+   bool alternating=attempt>Math.Max(1,config.maximumGenerationAttempts/2);
+   recipe.segments=BuildSegments(config,target,layouts,ref random,alternating);
    var curve=recipe.CreateCurve(); recipe.length=(float)curve.Length;
    // Float serialization has sub-millimetre rounding; duration remains the requested duration.
    if(!ProceduralGeometry.Validate(curve,out last)) {diagnostics.Add("Attempt "+attempt+": "+last);continue;}
    NovaPatterns.Build(recipe,curve,config,motion,ref random);
-   BuildContent(recipe,curve,config,motion,ref random);
+   if(config.musicMode==ProceduralMusicMode.MusicAwareExpressive && musicPlanning.usedAnalysis) {
+    // Establish the complete pickup trajectory before adding flights. Otherwise
+    // many valid jump starts prevent the later coverage pass from finding a
+    // resting sample, leaving gaps at high BPM. Coverage is checked again below.
+    if(!NovaCoverage.Apply(recipe,config,motion)) {last="Pre-challenge NOVA coverage exceeds maximum empty interval.";diagnostics.Add(last);continue;}
+    MusicalChallengePlanner.Build(recipe,curve,config,motion,ref random);
+   }
+   else BuildContent(recipe,curve,config,motion,ref random);
    recipe.hurdleAlignment=RhythmHurdlePlacement.Align(recipe,config,motion);
    if(!recipe.hurdleAlignment.success) {last=recipe.hurdleAlignment.message;diagnostics.Add(last);continue;}
    if(!NovaCoverage.Apply(recipe,config,motion)) {last="NOVA coverage exceeds maximum empty interval.";diagnostics.Add(last);continue;}
    recipe.validation=ProceduralValidator.Validate(recipe,motion,true);
    recipe.completionValidation=ProceduralValidator.ValidateCompletion(recipe,motion);
+#if UNITY_EDITOR
+   LastRejectedCandidate=recipe;
+#endif
    if(recipe.validation.success && recipe.completionValidation.success) {recipe.repairDiagnostics=diagnostics.ToArray();return recipe;}
    last=recipe.validation.message;
    diagnostics.Add("Attempt "+attempt+": "+last);
@@ -58,12 +82,13 @@ public static class ProceduralPlanner {
   }
   return result;
  }
- static ProceduralSegment[] BuildSegments(ProceduralLevelConfig c,double target,List<Layout> layouts,ref ProceduralRandom random) {
+ static ProceduralSegment[] BuildSegments(ProceduralLevelConfig c,double target,List<Layout> layouts,ref ProceduralRandom random,bool alternating=false) {
   double sum=0; foreach(var candidate in layouts) sum+=candidate.weight;
   double pick=random.Unit()*sum; var layout=layouts[layouts.Count-1];
   foreach(var candidate in layouts) { pick-=candidate.weight; if(pick<=0) { layout=candidate; break; } }
   double remaining=target-layout.turns*c.turnRadius*Math.PI/2;
   int turns=layout.turns; var pieces=new List<ProceduralSegment>();
+  bool nextLeft=false,hasTurn=false;
   double minimum=Math.Max(c.minStraightLength,c.minimumTurnSeparation);
   for(int i=0;i<layout.straights;i++) {
    int after=layout.straights-i-1;
@@ -72,7 +97,9 @@ public static class ProceduralPlanner {
    float length=(float)(after==0?remaining:random.Range(low,high)); remaining-=length;
    pieces.Add(new ProceduralSegment { kind=TrackPieceKind.Straight,length=length,radius=c.turnRadius,width=c.trackWidth });
    if(after>0 && random.Unit()<(double)turns/after) {
-    pieces.Add(new ProceduralSegment { kind=random.Unit()<.5?TrackPieceKind.Left90:TrackPieceKind.Right90,
+    bool left=alternating && hasTurn?nextLeft:random.Unit()<.5;
+    nextLeft=!left;hasTurn=true;
+    pieces.Add(new ProceduralSegment { kind=left?TrackPieceKind.Left90:TrackPieceKind.Right90,
      length=(float)(c.turnRadius*Math.PI/2),radius=c.turnRadius,width=c.trackWidth });
     turns--;
    }
@@ -104,7 +131,8 @@ public static class ProceduralPlanner {
   for(long beat=first;beat<=last;beat++) {
    double time=c.beatOffsetSeconds+beat*step, distance=time*m.speed;
    int segment=curve.SegmentAt(distance); var p=curve.Piece(segment);
-   double difficulty=DifficultyAt(c,time/c.trackDurationSeconds);
+   var musical=MusicGameplayMapper.At(r,c,time);
+   double difficulty=musical.difficulty;
    double depth=.6+.6*difficulty;
    double clearance=FrameMarginSeconds+(depth/2+m.radius)/m.speed+.02;
    int lane=SettledLane(r,m,time,clearance);
@@ -115,7 +143,7 @@ public static class ProceduralPlanner {
     time-lastHazard>=c.minimumReactionTime+lastClearance+clearance) {
     bool nearReward=false;
     foreach(var existing in hazards) if(Math.Abs(existing.distance-distance)/m.speed<c.minimumReactionTime+clearance+.15) {nearReward=true;break;}
-    bool place=!nearReward && streak<c.maximumConsecutiveHazards && random.Unit()<c.obstacleDensity*(.25+.75*difficulty);
+    bool place=!nearReward && streak<c.maximumConsecutiveHazards && random.Unit()<musical.obstacleDensity*(.25+.75*difficulty);
     if(place) {
      var available=new List<int>(); for(int l=-1;l<=1;l++) if(l!=lane && l!=0) available.Add(l);
      int selected=(int)(random.Unit()*available.Count);

@@ -1,0 +1,4 @@
+PASS full-song saved recipe: 185.170s, 2962.720m, 38 segments, 47 hazards, 262 NOVAS; repeat hash identical; finish and all-NOVA certificates passed.
+PASS additional full-song seed 4101: attempts=40, turns=14, NOVAS=264.
+PASS additional full-song seed 2026: attempts=7, turns=8, NOVAS=260.
+PASS 42-second generation regression. Prior v7/v8 saved data not rewritten; generation v9 adds bounded alternating-turn fallback. No validators bypassed.

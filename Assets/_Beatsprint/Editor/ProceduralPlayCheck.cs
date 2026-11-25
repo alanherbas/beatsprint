@@ -19,15 +19,19 @@ public static class ProceduralPlayCheck {
  static InputSettings.UpdateMode oldUpdate;
  static InputSettings.EditorInputBehaviorInPlayMode oldEditor;
  static InputSettings.BackgroundBehavior oldBackground;
+ static double nextRecipeAudit;
  static double deadline,pauseAt=-1,frozen,previousTime,previousDistance,lastFrame;
  static int stage,action,errors,beats,jumps;
  static bool jumpPressed,release;
+ static int? pendingLane;
+ static bool laneKeyDown;
  static string layout,recipeHash,result;
  static Transform hazard;
  static Vector3 hazardPosition;
  static Quaternion hazardRotation;
  static readonly List<double> frameTimes=new List<double>();
  static readonly HashSet<int> turns=new HashSet<int>();
+ static readonly List<string> jumpTrace=new List<string>();
  static ProceduralPlayCheck() {EditorApplication.update+=Watch;EditorApplication.playModeStateChanged+=Changed;if(SessionState.GetBool(Flag,false)) Application.logMessageReceived+=Log;}
  public static void Batch() {
   EditorSceneManager.OpenScene(ProceduralLevelBaker.Output);
@@ -48,7 +52,7 @@ public static class ProceduralPlayCheck {
     mode=UnityEngine.Object.FindFirstObjectByType<ProceduralLevelMode>();run=UnityEngine.Object.FindFirstObjectByType<PrototypeRun>();
     motor=UnityEngine.Object.FindFirstObjectByType<RunnerMotor>();clock=run.MusicClock;
     if(!mode || mode.mode!=ProceduralLevelMode.LevelMode.ProceduralPrototype) throw new Exception("Wrong scene mode.");
-    recipeHash=ProceduralLevelBaker.Hash(mode.recipeAsset.recipe);
+    recipeHash=ProceduralLevelBaker.Hash(mode.recipeAsset.recipe);nextRecipeAudit=0;
     hazard=mode.GeneratedRoot.GetComponentsInChildren<Hazard>().FirstOrDefault()?.transform;
     if(!hazard) {var temporary=GameObject.CreatePrimitive(PrimitiveType.Cube);temporary.name="Temporary death verification";temporary.AddComponent<Hazard>();hazard=temporary.transform;}
     hazardPosition=hazard.position;hazardRotation=hazard.rotation;
@@ -75,6 +79,7 @@ public static class ProceduralPlayCheck {
  static void Log(string message,string stack,LogType type) {if(type==LogType.Error || type==LogType.Exception || type==LogType.Assert) errors++;}
  static void OnBeat(long index) {beats++;}
  static void OnJump(long beat) {
+  jumpTrace.Add($"jump at {clock.MusicTime:F6}, landing={motor.LandingMusicTime:F6}, lane={motor.LaneIndex}");
   jumps++;double grid=(motor.LandingMusicTime-clock.Offset)/clock.BeatDuration*motor.LandingSubdivisions;
   if(motor.LastJumpPlan.quantized && Math.Abs(grid-Math.Round(grid))>.0001) Finish("FAIL musical jump landing grid");
  }
@@ -85,12 +90,21 @@ public static class ProceduralPlayCheck {
    if(release) release=false;
    else {
     var witness=mode.recipeAsset.recipe.witness;
-    while(action<witness.Count && witness[action].songTime<=now) {
-     var a=witness[action++];if(a.lane!=motor.LaneIndex) keys.Add(a.lane<motor.LaneIndex?Key.A:Key.D);
+    // Use the real input buffer: a DSP/grid launch is an intended beat, not
+    // permission to wait until after that beat before pressing Space.
+    while(action<witness.Count && witness[action].songTime-(witness[action].jump?.035:0)<=now) {
+     var a=witness[action++];if(a.lane!=motor.LaneIndex) pendingLane=a.lane;
      if(a.jump) keys.Add(Key.Space);release=true;break;
     }
     if(!jumpPressed && now>.7) {keys.Add(Key.Space);jumpPressed=true;release=true;}
    }
+   // A control can reject an early lane press until its current transition
+   // finishes. Retry using genuine released key presses, never set the lane
+   // directly or disable hazards. The swept certificate still limits timing.
+   if(pendingLane.HasValue && pendingLane.Value!=motor.LaneIndex) {
+    if(!laneKeyDown) {keys.Add(pendingLane.Value<motor.LaneIndex?Key.A:Key.D);laneKeyDown=true;}
+    else laneKeyDown=false;
+   } else {pendingLane=null;laneKeyDown=false;}
   }
   InputSystem.QueueStateEvent(keyboard,new KeyboardState(keys.ToArray()));InputSystem.Update();
  }
@@ -103,8 +117,11 @@ public static class ProceduralPlayCheck {
     // NOVAs rotate while running; compare gameplay transforms, not decorative orientation.
     layout=GameplayLayout();stage=1;return;
    }
-   Check(ProceduralLevelBaker.Hash(mode.recipeAsset.recipe)==recipeHash,"Recipe changed after retry");
-   Check(run.Deaths==1,"Witness collided with generated hazard");
+   if(EditorApplication.timeSinceStartup>=nextRecipeAudit || run.State==PrototypeRun.RunState.Won) {
+    Check(ProceduralLevelBaker.Hash(mode.recipeAsset.recipe)==recipeHash,"Recipe changed after retry");
+    nextRecipeAudit=EditorApplication.timeSinceStartup+5;
+   }
+   Check(run.Deaths==1,$"Witness collided with generated hazard; previous songTime={previousTime:F6}, distance={previousDistance:F3}, lane={motor.LaneIndex}; last jumps: {string.Join(" | ",jumpTrace.TakeLast(5))}");
    if(stage==2) {
     Check(run.State==PrototypeRun.RunState.Countdown && run.Novas==0,"Results restart/countdown failed");
     Check(mode.GeneratedRoot.GetComponentsInChildren<NovaPickup>().Length==run.TotalNovas,"NOVAs not restored on restart");

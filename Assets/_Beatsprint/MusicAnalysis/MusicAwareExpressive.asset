@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8490b6fd377a74488655b56fa392d16, type: 3}
+  m_Name: MusicAwareExpressive
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.MusicAwareExpressiveProfile
+  analysis:
+    lowerPercentile: 10
+    upperPercentile: 90
+    shortSeconds: 0.35
+    mediumSeconds: 4
+    longSeconds: 16
+    globalEnergyWeight: 0.45
+    localContrastWeight: 0.15
+    spectralFluxWeight: 0.25
+    onsetWeight: 0.15
+    noiseFloorRelative: 0.035
+    response:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.03
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3
+        value: 0.12
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 0.7
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  challenges:
+    targetChallengesPer8Beats:
+    - 1
+    - 3
+    - 5
+    - 7
+    - 8
+    maxChallengeGapNormal: 4
+    maxChallengeGapHighEnergy: 2
+    challengePatternLength: 4
+    challengeRestInterval: 0.5
+    highEnergyPressure: 0.85
+  visualIntensity: 1
+  waveAmplitude: 2.4
+  barSensitivity: 2.2
+  transientResponse: 1.4
+  visualSmoothingSeconds: 0.18

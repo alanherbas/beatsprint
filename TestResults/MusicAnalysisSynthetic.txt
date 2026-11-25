@@ -1,0 +1,1 @@
+PASS synthetic: silence; constant tone/RMS; stereo antiphase; bass/mid/treble; rising/falling envelopes; 23 localized periodic transients; 9 stable alternating sections/0 impact candidates; deterministic analysis/JSON; manual precedence; short/NaN/failed reads; 120s block source, max read 1024 frames, estimated buffers 186760 bytes.

@@ -12,17 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f7089e17ef864d41aaa1dd1c744e101, type: 3}
   m_Name: ProceduralLevelConfig
   m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.ProceduralLevelConfig
+  musicMode: 2
+  enableMusicAwareGeneration: 1
+  analysisSettings: {fileID: 11400000, guid: 14b582fc8b6c58b40979cf495a414bca, type: 2}
+  analysisProfile: {fileID: 11400000, guid: be2abdb59abc3574192eebad40dcb0ee, type: 2}
+  expressiveSettings: {fileID: 11400000, guid: 89e40b52f472e5b468f3b8d939226c27, type: 2}
+  musicGameplay:
+    musicalDifficultyInfluence: 0.7
+    minimumObstacleDensity: 0.1
+    maximumObstacleDensity: 0.75
+    buildUpInfluence: 0.35
+    impactInfluence: 0.2
+    planningIntervalSeconds: 0.5
+  expectedAudioSourceIdentifier: b33aa4722e6cdd74ca412141d5b1d79b:93C627601155F768E0D90BA98F948472098144445AEB22AA0202EC533E222691:48000:2:8888301:{"loadType":0,"sampleRateSetting":0,"sampleRateOverride":44100,"compressionFormat":1,"quality":1.0,"conversionMode":0,"preloadAudioData":false}:False
+  analysisFailureReason: 
   enabledGenerator: 1
-  seed: 1880298261
+  seed: -553026859
   useRandomSeed: 0
-  trackDurationSeconds: 42
+  trackDurationSeconds: 185.17294
   bpm: 134
   beatOffsetSeconds: 0
   initialSafeSeconds: 3
   finalSafeSeconds: 3
   minStraightLength: 88
   maxStraightLength: 208
-  minimumTurnSeparation: 28.8
+  minimumTurnSeparation: 12.8
   turnProbability: 0.65
   obstacleDensity: 0.45
   novaDensity: 0.7

@@ -1,0 +1,5 @@
+Started isolated CharacterController/InputSystem test.
+PASS 90 BPM: 16 jumps / 10s; max observed hold interval=0.6827s; grounded starts, unique subdivisions, bounded landing corrections, bounded height, release.
+PASS 134 BPM: 22 jumps / 10s; max observed hold interval=0.6613s; grounded starts, unique subdivisions, bounded landing corrections, bounded height, release.
+PASS 180 BPM: 30 jumps / 10s; max observed hold interval=0.3413s; grounded starts, unique subdivisions, bounded landing corrections, bounded height, release.
+PASS actual normal contacts=72, mean=0.393667s min=0.277333s max=0.576000s, max quantized contact error=0.000000s; legacy eighth-grid plans 0/72; whole-beat cadence checked at each held launch; actual 0.65m hurdles cleared at 180 BPM. Actual target FPS 30/60/144 and Fixed Timestep .01/.02/.033333 respectively at 90/134/180 BPM; special held section verified. Grid-buffered taps, hold ten seconds, release, minimum height, unchanged W speed, pause/death/countdown/rearm. Original scene restored.

@@ -1,5 +1,7 @@
 # Beatsprint — Fase 03.3: Reactive Sky
 
+> Fase05.1: Parkour_Prototype activa interpolación de perfil/onda, attack/release independientes y fase visual continua. Configuración, diagnóstico y pruebas en [README_PARKOUR_RHYTHM_FEEL.md](README_PARKOUR_RHYTHM_FEEL.md). Los runners mantienen sus flags de presentación anteriores; el texto histórico siguiente describe su configuración original.
+
 El fondo conserva Aero Pop, las paletas y los adornos anteriores. Añade seis modos de visualización, con cambios cada 16 beats (7.16 segundos a 134 BPM) y mezcla de dos beats. Burbujas, anillos y cintas anteriores permanecen visibles y flotan suavemente. No modifica el reloj, la canción ni los controles.
 
 ## Arquitectura

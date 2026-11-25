@@ -1,0 +1,1 @@
+PASS real Play expressive visual sampling: quiet frames=1209, high frames=1227; RMS quiet/high=0.131/0.463; pulse quiet/high=0.299/0.607; wave scale quiet/high=0.674/1.749; saturated band samples=0.00%; low/high screenshots captured=True/True. Not a human perception or comfort assessment. Shared immutable recipe/profile identity=True.

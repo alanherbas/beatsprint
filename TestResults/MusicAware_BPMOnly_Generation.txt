@@ -1,0 +1,3 @@
+PASS version=8; seed=1880298261; hash=A285408CBA7829EB447882C4; segments=7; turns=3; obstacles=15; NOVAS=53; target=42.000s; validated=42.000s; length=672.000m
+Certified timed witness, swept collision clearance and 53 NOVAs.
+Planning=96.110ms; editor bake so far=1183.524ms; observed managed heap delta=3547136 bytes (not peak memory).

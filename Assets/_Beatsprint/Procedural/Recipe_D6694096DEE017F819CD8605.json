@@ -1,0 +1,953 @@
+{
+    "seed": -553026859,
+    "version": 10,
+    "generationAttempts": 2,
+    "configJson": "{\"musicMode\":0,\"enableMusicAwareGeneration\":true,\"analysisSettings\":null,\"analysisProfile\":null,\"expressiveSettings\":null,\"musicGameplay\":{\"musicalDifficultyInfluence\":0.699999988079071,\"minimumObstacleDensity\":0.10000000149011612,\"maximumObstacleDensity\":0.75,\"buildUpInfluence\":0.3499999940395355,\"impactInfluence\":0.20000000298023225,\"planningIntervalSeconds\":0.5},\"expectedAudioSourceIdentifier\":\"b33aa4722e6cdd74ca412141d5b1d79b:93C627601155F768E0D90BA98F948472098144445AEB22AA0202EC533E222691:48000:2:8888301:{\\\"loadType\\\":0,\\\"sampleRateSetting\\\":0,\\\"sampleRateOverride\\\":44100,\\\"compressionFormat\\\":1,\\\"quality\\\":1.0,\\\"conversionMode\\\":0,\\\"preloadAudioData\\\":false}:False\",\"analysisFailureReason\":\"\",\"enabledGenerator\":true,\"seed\":-553026859,\"useRandomSeed\":false,\"trackDurationSeconds\":42.0,\"bpm\":134.0,\"beatOffsetSeconds\":0.0,\"initialSafeSeconds\":3.0,\"finalSafeSeconds\":3.0,\"minStraightLength\":88.0,\"maxStraightLength\":208.0,\"minimumTurnSeparation\":12.800000190734864,\"turnProbability\":0.6499999761581421,\"obstacleDensity\":0.44999998807907107,\"novaDensity\":0.699999988079071,\"difficultyStart\":0.15000000596046449,\"difficultyEnd\":0.6499999761581421,\"beatSubdivision\":2,\"hurdleBeatSubdivision\":2,\"minimumReactionTime\":0.6000000238418579,\"maximumConsecutiveHazards\":2,\"useMovingObstacles\":false,\"novaPatternWeights\":[{\"kind\":0,\"weight\":1.0},{\"kind\":1,\"weight\":1.0},{\"kind\":2,\"weight\":1.0},{\"kind\":3,\"weight\":1.0},{\"kind\":4,\"weight\":1.0},{\"kind\":5,\"weight\":1.0},{\"kind\":6,\"weight\":0.800000011920929},{\"kind\":7,\"weight\":1.0},{\"kind\":8,\"weight\":0.6000000238418579}],\"maximumSameLaneNovas\":4,\"novaVariation\":0.949999988079071,\"novaPatternDifficulty\":0.699999988079071,\"minimumNovaSpacingSeconds\":0.30000001192092898,\"novaRestSeconds\":0.20000000298023225,\"maximumNovaGapSeconds\":1.5,\"minimumNovaGroup\":3,\"maximumNovaGroup\":5,\"trackWidth\":9.0,\"turnRadius\":12.0,\"maximumGenerationAttempts\":64}",
+    "repairDiagnostics": [
+        "Attempt 1: Witness swept collision with hazard 3 at song time 14.6423."
+    ],
+    "speed": 16.0,
+    "duration": 42.0,
+    "length": 672.0,
+    "bpm": 134.0,
+    "beatOffsetSeconds": 0.0,
+    "frameMarginSeconds": 0.05000000074505806,
+    "motion": {
+        "speed": 16.0,
+        "laneChangeSeconds": 0.1599999964237213,
+        "radius": 0.35499998927116396,
+        "bodyHeight": 1.649999976158142,
+        "jumpHeight": 1.7999999523162842,
+        "minJumpHeight": 1.2000000476837159,
+        "maxGravity": 220.0,
+        "maxFallSpeed": 30.0,
+        "minAirTime": 0.15000000596046449,
+        "subdivisions": 8,
+        "inputSubdivisions": 4,
+        "normalJumpTiming": {
+            "matchBeatCadence": true,
+            "beatLandingLeadSeconds": 0.03500000014901161,
+            "minimumBeatFlightSeconds": 0.2199999988079071,
+            "maximumBeatFlightSeconds": 0.5600000023841858,
+            "targetFlightSeconds": 0.5199999809265137,
+            "minimumFlightSeconds": 0.49000000953674319,
+            "maximumFlightSeconds": 0.5600000023841858,
+            "maximumLandingAdjustment": 0.029999999329447748,
+            "quantizationTolerance": 0.000009999999747378752
+        },
+        "novaPickupRadius": 0.6200000047683716
+    },
+    "segments": [
+        {
+            "kind": 0,
+            "length": 125.83122253417969,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 1,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 88.7408218383789,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 2,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 95.44293975830078,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 1,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 90.80989074707031,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 2,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 88.59576416015625,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 2,
+            "length": 18.84955596923828,
+            "radius": 12.0,
+            "width": 9.0
+        },
+        {
+            "kind": 0,
+            "length": 88.33158111572266,
+            "radius": 12.0,
+            "width": 9.0
+        }
+    ],
+    "hazards": [
+        {
+            "distance": 75.223876953125,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.7270166277885437
+        },
+        {
+            "distance": 111.0447769165039,
+            "lane": -1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.7446435689926148
+        },
+        {
+            "distance": 111.0447769165039,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.7446435689926148
+        },
+        {
+            "distance": 189.8507537841797,
+            "lane": -1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.7834228873252869
+        },
+        {
+            "distance": 211.34327697753907,
+            "lane": -1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.7939990758895874
+        },
+        {
+            "distance": 304.47760009765627,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.8415918946266174
+        },
+        {
+            "distance": 397.6119384765625,
+            "lane": 1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.8856592774391174
+        },
+        {
+            "distance": 426.2686462402344,
+            "lane": -1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.8997608423233032
+        },
+        {
+            "distance": 426.2686462402344,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.8997608423233032
+        },
+        {
+            "distance": 497.91046142578127,
+            "lane": -1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.9350147843360901
+        },
+        {
+            "distance": 497.91046142578127,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.9350147843360901
+        },
+        {
+            "distance": 512.2388305664063,
+            "lane": -1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.9420655369758606
+        },
+        {
+            "distance": 540.8955078125,
+            "lane": 1,
+            "height": 0.6499999761581421,
+            "width": 1.649999976158142,
+            "depth": 0.9563597440719605
+        },
+        {
+            "distance": 598.208984375,
+            "lane": -1,
+            "height": 2.700000047683716,
+            "width": 1.649999976158142,
+            "depth": 0.9705340266227722
+        }
+    ],
+    "novas": [
+        {
+            "coverage": false,
+            "distance": 53.73134231567383,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 64.47761535644531,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 75.223876953125,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 85.97014617919922,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 96.71641540527344,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 107.46268463134766,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 118.20895385742188,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 128.95523071289063,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 139.7014923095703,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 150.44775390625,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 168.35821533203126,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 175.5223846435547,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 182.6865692138672,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 189.8507537841797,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 200.59701538085938,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 211.34327697753907,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 222.0895538330078,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 232.8358154296875,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 243.58209228515626,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 254.32835388183595,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 265.0746154785156,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 275.8208923339844,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 282.9850769042969,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 290.1492614746094,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 304.47760009765627,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 315.223876953125,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 325.97015380859377,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 336.7164306640625,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 347.4626770019531,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 358.2089538574219,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 368.9552307128906,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 379.7015075683594,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 390.44775390625,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 397.6119384765625,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 404.776123046875,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 411.9403076171875,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 422.6865539550781,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 433.4328308105469,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 444.1791076660156,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 454.9253845214844,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 465.671630859375,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 476.41790771484377,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 487.1641845703125,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 497.91046142578127,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 508.6567077636719,
+            "lane": 1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 519.4030151367188,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": false,
+            "distance": 530.1492309570313,
+            "lane": -1,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 540.8955078125,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 551.6417846679688,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 562.3880615234375,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 573.1343383789063,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 583.880615234375,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 594.6268920898438,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 605.3731079101563,
+            "lane": 0,
+            "height": 0.824999988079071
+        },
+        {
+            "coverage": true,
+            "distance": 616.119384765625,
+            "lane": 0,
+            "height": 0.824999988079071
+        }
+    ],
+    "witness": [
+        {
+            "songTime": 0.0,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 3.05820894241333,
+            "lane": -1,
+            "jump": false
+        },
+        {
+            "songTime": 5.553134441375732,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 10.22238826751709,
+            "lane": 1,
+            "jump": false
+        },
+        {
+            "songTime": 12.045671463012696,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 16.938806533813478,
+            "lane": -1,
+            "jump": false
+        },
+        {
+            "songTime": 18.314329147338868,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 18.72985076904297,
+            "lane": -1,
+            "jump": false
+        },
+        {
+            "songTime": 19.401493072509767,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 24.102985382080079,
+            "lane": -1,
+            "jump": false
+        },
+        {
+            "songTime": 25.92626953125,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 31.491044998168947,
+            "lane": 1,
+            "jump": false
+        },
+        {
+            "songTime": 32.16268539428711,
+            "lane": 0,
+            "jump": false
+        },
+        {
+            "songTime": 32.834327697753909,
+            "lane": -1,
+            "jump": false
+        },
+        {
+            "songTime": 33.314327239990237,
+            "lane": 0,
+            "jump": false
+        }
+    ],
+    "validation": {
+        "success": true,
+        "message": "Certified timed witness, swept collision clearance and 55 NOVAs.",
+        "collectedNovas": 55,
+        "simulationSteps": 6013,
+        "simulatedSeconds": 42.0
+    },
+    "musicPlanning": {
+        "mappingVersion": 2,
+        "requestedMode": 0,
+        "usedAnalysis": false,
+        "fallbackReason": "BPMOnly explicitly selected.",
+        "analysisFingerprint": "",
+        "analysisSnapshotJson": "",
+        "mappingParametersJson": "{\"musicalDifficultyInfluence\":0.699999988079071,\"minimumObstacleDensity\":0.10000000149011612,\"maximumObstacleDensity\":0.75,\"buildUpInfluence\":0.3499999940395355,\"impactInfluence\":0.20000000298023225,\"planningIntervalSeconds\":0.5}",
+        "expressiveSettingsJson": "",
+        "windows": []
+    },
+    "challenges": {
+        "requested": 0,
+        "placed": 0,
+        "repaired": 0,
+        "curveRejected": 0,
+        "spacingRejected": 0,
+        "physicsRejected": 0,
+        "maxGap": 0.0,
+        "opportunities": [],
+        "message": ""
+    },
+    "centerlineTiming": true,
+    "hurdleAlignment": {
+        "checkedHurdles": 10,
+        "shiftedRows": 2,
+        "removedHurdles": 0,
+        "success": true,
+        "message": "Full hurdle depth/radius and 50ms arrival uncertainty certified for continuous whole-beat jumps (0/16.7/33.3ms launch latency)."
+    },
+    "completionWitness": [
+        {
+            "songTime": 0.0,
+            "lane": 0,
+            "jump": false
+        }
+    ],
+    "completionValidation": {
+        "success": true,
+        "message": "Certified timed witness, swept collision clearance and 37 NOVAs.",
+        "collectedNovas": 37,
+        "simulationSteps": 6004,
+        "simulatedSeconds": 42.0
+    },
+    "novaPatterns": [
+        {
+            "kind": 7,
+            "firstNova": 0,
+            "count": 4,
+            "startTime": 3.3582088947296144,
+            "endTime": 5.373134136199951
+        },
+        {
+            "kind": 4,
+            "firstNova": 10,
+            "count": 4,
+            "startTime": 10.522388458251954,
+            "endTime": 11.86567211151123
+        },
+        {
+            "kind": 4,
+            "firstNova": 21,
+            "count": 3,
+            "startTime": 17.238805770874025,
+            "endTime": 18.134328842163087
+        },
+        {
+            "kind": 2,
+            "firstNova": 24,
+            "count": 2,
+            "startTime": 19.029850006103517,
+            "endTime": 19.701492309570314
+        },
+        {
+            "kind": 4,
+            "firstNova": 32,
+            "count": 4,
+            "startTime": 24.402984619140626,
+            "endTime": 25.74626922607422
+        },
+        {
+            "kind": 3,
+            "firstNova": 43,
+            "count": 4,
+            "startTime": 31.119403839111329,
+            "endTime": 33.13432693481445
+        },
+        {
+            "kind": 0,
+            "firstNova": 4,
+            "count": 1,
+            "startTime": 6.04477596282959,
+            "endTime": 6.04477596282959
+        },
+        {
+            "kind": 0,
+            "firstNova": 5,
+            "count": 1,
+            "startTime": 6.7164177894592289,
+            "endTime": 6.7164177894592289
+        },
+        {
+            "kind": 0,
+            "firstNova": 6,
+            "count": 1,
+            "startTime": 7.388059616088867,
+            "endTime": 7.388059616088867
+        },
+        {
+            "kind": 0,
+            "firstNova": 7,
+            "count": 1,
+            "startTime": 8.059701919555664,
+            "endTime": 8.059701919555664
+        },
+        {
+            "kind": 0,
+            "firstNova": 8,
+            "count": 1,
+            "startTime": 8.731343269348145,
+            "endTime": 8.731343269348145
+        },
+        {
+            "kind": 0,
+            "firstNova": 9,
+            "count": 1,
+            "startTime": 9.402984619140625,
+            "endTime": 9.402984619140625
+        },
+        {
+            "kind": 0,
+            "firstNova": 14,
+            "count": 1,
+            "startTime": 12.537313461303711,
+            "endTime": 12.537313461303711
+        },
+        {
+            "kind": 0,
+            "firstNova": 15,
+            "count": 1,
+            "startTime": 13.208954811096192,
+            "endTime": 13.208954811096192
+        },
+        {
+            "kind": 0,
+            "firstNova": 16,
+            "count": 1,
+            "startTime": 13.880597114562989,
+            "endTime": 13.880597114562989
+        },
+        {
+            "kind": 0,
+            "firstNova": 17,
+            "count": 1,
+            "startTime": 14.552238464355469,
+            "endTime": 14.552238464355469
+        },
+        {
+            "kind": 0,
+            "firstNova": 18,
+            "count": 1,
+            "startTime": 15.223880767822266,
+            "endTime": 15.223880767822266
+        },
+        {
+            "kind": 0,
+            "firstNova": 19,
+            "count": 1,
+            "startTime": 15.895522117614746,
+            "endTime": 15.895522117614746
+        },
+        {
+            "kind": 0,
+            "firstNova": 20,
+            "count": 1,
+            "startTime": 16.567163467407228,
+            "endTime": 16.567163467407228
+        },
+        {
+            "kind": 0,
+            "firstNova": 26,
+            "count": 1,
+            "startTime": 20.37313461303711,
+            "endTime": 20.37313461303711
+        },
+        {
+            "kind": 0,
+            "firstNova": 27,
+            "count": 1,
+            "startTime": 21.044776916503908,
+            "endTime": 21.044776916503908
+        },
+        {
+            "kind": 0,
+            "firstNova": 28,
+            "count": 1,
+            "startTime": 21.71641731262207,
+            "endTime": 21.71641731262207
+        },
+        {
+            "kind": 0,
+            "firstNova": 29,
+            "count": 1,
+            "startTime": 22.388059616088868,
+            "endTime": 22.388059616088868
+        },
+        {
+            "kind": 0,
+            "firstNova": 30,
+            "count": 1,
+            "startTime": 23.059701919555665,
+            "endTime": 23.059701919555665
+        },
+        {
+            "kind": 0,
+            "firstNova": 31,
+            "count": 1,
+            "startTime": 23.73134422302246,
+            "endTime": 23.73134422302246
+        },
+        {
+            "kind": 0,
+            "firstNova": 36,
+            "count": 1,
+            "startTime": 26.417909622192384,
+            "endTime": 26.417909622192384
+        },
+        {
+            "kind": 0,
+            "firstNova": 37,
+            "count": 1,
+            "startTime": 27.08955192565918,
+            "endTime": 27.08955192565918
+        },
+        {
+            "kind": 0,
+            "firstNova": 38,
+            "count": 1,
+            "startTime": 27.761194229125978,
+            "endTime": 27.761194229125978
+        },
+        {
+            "kind": 0,
+            "firstNova": 39,
+            "count": 1,
+            "startTime": 28.432836532592775,
+            "endTime": 28.432836532592775
+        },
+        {
+            "kind": 0,
+            "firstNova": 40,
+            "count": 1,
+            "startTime": 29.104476928710939,
+            "endTime": 29.104476928710939
+        },
+        {
+            "kind": 0,
+            "firstNova": 41,
+            "count": 1,
+            "startTime": 29.776119232177736,
+            "endTime": 29.776119232177736
+        },
+        {
+            "kind": 0,
+            "firstNova": 42,
+            "count": 1,
+            "startTime": 30.44776153564453,
+            "endTime": 30.44776153564453
+        },
+        {
+            "kind": 0,
+            "firstNova": 47,
+            "count": 1,
+            "startTime": 33.80596923828125,
+            "endTime": 33.80596923828125
+        },
+        {
+            "kind": 0,
+            "firstNova": 48,
+            "count": 1,
+            "startTime": 34.47761154174805,
+            "endTime": 34.47761154174805
+        },
+        {
+            "kind": 0,
+            "firstNova": 49,
+            "count": 1,
+            "startTime": 35.149253845214847,
+            "endTime": 35.149253845214847
+        },
+        {
+            "kind": 0,
+            "firstNova": 50,
+            "count": 1,
+            "startTime": 35.82089614868164,
+            "endTime": 35.82089614868164
+        },
+        {
+            "kind": 0,
+            "firstNova": 51,
+            "count": 1,
+            "startTime": 36.49253845214844,
+            "endTime": 36.49253845214844
+        },
+        {
+            "kind": 0,
+            "firstNova": 52,
+            "count": 1,
+            "startTime": 37.164180755615237,
+            "endTime": 37.164180755615237
+        },
+        {
+            "kind": 0,
+            "firstNova": 53,
+            "count": 1,
+            "startTime": 37.835819244384769,
+            "endTime": 37.835819244384769
+        },
+        {
+            "kind": 0,
+            "firstNova": 54,
+            "count": 1,
+            "startTime": 38.50746154785156,
+            "endTime": 38.50746154785156
+        }
+    ],
+    "rejectedNovaPatterns": 0,
+    "repairedNovaPatterns": 0,
+    "novaPatternAttempts": 6
+}

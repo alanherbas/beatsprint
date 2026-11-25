@@ -1,0 +1,5 @@
+PASS unchanged historical recipe v7: Assets/_Beatsprint/Procedural/Recipe_7FFA1FF02C8576F2F1AB9586.asset
+PASS unchanged historical recipe v8: Assets/_Beatsprint/Procedural/Recipe_A072534922B550F4D7A078F2.asset
+PASS unchanged historical recipe v9: Assets/_Beatsprint/Procedural/Recipe_79B4302414E49F2E18470E2D.asset
+PASS manual intensity/section precedence and immutable original; constant amplitude/spectrum with no onsets does not become high intensity; synthetic silence/rise/fall/onsets/FFT/channel/NaN tests passed.
+PASS updated developer UI instantiated with timeline; appearance not manually reviewed.

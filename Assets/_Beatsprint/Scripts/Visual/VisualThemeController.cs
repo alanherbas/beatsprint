@@ -13,6 +13,7 @@ public struct ThemeMaterial {
 }
 [DisallowMultipleComponent]
 public sealed class VisualThemeController : MonoBehaviour {
+ public MusicFeatureProvider features;
  [SerializeField] VisualThemeData initialTheme;
  [SerializeField] BeatClock clock;
  [SerializeField] BeatReactiveVisual pulse;
@@ -111,6 +112,7 @@ public sealed class VisualThemeController : MonoBehaviour {
  }
  void Apply() {
   float beat=reactiveEmission?pulse.Pulse:0;
+  if(features && features.UsingAnalysis && features.settings) beat*=Mathf.Lerp(.25f,1.2f,features.Current.visualIntensity);
   if(punch && punch.enableStrongBeatReaction) beat*=Mathf.Clamp(punch.beatPulseIntensity,0,2)*Mathf.Clamp(punch.beatEmissionMultiplier,1,3);
   for(int i=0;i<live.Length;i++) if(live[i]) {
    Color c=ColorFor(Current,materials[i].role); c.a=materials[i].asset.GetColor("_BaseColor").a;

@@ -1,0 +1,1 @@
+PASS beat cadence: 65 BPM/FPS combinations, 2897 starts, 45..600 BPM and 15..240 FPS; exact consecutive whole-beat starts at 60..180 BPM; safe bounded fallback at extremes; duration 0.220000..0.560000s, protected apex, gravity cap and ballistic endpoint verified.

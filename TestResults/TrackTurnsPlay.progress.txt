@@ -2,27 +2,27 @@ Started real Play Mode test. Existing hazards are disabled at runtime after one 
 PASS: actual hazard collision caused death and stopped music.
 PASS: retry countdown, route distance, centre lane and initial orientation restored.
 PASS: pause/resume preserves music and route state.
-Inject A at s=112.26643204689 lane=0
-Applied A held=True edge=True type=Manual frame=865
+Inject A at s=112.000015899539 lane=0
+Applied A held=True edge=True type=Manual frame=862
 Observed input edge; current=True lane=-1
-Inject D at s=125.120172786713 lane=-1
-Applied D held=True edge=True type=Manual frame=918
+Inject D at s=125.119965326786 lane=-1
+Applied D held=True edge=True type=Manual frame=916
 Observed input edge; current=True lane=0
-Inject D at s=132.051612906999 lane=0
-Applied D held=True edge=True type=Manual frame=945
+Inject D at s=132.053060396825 lane=0
+Applied D held=True edge=True type=Manual frame=943
 Observed input edge; current=True lane=1
-Inject A at s=143.004313900735 lane=1
-Applied A held=True edge=True type=Manual frame=981
+Inject A at s=143.003778366533 lane=1
+Applied A held=True edge=True type=Manual frame=979
 Observed input edge; current=True lane=0
-Inject A at s=250.204382985499 lane=0
-Applied A held=True edge=True type=Manual frame=1383
+Inject A at s=250.205141423431 lane=0
+Applied A held=True edge=True type=Manual frame=1381
 Observed input edge; current=True lane=-1
-Inject D at s=263.325182294409 lane=-1
-Applied D held=True edge=True type=Manual frame=1428
+Inject D at s=263.3262788591 lane=-1
+Applied D held=True edge=True type=Manual frame=1426
 Observed input edge; current=True lane=0
-Inject D at s=270.117979397771 lane=0
-Applied D held=True edge=True type=Manual frame=1452
+Inject D at s=270.117672477709 lane=0
+Applied D held=True edge=True type=Manual frame=1450
 Observed input edge; current=True lane=1
-Inject A at s=286.124067716552 lane=1
-Applied A held=True edge=True type=Manual frame=1518
+Inject A at s=286.124888582346 lane=1
+Applied A held=True edge=True type=Manual frame=1516
 Observed input edge; current=True lane=0

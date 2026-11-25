@@ -1,0 +1,2 @@
+PASS 24 BPMOnly/MusicAware seed cases (12 seeds); 5 aware layouts repaired; 0 failed; 12/12 changed content, 12 unique aware recipes; deterministic despite different profile object IDs; both safety certificates, hurdle clearance and immutable profile snapshot passed.
+Synthetic alternating sections: actual high-energy hazards/s=0.3745, low-energy=0.2308; planned high density >1.5x low in every seed. Conservative safety repairs retained. 10 fallback scenarios match BPM-only layout and disclose reason; version 7 saved recipe validates. Elapsed=4.793s.

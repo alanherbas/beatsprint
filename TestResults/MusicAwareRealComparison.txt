@@ -1,0 +1,1 @@
+PASS freak_it.wav, same seed 1880298261, BPM 134: BPMOnly obstacles/NOVAS=15/53; MusicAware=12/51; analysis snapshot 0FA091101B38D604AFA0F3CEB1CD56866BB88C9978087139BC1B1ED1315BC907; quiet planned density=0.2351, active=0.4265. Both recipes retain finish/all-NOVA/hurdle certificates; different content without tempo/physics changes.

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fea377e7c64951949baa610e2ed07fc9, type: 3}
+  m_Name: AnalysisSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.MusicAnalysisSettings
+  parameters:
+    windowSize: 2048
+    analysisHopSize: 1024
+    fftSize: 2048
+    energySmoothing: 0.18
+    contextSeconds: 4
+    trendSeconds: 2
+    onsetSensitivity: 2.5
+    onsetMinimumSeparation: 0.12
+    onsetMinimumStrength: 0.12
+    sectionMinimumDuration: 4
+    sectionConfirmationSeconds: 0.6
+    lowEnergyThreshold: 0.3
+    highEnergyThreshold: 0.75
+    energyHysteresis: 0.08
+    risingTrendThreshold: 0.035
+    impactContrast: 0.22
+    impactDuration: 0.8
+    impactCooldown: 6
+    bassUpperHz: 250
+    midUpperHz: 2500
+    silenceRms: 0.00001
+    minimumClipSeconds: 0.5
+    maximumClipSeconds: 3600
+    maximumWindows: 200000
+    maximumNativePcmMegabytes: 256

@@ -2,6 +2,15 @@ using UnityEngine;
 namespace Beatsprint {
 [CreateAssetMenu(menuName="Beatsprint/Procedural Level Config")]
 public sealed class ProceduralLevelConfig : ScriptableObject {
+ [Header("Offline music-aware planning")]
+ public ProceduralMusicMode musicMode=ProceduralMusicMode.BPMOnly;
+ public bool enableMusicAwareGeneration=true;
+ public MusicAnalysisSettings analysisSettings;
+ public MusicAnalysisProfileAsset analysisProfile;
+ public MusicAwareExpressiveProfile expressiveSettings;
+ public MusicGameplayParameters musicGameplay=new MusicGameplayParameters();
+ [HideInInspector] public string expectedAudioSourceIdentifier;
+ [HideInInspector] public string analysisFailureReason;
  public bool enabledGenerator=true;
  public int seed=4101;
  public bool useRandomSeed;

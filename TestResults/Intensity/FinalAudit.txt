@@ -1,0 +1,1 @@
+PASS low-level constant stereo 440Hz PCM tone: max expressive=0.4972, impacts=0; audit slots=369, recorded=369; section budgets/rejections/substitutions visible; serialized feature provider resolves correct type.

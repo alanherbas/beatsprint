@@ -1,4 +1,13 @@
-﻿> Fase 04.1b: la especificación vigente de patrones, vuelo y resultados está en las secciones finales de esta guía. Las cifras de 04.1 se conservan como historial.
+> Fase 04.2b: el modo MusicAwareExpressive, las nuevas señales multiescala, desafíos obligatorios certificados y visuales compartidos se documentan en [README_MUSICAL_INTENSITY.md](README_MUSICAL_INTENSITY.md). Se conservan BPMOnly/MusicAware y los perfiles anteriores. Las cifras de versiones previas permanecen como historial.
+
+> Corrección posterior: configuración de canción completa 185.17 s; generación v9 añade respaldo determinista de curvas alternadas para evitar agotar intentos por autointersecciones en recorridos largos. Mantiene validadores y compatibilidad con recetas v7/v8. Las cifras previas de 42 s se conservan como historial.
+
+> Fase 04.2: análisis offline, BPMOnly/MusicAware y recetas v8 están documentados en [README_MUSIC_AWARE_GENERATION.md](README_MUSIC_AWARE_GENERATION.md). Las recetas v7 siguen admitidas. El validador de final y todas las NOVAS permanece obligatorio.
+
+La escena Procedural_Prototype incluye MusicAware generado para freak_it.wav (134 BPM), seed 1880298261: 42 s, 672 m, cuatro curvas, doce obstáculos y 51 NOVAS. No se reanaliza ni regenera al morir. Prototype_01 conserva el modo fijo. Los datos previos de esta guía se conservan como historial.
+> Fase 04.1b: la especificación vigente de patrones, vuelo y resultados está en las secciones finales de esta guía. Las cifras de 04.1 se conservan como historial.
+
+> Fase 05: el nuevo [Parkour_Prototype](README_PARKOUR_MOVEMENT.md) es manual y libre en 3D. Este generador y sus validadores continúan perteneciendo al runner de tres carriles; no se han aplicado a parkour. FixedPrototype, BPMOnly, MusicAware y MusicAwareExpressive permanecen disponibles en las escenas anteriores.
 
 # Beatsprint — Fase 04.1: generación procedural determinista
 

@@ -1,0 +1,1 @@
+PASS scene isolation, one session/motor/BeatClock, >100m 3D route, straight lateral projection, backtracking, checkpoints, explicit ledge; SHA256 of old scenes/RunnerMotor/camera/session/music/validator unchanged.

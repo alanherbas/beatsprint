@@ -38,7 +38,7 @@ public sealed class ProceduralValidation {
 }
 [Serializable]
 public sealed class ProceduralRecipe {
- public const int CurrentVersion=7;
+ public const int CurrentVersion=10;
  public int seed, version=CurrentVersion, generationAttempts;
  public string configJson;
  public string[] repairDiagnostics=Array.Empty<string>();
@@ -51,6 +51,8 @@ public sealed class ProceduralRecipe {
  public ProceduralNova[] novas=Array.Empty<ProceduralNova>();
  public List<ProceduralWitnessAction> witness=new List<ProceduralWitnessAction>();
  public ProceduralValidation validation;
+ public MusicPlanningProfile musicPlanning;
+ public MusicalChallengeReport challenges;
  public bool centerlineTiming=true;
  public RhythmHurdleReport hurdleAlignment;
  public List<ProceduralWitnessAction> completionWitness=new List<ProceduralWitnessAction>();

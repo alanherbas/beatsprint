@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fb97890c60630a47bd68805bc5baf13, type: 3}
+  m_Name: ParkourRhythmFeel
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.Parkour.ParkourRhythmFeelSettings
+  perfectWindow: 0.05
+  goodWindow: 0.12
+  perfectMultiplier: 1.25
+  goodMultiplier: 1.12
+  enableStyleScore: 1
+  showActionLabel: 0
+  ringDuration: 0.42
+  ringRadius: 1.05
+  emissionAccent: 0.65
+  pulseDecay: 0.18
+  earMotionDegrees: 9
+  idleBob: 0.018
+  freeColor: {r: 0.1, g: 0.85, b: 1, a: 1}
+  goodColor: {r: 0.9, g: 0.35, b: 0.8, a: 1}
+  perfectColor: {r: 0.65, g: 1, b: 0.2, a: 1}
+  sfxVolume: 0.55
+  musicVolume: 0.75
+  rhythmFeedbackVolume: 0.35
+  uiVolume: 0.5
+  maximumSimultaneousSfx: 6
+  jumpSfx: {fileID: 8300000, guid: 97fa76eda2f45ef40acd75dc37edee92, type: 3}
+  landingSfx: {fileID: 8300000, guid: 74e069ab867b5d947ba24c9f9a8ad46a, type: 3}
+  slideSfx: {fileID: 8300000, guid: e9c06eacf8f74884abe69b4fb158a8cd, type: 3}
+  bounceSfx: {fileID: 8300000, guid: 77f7692140fb9f548a8cb08a50914374, type: 3}
+  perfectSfx: {fileID: 8300000, guid: 79ad2c8b6b000934e89a5f1e96cf38ae, type: 3}
+  landHardSfx: {fileID: 8300000, guid: a752e7121f19bf04fa348fe367715b46, type: 3}
+  ledgeGrabSfx: {fileID: 8300000, guid: df2bab73a00599640a379ebd6c674305, type: 3}
+  climbSfx: {fileID: 8300000, guid: 0a0b1d4fecae0bf4698a8e884595f13d, type: 3}
+  goodSfx: {fileID: 8300000, guid: f5b1f4a90e17f6b49b1d6ba3d9700104, type: 3}
+  novaCollectSfx: {fileID: 8300000, guid: 5cc1e5652620de8488c7c2c95db3b314, type: 3}
+  checkpointSfx: {fileID: 8300000, guid: 12a5e5c397a5bb946b858c52ea6d9004, type: 3}
+  deathSfx: {fileID: 8300000, guid: 0c70422adf8bb9d498577f0d36f0fe65, type: 3}
+  musicGroup: {fileID: 0}
+  gameplayGroup: {fileID: 0}
+  rhythmGroup: {fileID: 0}
+  uiGroup: {fileID: 0}
+  sameSoundCooldown: 0.04
+  hardLandingSfxSpeed: 11.5
+  showRhythmHud: 1
+  judgementDuration: 0.8
+  synthesizeMissingSfx: 0
+  showDebugPanel: 0

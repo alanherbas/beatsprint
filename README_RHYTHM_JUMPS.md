@@ -1,5 +1,7 @@
 ﻿> Vigente: vuelo adaptado al BPM y repetición mantenida en beats completos. Ver README_BEAT_CADENCE.md; los valores y cifras anteriores quedan como historial.
 
+> Alcance: este documento describe el runner musical conservado. La Fase 05 usa un salto libre independiente, documentado en [README_PARKOUR_MOVEMENT.md](README_PARKOUR_MOVEMENT.md); no reemplaza RhythmJumpGate ni altera esta cadencia en las escenas anteriores.
+
 # Beatsprint — saltos estables (Fase 04.1b)
 
 Esta especificación sustituye las reglas históricas de un beat completo de vuelo de las fases 03.x. Los controles siguen siendo A/D y Espacio; W no cambia la velocidad. Countdown: 3 segundos.

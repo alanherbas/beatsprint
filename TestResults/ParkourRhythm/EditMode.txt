@@ -1,0 +1,4 @@
+PASS 468 symmetric full-beat classifications, 90/134/180 BPM, offsets, distant beats, exact +/-50ms and +/-120ms boundaries, +/-1ms and immediately outside thresholds.
+PASS 1001 continuous PCM-feature queries; RMS/bands interpolation, clip-end silence and profile immutability; planner lookup unchanged.
+PASS attack/release at 15/30/60/144/240 FPS, independent time constants, zero-time freeze.
+PASS original runner scenes, ParkourMotor and BeatClock SHA256 preserved; all pre-phase colliders identical; idempotent scene setup; one clock.

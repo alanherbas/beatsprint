@@ -1,0 +1,1 @@
+PASS idempotent Editor configuration; pre-phase colliders and transforms identical; one clock and one visible rhythm HUD; held gravity28/height1.7 unchanged; 27 boundary cases and100/50/0 awards; original runner scenes, RunnerMotor and BeatClock SHA256 unchanged;12 assigned original clips validated in AudioPCM.csv. No procedural3D gameplay contrast certification.

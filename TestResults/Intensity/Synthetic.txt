@@ -1,0 +1,11 @@
+Native AudioClip.GetData: non-empty PCM at 30s, source/import identity unchanged. No playback.
+PASS synthetic BPM=90 seed=0, rows=7, NOVAS=54, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=90 seed=1, rows=9, NOVAS=52, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=90 seed=2, rows=10, NOVAS=54, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=134 seed=0, rows=14, NOVAS=52, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=134 seed=1, rows=12, NOVAS=51, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=134 seed=2, rows=10, NOVAS=53, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=180 seed=0, rows=14, NOVAS=52, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=180 seed=1, rows=10, NOVAS=53, attempts=1; exact repeat and both certificates.
+PASS synthetic BPM=180 seed=2, rows=9, NOVAS=53, attempts=2; exact repeat and both certificates.
+Synthetic generation: 9 valid, 9 repaired candidates/layouts; 0 failed. All tests kept the real song BPM unchanged.

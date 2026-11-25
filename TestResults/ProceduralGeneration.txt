@@ -1,2 +1,3 @@
-PASS version=7; seed=1880298261; hash=7FFA1FF02C8576F2F1AB9586; segments=7; turns=3; obstacles=15; NOVAS=53; target=42.000s; validated=42.000s; length=672.000m
-Certified timed witness, swept collision clearance and 53 NOVAs.
+PASS version=10; seed=-553026859; hash=DBD7AD13F69A6B3D7BC31A43; segments=35; turns=12; obstacles=197; NOVAS=261; target=185.173s; validated=185.173s; length=2962.767m
+Certified timed witness, swept collision clearance and 261 NOVAs.
+Planning=7357.897ms; editor bake so far=16028.580ms; observed managed heap delta=105582592 bytes (not peak memory).

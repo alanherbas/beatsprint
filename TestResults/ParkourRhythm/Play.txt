@@ -1,0 +1,15 @@
+PASS parkour rhythm feedback Play suite
+PASS Actual scene bindings: single clock, interpolated profile, fixed FX/SFX pools.
+PASS Real out-of-beat Space jump executed immediately; landing effects/SFX, pooled ring capture, no auto-run or physics scaling.
+PASS Future Bounce feedback seam works without adding a movement ability.
+PASS 0.8s pause freezes DSP-relative musical presentation, ears/envelopes; rejects queued actions.
+PASS 24-action stress: constant pools/object count, maximum voices enforced, no physical impulses.
+PASS Independent music gain layer applied/restored without changing clip pitch or tempo.
+PASS live target 30 FPS: continuous waveform motion sampled; active profile=True.
+PASS live target 60 FPS: continuous waveform motion sampled; active profile=True.
+PASS live target 144 FPS: continuous waveform motion sampled; active profile=True.
+PASS Wave motion advances between 30Hz sample reads, independent of FixedUpdate.
+PASS death/countdown/respawn clears action state and envelopes, pools remain fixed, one clock. Frames Editor median=7.07ms p95=17.04ms across mixed target rates; not a standalone benchmark. 106 between-read motion samples; mode maximum frame weight delta 0.0983.
+PASS Selected real-profile quiet/strong windows for offline-profile visual contrast measurement (test-only seeks).
+PASS Quiet window 113.0s: smoothed intensity 0.0337, wave scale 0.3708.
+PASS strong window 168.0s: intensity 0.7625, wave scale 1.9012; same profile, same DSP clock, source pitch 1.0. No subjective listening claim.

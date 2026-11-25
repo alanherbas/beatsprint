@@ -18,6 +18,11 @@ public sealed class ReactiveSkyController : MonoBehaviour {
  [Range(.1f,1)] public float beatPulseDuration=.6f;
  [Range(0,3)] public float audioReactivityStrength=1.2f;
  [Range(0,3)] public float waveScrollSpeed=.8f;
+ [Tooltip("Seconds. Zero preserves legacy transition measured in beats.")]
+ [Range(0,3)] public float transitionDurationSeconds;
+ public bool expressiveMotionSpeed;
+ public double MotionTime {get;private set;}
+ double previousMotionTime=-1;
  [Range(1,12)] public int visibleStations=10;
  public bool useThemePalette=true;
  [Tooltip("Additional quieter modes vary by station while the main mode keeps cycling.")]
@@ -50,11 +55,13 @@ public sealed class ReactiveSkyController : MonoBehaviour {
  }
  bool Allowed(int mode)=>mode>=0 && mode<6 && enabledModes!=null && mode<enabledModes.Length && enabledModes[mode];
  void ResetVisuals() {
+  MotionTime=clock?clock.MusicTime:0;previousMotionTime=MotionTime;
   lastBeat=long.MinValue;onset=double.NegativeInfinity;Pulse=0;transitioning=false;CurrentMode=initialMode;
   for(int i=0;i<6;i++) Weights[i]=0;
   if(!Allowed((int)CurrentMode)) for(int i=0;i<6;i++) if(Allowed(i)) {CurrentMode=(SkyVisualizerMode)i;break;}
   if(Allowed((int)CurrentMode)) Weights[(int)CurrentMode]=1;
  }
+ public void ResetPresentation(){ResetVisuals();lastTime=clock?clock.MusicTime:0;}
  void OnBeat(long beat) {
   if(beat<=lastBeat) return;
   lastBeat=beat;ReceivedBeats++;onset=clock.Offset+beat*clock.BeatDuration;
@@ -76,9 +83,16 @@ public sealed class ReactiveSkyController : MonoBehaviour {
   double now=clock.MusicTime;
   if(now<lastTime || (now<=0 && !clock.IsPlaying)) ResetVisuals();
   lastTime=now;
-  if(clock.IsPlaying) Pulse=BeatReactiveVisual.Envelope(now,onset,clock.BeatDuration*Mathf.Clamp(beatPulseDuration,.1f,1),null)*Mathf.Clamp(beatPulseIntensity,0,2);
+  if(expressiveMotionSpeed && clock.IsPlaying){double dt=previousMotionTime<0?0:System.Math.Max(0,now-previousMotionTime);MotionTime+=dt*Mathf.Lerp(.65f,1.35f,signal?signal.ExpressiveIntensity:0);}
+  else if(!expressiveMotionSpeed)MotionTime=now;
+  previousMotionTime=now;
+  if(clock.IsPlaying) {
+   float expression=signal && signal.UseExpressiveProfile?Mathf.Lerp(.25f,1.15f,signal.ExpressiveIntensity):1;
+   Pulse=Mathf.Clamp(BeatReactiveVisual.Envelope(now,onset,clock.BeatDuration*Mathf.Clamp(beatPulseDuration,.1f,1),null)*Mathf.Clamp(beatPulseIntensity,0,2)*expression+(signal?signal.TransientAccent*.15f:0),0,2);
+  }
   if(transitioning) {
-   float t=Mathf.SmoothStep(0,1,Mathf.Clamp01((float)((now-transitionStart)/(clock.BeatDuration*Mathf.Clamp(transitionBeats,.25f,4)))));
+   double duration=transitionDurationSeconds>0?transitionDurationSeconds:clock.BeatDuration*Mathf.Clamp(transitionBeats,.25f,4);
+   float t=Mathf.SmoothStep(0,1,Mathf.Clamp01((float)((now-transitionStart)/duration)));
    for(int i=0;i<6;i++) Weights[i]=Mathf.Lerp(from[i],i==(int)CurrentMode?1:0,t);
    if(t>=1) transitioning=false;
   }
@@ -92,10 +106,10 @@ public sealed class ReactiveSkyController : MonoBehaviour {
    if(mode==(panel.station+2)%6) weight=Mathf.Max(weight,Mathf.Clamp(supportingVisualizerOpacity,0,.6f));
    bool visible=enableAudioReactiveBackground && panel.station<Mathf.Clamp(visibleStations,1,12) && Allowed(mode) && weight>.001f;
    panel.SetVisible(visible);
-   if(visible) panel.Animate(now,Pulse,weight,signal,Mathf.Clamp(audioReactivityStrength,0,3),Mathf.Clamp(waveScrollSpeed,0,3),a,b,c);
+   if(visible) panel.Animate(MotionTime,Pulse,weight,signal,Mathf.Clamp(audioReactivityStrength,0,3),Mathf.Clamp(waveScrollSpeed,0,3),a,b,c);
   }
   if(rest!=null) for(int i=0;i<rest.Length;i++) if(floatingAccents[i]) {
-   float phase=(float)now*Mathf.Clamp(decorationDriftSpeed,0,2)*(1+i%3*.2f)+i;
+   float phase=(float)MotionTime*Mathf.Clamp(decorationDriftSpeed,0,2)*(1+i%3*.2f)+i;
    float amount=enableAudioReactiveBackground?Mathf.Clamp(decorationDriftAmplitude,0,2):0;
    Vector3 drift=i%3==0?new Vector3(Mathf.Sin(phase)*.8f,Mathf.Sin(phase*.5f)*.35f,0):
     i%3==1?new Vector3(0,Mathf.Sin(phase)*.7f,Mathf.Cos(phase*.65f)*.3f):

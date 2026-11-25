@@ -1,0 +1,2 @@
+PASS Edit Mode: stored real profile reloads; UI Toolkit timeline populated with energy/planned difficulty, section/event list and actions; manual correction saved to NEW profile and takes precedence; original profile and active recipe unchanged. Controls instantiated programmatically; visual window appearance not manually inspected.
+PASS original-WAV block reader budget fallback; no playback.

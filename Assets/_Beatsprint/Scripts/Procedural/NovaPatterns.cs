@@ -38,11 +38,11 @@ public static class NovaPatterns {
   }
   if(total<=0) throw new ArgumentException("Enable at least one NOVA pattern weight.");
  }
- static NovaPatternKind Pick(ProceduralLevelConfig c,double difficulty,ref ProceduralRandom random) {
+ static NovaPatternKind Pick(ProceduralLevelConfig c,double difficulty,MusicPlanningPoint musical,ref ProceduralRandom random) {
   double total=0;
-  foreach(var w in c.novaPatternWeights) total+=Weight(w,c,difficulty);
+  foreach(var w in c.novaPatternWeights) total+=Weight(w,c,difficulty)*MusicGameplayMapper.PatternWeight(w.kind,musical);
   double roll=random.Unit()*total;
-  foreach(var w in c.novaPatternWeights) { roll-=Weight(w,c,difficulty);if(roll<=0 && w.weight>0) return w.kind; }
+  foreach(var w in c.novaPatternWeights) { roll-=Weight(w,c,difficulty)*MusicGameplayMapper.PatternWeight(w.kind,musical);if(roll<=0 && w.weight>0) return w.kind; }
   return NovaPatternKind.ShortLine;
  }
  static double Weight(NovaPatternWeight w,ProceduralLevelConfig c,double difficulty) {
@@ -65,8 +65,10 @@ public static class NovaPatterns {
    while(cursor+2*spacing+lead<end) {
     if(c.novaDensity<=0) {cursor+=spacing+c.novaRestSeconds;cursor=Grid(cursor,step,c.beatOffsetSeconds);continue;}
     r.novaPatternAttempts++;
-    var kind=Pick(c,ProceduralPlanner.DifficultyAt(c,cursor/c.trackDurationSeconds),ref random);
+    var musical=MusicGameplayMapper.At(r,c,cursor);
+    var kind=Pick(c,musical.difficulty,musical,ref random);
     int count=c.minimumNovaGroup+(int)(random.Unit()*(c.maximumNovaGroup-c.minimumNovaGroup+1));
+    if(musical.musicAware && musical.kind==MusicSectionKind.LowEnergy) count=c.minimumNovaGroup;
     int side=random.Unit()<.5?-1:1;
     bool arc=kind==NovaPatternKind.Arc || kind==NovaPatternKind.RiskReward;
     if(arc) count=Math.Min(3,c.maximumSameLaneNovas);

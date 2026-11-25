@@ -1,0 +1,39 @@
+rms: min=0.000010; P10=0.185965; P50=0.313841; P90=0.512777; max=0.656004
+energy: min=0.000022; P10=0.402717; P50=0.606348; P90=0.849083; max=0.943321
+bass: min=0.000001; P10=0.039008; P50=0.253667; P90=0.887179; max=0.999863
+mid: min=0.000108; P10=0.070219; P50=0.491250; P90=0.831450; max=0.988392
+treble: min=0.000016; P10=0.026399; P50=0.121121; P90=0.292022; max=0.986703
+flux: min=0.000000; P10=0.134762; P50=0.206812; P90=0.362962; max=0.999933
+Expressive: P10=0.000; P50=0.000; P90=0.000; floor%=NaN; saturated%=NaN
+WARNING expressive intensity is too flat.
+Onsets=249; impacts=6; profile=0FA091101B38D604AFA0F3CEB1CD56866BB88C9978087139BC1B1ED1315BC907; generation v10; mode=MusicAware; usedAnalysis=True; fallback=
+Objects=34; distinct challenge rows=27; NOVAS=260; row rate=0.146/s; max gap incl curve/safe zones=24.403s; hurdle removed=0; shifted=4; attempts=37; certificate repairs before acceptance=36
+Prior candidate: Attempt 29: Road intersects itself at ribbon cells 10 and 570.
+Prior candidate: Attempt 30: Road intersects itself at ribbon cells 599 and 865.
+Prior candidate: Attempt 31: Road intersects itself at ribbon cells 878 and 1278.
+Prior candidate: Attempt 32: Witness swept collision with hazard 7 at song time 33.4482.
+Prior candidate: Attempt 33: Witness swept collision with hazard 6 at song time 23.8362.
+Prior candidate: Attempt 34: Witness swept collision with hazard 21 at song time 83.3946.
+Prior candidate: Attempt 35: Witness swept collision with hazard 2 at song time 8.2424.
+Prior candidate: Attempt 36: Witness swept collision with hazard 11 at song time 51.8065.
+LowEnergy 0.00..6.44s confidence=0.58: energy=0.698; musicalIntensity=0.668; desired=0.171; requestedDensity=0.284; target/8beats=0.00; actualRows=1; actual/8beats=0.56; maxGap=3.81s; NOVAS=5; jump/dodge=0/0
+RisingEnergy 6.44..21.61s confidence=0.56: energy=0.730; musicalIntensity=0.741; desired=0.217; requestedDensity=0.449; target/8beats=0.00; actualRows=3; actual/8beats=0.71; maxGap=6.16s; NOVAS=22; jump/dodge=0/0
+NormalEnergy 21.61..27.95s confidence=0.56: energy=0.707; musicalIntensity=0.699; desired=0.237; requestedDensity=0.390; target/8beats=0.00; actualRows=1; actual/8beats=0.57; maxGap=4.89s; NOVAS=9; jump/dodge=0/0
+RisingEnergy 27.95..34.99s confidence=0.56: energy=0.723; musicalIntensity=0.741; desired=0.270; requestedDensity=0.446; target/8beats=0.00; actualRows=0; actual/8beats=0.00; maxGap=7.04s; NOVAS=10; jump/dodge=0/0
+NormalEnergy 34.99..66.43s confidence=0.53: energy=0.502; musicalIntensity=0.503; desired=0.288; requestedDensity=0.372; target/8beats=0.00; actualRows=2; actual/8beats=0.23; maxGap=12.76s; NOVAS=45; jump/dodge=0/0
+RisingEnergy 66.43..81.60s confidence=0.57: energy=0.726; musicalIntensity=0.730; desired=0.408; requestedDensity=0.448; target/8beats=0.00; actualRows=3; actual/8beats=0.71; maxGap=5.43s; NOVAS=23; jump/dodge=0/0
+NormalEnergy 81.60..92.61s confidence=0.58: energy=0.641; musicalIntensity=0.629; desired=0.417; requestedDensity=0.383; target/8beats=0.00; actualRows=3; actual/8beats=0.98; maxGap=6.27s; NOVAS=16; jump/dodge=0/0
+RisingEnergy 92.61..98.90s confidence=0.59: energy=0.698; musicalIntensity=0.708; desired=0.477; requestedDensity=0.459; target/8beats=0.00; actualRows=1; actual/8beats=0.57; maxGap=4.78s; NOVAS=10; jump/dodge=0/0
+NormalEnergy 98.90..105.73s confidence=0.58: energy=0.578; musicalIntensity=0.576; desired=0.450; requestedDensity=0.378; target/8beats=0.00; actualRows=2; actual/8beats=1.05; maxGap=5.20s; NOVAS=9; jump/dodge=0/0
+LowEnergy 105.73..114.26s confidence=0.53: energy=0.383; musicalIntensity=0.384; desired=0.425; requestedDensity=0.225; target/8beats=0.00; actualRows=1; actual/8beats=0.42; maxGap=5.54s; NOVAS=13; jump/dodge=0/0
+RisingEnergy 114.26..118.27s confidence=0.52: energy=0.407; musicalIntensity=0.407; desired=0.452; requestedDensity=0.408; target/8beats=0.00; actualRows=1; actual/8beats=0.89; maxGap=3.28s; NOVAS=6; jump/dodge=0/0
+NormalEnergy 118.27..147.78s confidence=0.53: energy=0.575; musicalIntensity=0.576; desired=0.542; requestedDensity=0.381; target/8beats=0.00; actualRows=2; actual/8beats=0.24; maxGap=12.99s; NOVAS=42; jump/dodge=0/0
+RisingEnergy 147.78..153.39s confidence=0.52: energy=0.642; musicalIntensity=0.639; desired=0.612; requestedDensity=0.434; target/8beats=0.00; actualRows=2; actual/8beats=1.28; maxGap=3.61s; NOVAS=9; jump/dodge=0/0
+NormalEnergy 153.39..158.78s confidence=0.60: energy=0.656; musicalIntensity=0.663; desired=0.627; requestedDensity=0.387; target/8beats=0.00; actualRows=1; actual/8beats=0.66; maxGap=3.41s; NOVAS=8; jump/dodge=0/0
+HighEnergy 158.78..170.73s confidence=0.55: energy=0.795; musicalIntensity=0.797; desired=0.686; requestedDensity=0.542; target/8beats=0.00; actualRows=2; actual/8beats=0.60; maxGap=6.72s; NOVAS=17; jump/dodge=0/0
+WARNING high-energy gap exceeds 4 beats; inspect curve exclusions, reaction limits and rejection counters. Targets are not certified quotas.
+RisingEnergy 170.73..176.19s confidence=0.52: energy=0.853; musicalIntensity=0.863; desired=0.724; requestedDensity=0.460; target/8beats=0.00; actualRows=1; actual/8beats=0.66; maxGap=4.34s; NOVAS=7; jump/dodge=0/0
+HighEnergy 176.19..185.17s confidence=0.59: energy=0.480; musicalIntensity=0.478; desired=0.608; requestedDensity=0.494; target/8beats=0.00; actualRows=1; actual/8beats=0.40; maxGap=8.75s; NOVAS=9; jump/dodge=0/0
+WARNING high-energy gap exceeds 4 beats; inspect curve exclusions, reaction limits and rejection counters. Targets are not certified quotas.
+
+Generation time=17.522s; seed=-553026859; both certificates PASS

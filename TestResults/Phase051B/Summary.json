@@ -1,0 +1,21 @@
+﻿{
+    "date":  "2026-11-25",
+    "scene":  "Parkour_Prototype",
+    "cadence_cases":  72,
+    "required_cases_passed":  68,
+    "diagnostic_cases":  4,
+    "main134_inputs":  72,
+    "main134_jumps":  72,
+    "main134_mean_flight":  0.40446119444444451,
+    "main134_min_flight":  0.39916,
+    "main134_max_flight":  0.41014,
+    "held_mean_flight":  0.68046825,
+    "held_min_flight":  0.666816,
+    "held_max_flight":  0.688733,
+    "assigned_original_sfx":  12,
+    "voice_budget":  6,
+    "full_music_visuals":  "PASS",
+    "human_audio_listening_performed":  false,
+    "standalone_benchmark_performed":  false,
+    "procedural_3d_gameplay_contrast_validated":  false
+}

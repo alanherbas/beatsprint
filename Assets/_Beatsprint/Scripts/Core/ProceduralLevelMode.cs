@@ -9,6 +9,7 @@ public sealed class ProceduralLevelMode : MonoBehaviour {
  public ProceduralRecipeAsset recipeAsset;
  [SerializeField] float actualDurationSeconds;
  public float ActualDurationSeconds=>actualDurationSeconds;
+ public ProceduralMusicMode MusicMode=>config?config.musicMode:ProceduralMusicMode.BPMOnly;
  [SerializeField] RunnerMotor motor;
  [SerializeField] PrototypeRun run;
  [SerializeField] BeatClock clock;
@@ -44,7 +45,7 @@ public sealed class ProceduralLevelMode : MonoBehaviour {
   motor.SetCenterlineRhythmTiming(generated && recipeAsset.recipe.version>=7 && recipeAsset.recipe.centerlineTiming);
   motor.SetRoute(route);run.Configure(motor,clock,follow,generated?generatedNovas:fixedNovas,route.Length);
   if(generated && Application.isPlaying && clock.Track && clock.Track.Clip && Math.Abs(clock.Track.Clip.length-recipeAsset.recipe.duration)>.25)
-   Debug.LogWarning("BEATSPRINT: target route duration differs from clip duration. Route endpoint controls victory; the musical clock continues after clip end and completion stops playback.",this);
+   Debug.LogWarning($"BEATSPRINT: generated recipe lasts {recipeAsset.recipe.duration:F3}s; audio lasts {clock.Track.Clip.length:F3}s. Config target: {(config?config.trackDurationSeconds:recipeAsset.recipe.duration):F3}s. Changing config does not rebuild the scene: Generate level must succeed before the new duration is playable. Route endpoint controls victory.",this);
  }
  [ContextMenu("Preview Fixed Prototype")]
  public void PreviewFixed() { if(Application.isPlaying) return; mode=LevelMode.FixedPrototype;Apply(); }

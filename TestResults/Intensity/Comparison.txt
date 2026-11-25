@@ -1,0 +1,4 @@
+﻿BPMOnly: rows=37; highRows=15; lowRows=9; highRate=0.2162/s; lowRate=0.1851/s; contrast=1.168x; commonHighDuration=69.376s; commonLowDuration=48.619s
+MusicAware: rows=27; highRows=16; lowRows=7; highRate=0.2306/s; lowRate=0.1440/s; contrast=1.602x; commonHighDuration=69.376s; commonLowDuration=48.619s
+MusicAwareExpressive: rows=79; highRows=36; lowRows=11; highRate=0.5189/s; lowRate=0.2263/s; contrast=2.294x; commonHighDuration=69.376s; commonLowDuration=48.619s
+PASS expressive mapping improves high-energy density and high/low contrast with a common profile and same seed. Rates include curve exclusions and safe zones; they are not guaranteed pattern quotas.
