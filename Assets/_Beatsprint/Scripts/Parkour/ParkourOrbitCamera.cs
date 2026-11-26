@@ -40,7 +40,7 @@ public sealed class ParkourOrbitCamera : MonoBehaviour {
   transform.position=desired;
   float side=Vector3.Dot(motor.Velocity,Vector3.Cross(Vector3.up,HorizontalForward))/Mathf.Max(1,settings.sprintSpeed);
   transform.rotation=rotation*Quaternion.Euler(0,0,-side*settings.cameraTiltIntensity);
-  if(lens) lens.fieldOfView=Mathf.Lerp(lens.fieldOfView,Mathf.Lerp(settings.cameraFov,settings.sprintFov,Mathf.InverseLerp(settings.runSpeed,settings.sprintSpeed,motor.Speed)),snap?1:1-Mathf.Exp(-dt*5));
+  if(lens) lens.fieldOfView=Mathf.Lerp(lens.fieldOfView,Mathf.Lerp(settings.cameraFov,settings.sprintFov,Mathf.InverseLerp(settings.runSpeed,settings.sprintSpeed,motor.Speed))+motor.SlideFeedback*1.5f,snap?1:1-Mathf.Exp(-dt*5));
  }
 }
 }

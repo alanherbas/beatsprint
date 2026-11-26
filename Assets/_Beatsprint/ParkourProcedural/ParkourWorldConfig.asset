@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 084d421b888b536439427795c8ad61ee, type: 3}
+  m_Name: ParkourWorldConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.Parkour.Generation.ParkourWorldConfig
+  seed: 251106
+  useRandomSeed: 0
+  musicMode: 1
+  track: {fileID: 11400000, guid: 678981728e85fcd4aaa1546260c11452, type: 2}
+  analysisProfile: {fileID: 11400000, guid: be2abdb59abc3574192eebad40dcb0ee, type: 2}
+  catalog:
+  - {fileID: 11400000, guid: 9eecf20042dc2fa48896ee2e341cf59b, type: 2}
+  - {fileID: 11400000, guid: 08bd8f2c2487d24418821899ea46b3d9, type: 2}
+  - {fileID: 11400000, guid: 83a5814dd4179bc48b6b485ff6a40b90, type: 2}
+  - {fileID: 11400000, guid: 0f2684f0dd2eaa04e958bac69f33d941, type: 2}
+  - {fileID: 11400000, guid: 1a3825a38c6f3e746bc98f9cd08b989b, type: 2}
+  - {fileID: 11400000, guid: e78ec9c3c27eb2a4289290052f05f1fb, type: 2}
+  - {fileID: 11400000, guid: 8b54c7a8e6227d444b43de691c72f3c7, type: 2}
+  - {fileID: 11400000, guid: 0a4725693d59a5346b829239466a70f9, type: 2}
+  - {fileID: 11400000, guid: 75ae844e8eb11b84f933bfc5f2030900, type: 2}
+  - {fileID: 11400000, guid: 9cb376696f2382f4791046aea9450f69, type: 2}
+  - {fileID: 11400000, guid: 498d8e889de14e946837bb43afb3c78e, type: 2}
+  targetDurationSeconds: 185.17294
+  difficulty: 0.55
+  moduleDensity: 1
+  phraseBeats: 16
+  maximumModules: 120
+  maximumAttempts: 12
+  checkpointEveryModules: 4
+  maximumNovaSpacing: 3.5
+  enableChase: 1
+  baseChaseSpeed: 2.8
+  chasePressure: 0.65
+  chaseGraceSeconds: 3
+  initialLeadDistance: 22
+  checkpointLeadDistance: 24
+  sectionGraceSeconds: 0.8
+  guaranteeEnabledModuleVariety: 1

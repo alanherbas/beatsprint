@@ -1,5 +1,7 @@
 # Beatsprint 2.0 — movimiento libre, Fase 05
 
+Actualización Fase 06: `Parkour_Procedural` reutiliza exactamente este ParkourMotor, sus perfiles corto/mantenido, cámara y sesión. El nuevo grafo captura las capacidades físicas para validar módulos; no añade auto-run, carriles ni cuantización obligatoria. Ver [generación 3D](README_PROCEDURAL_PARKOUR_3D.md). Las afirmaciones de alcance de Fase 05 que siguen son históricas.
+
 Abrir `Assets/_Beatsprint/Scenes/Parkour_Prototype.unity` en Unity6000.5.5f1 y pulsar Play. Esta escena es independiente del runner. Esperar countdown3s; WASD mueve respecto a la orientación horizontal de cámara, S retrocede y soltar detiene. Shift acelera, Espacio salta, Ctrl izquierdo/C inicia slide si hay velocidad o agacha; ESC pausa. R inicia otra partida desde la llegada.
 
 ## Auditoría y arquitectura

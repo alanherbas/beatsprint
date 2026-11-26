@@ -23,6 +23,17 @@ public sealed class ParkourSettings : ScriptableObject {
  public LayerMask environmentMask=1;
  [Header("Slide")]
  [Min(.1f)] public float slideDuration=.65f,slideSpeed=8.5f,minimumSlideSpeed=4,slideDrag=4;
+ [Header("Slope slide — opt-in; legacy scenes retain their original slide")]
+ public bool enableSlopeSliding;
+ [Range(0,2)]public float slideEntryBoost=.8f;
+ [Range(0,12)]public float slideFlatFriction=3.5f,slideDownhillFriction=.7f,slideUphillFriction=5.5f;
+ [Range(0,2)]public float slideGravityInfluence=1;
+ [Range(6,18)]public float slideMaxSpeed=14;
+ [Range(.5f,4)]public float slideMinimumSpeed=2;
+ [Range(0,4)]public float slideSteeringStrength=1.8f;
+ [Range(.3f,2)]public float slideCooldown=1;
+ [Range(.05f,.4f)]public float slideExitBlendTime=.18f;
+ [Range(.65f,3)]public float slideDownhillMaximumDuration=2;
  [Header("Ledges — explicit ParkourClimbable surfaces only")]
  [Range(.2f,1.5f)] public float ledgeReach=.75f;
  [Min(.2f)] public float maximumLedgeHeight=2.4f,hangHandHeight=1.4f;
@@ -56,6 +67,7 @@ public sealed class ParkourSettings : ScriptableObject {
   shortJumpFlightSeconds=Mathf.Clamp(shortJumpFlightSeconds,.32f,.44f);shortTapMaximumHold=Mathf.Clamp(shortTapMaximumHold,.06f,.16f);shortJumpGravity=Mathf.Clamp(shortJumpGravity,32,55);
   acceleration=Mathf.Clamp(acceleration,5,100);deceleration=Mathf.Clamp(deceleration,5,120);maximumFallSpeed=Mathf.Clamp(maximumFallSpeed,10,50);
   slideSpeed=Mathf.Clamp(slideSpeed,2,14);slideDuration=Mathf.Clamp(slideDuration,.2f,1.5f);minimumSlideSpeed=Mathf.Clamp(minimumSlideSpeed,1,sprintSpeed);slideDrag=Mathf.Clamp(slideDrag,1,15);climbDuration=Mathf.Clamp(climbDuration,.25f,1.5f);
+  slideEntryBoost=Mathf.Clamp(slideEntryBoost,0,2);slideFlatFriction=Mathf.Clamp(slideFlatFriction,0,12);slideDownhillFriction=Mathf.Clamp(slideDownhillFriction,0,12);slideUphillFriction=Mathf.Clamp(slideUphillFriction,0,12);slideGravityInfluence=Mathf.Clamp(slideGravityInfluence,0,2);slideMaxSpeed=Mathf.Clamp(slideMaxSpeed,6,18);slideMinimumSpeed=Mathf.Clamp(slideMinimumSpeed,.5f,4);slideSteeringStrength=Mathf.Clamp(slideSteeringStrength,0,4);slideCooldown=Mathf.Clamp(slideCooldown,.3f,2);slideExitBlendTime=Mathf.Clamp(slideExitBlendTime,.05f,.4f);
   countdownSeconds=Mathf.Clamp(countdownSeconds,.2f,10);baseChaseSpeed=Mathf.Clamp(baseChaseSpeed,0,8);
   checkpointLeadDistance=Mathf.Max(dangerDistance+1,checkpointLeadDistance);initialLeadDistance=Mathf.Max(dangerDistance+1,initialLeadDistance);
  }

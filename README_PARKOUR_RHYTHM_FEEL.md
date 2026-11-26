@@ -1,5 +1,7 @@
 # Beatsprint — Fase 05.1: rhythm feel y visuales continuos
 
+Actualización Fase 06: la escena procedural libre mantiene estos efectos, SFX y juicios. MusicFeatureProvider admite un snapshot inmutable del mismo perfil usado para planificar el grafo. Los fondos visuales acompañan al jugador sin desplazar plataformas ni colliders. La música en directo continúa independiente del progreso. Ver [Fase 06](README_PHASE_06_CHECKLIST.md).
+
 Abrir **Assets/_Beatsprint/Scenes/Parkour_Prototype.unity** y pulsar Play. Ya está configurada; no hace falta regenerar el nivel. Se conserva WASD, ratón, Espacio, Shift, Ctrl/C, ESC y R desde resultados. Música de prueba freak_it.wav a134BPM. Las acciones siguen siendo libres: no hay auto-run, espera al beat, cambios de velocidad física por beat ni aterrizaje musical impuesto.
 
 ## Auditoría y protección

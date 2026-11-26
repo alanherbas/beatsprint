@@ -1,5 +1,7 @@
 # Fase 05.1b — cadencia libre, aterrizajes, juicios y SFX
 
+Actualización Fase 06: el pendiente histórico de generación musical 3D se aborda ahora en la escena separada `Parkour_Procedural`. Hay mediciones de composición por sección y recorrido automatizado real; la percepción humana del contraste sigue requiriendo validación manual. Ver [checklist y límites](README_PHASE_06_CHECKLIST.md). El resto de este documento conserva los resultados originales de 05.1b.
+
 Escena: `Assets/_Beatsprint/Scenes/Parkour_Prototype.unity`. Abrir y pulsar Play, sin regenerar. WASD/ratón/Espacio/Shift/Ctrl-C/ESC conservan funciones; R reinicia desde resultados. No se añadió auto-run, carriles ni generador de parkour.
 
 ## Diagnóstico antes de cambiar física

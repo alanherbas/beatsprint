@@ -1,0 +1,1 @@
+PASS continuous course probe: vertical-axis planet spin; rendered scale x=0.5217..0.5943; slow bounded breath; root/trigger unchanged; pause frozen=True; chase multiplier=1.25. 

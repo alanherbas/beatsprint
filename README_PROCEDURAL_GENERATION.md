@@ -11,6 +11,8 @@ La escena Procedural_Prototype incluye MusicAware generado para freak_it.wav (13
 
 # Beatsprint — Fase 04.1: generación procedural determinista
 
+Actualización Fase 06: este generador/validador sigue perteneciendo al runner de tres carriles. El parkour libre usa un grafo y certificados propios, sin alterar las recetas anteriores. Consultar [README_PROCEDURAL_PARKOUR_3D.md](README_PROCEDURAL_PARKOUR_3D.md).
+
 ## Uso
 
 Abrir `Assets/_Beatsprint/Scenes/Prototype_01.unity`, seleccionar **Level generation mode** y elegir **FixedPrototype** o **ProceduralPrototype**. El botón **Preview selected mode** muestra el modo seleccionado; guardar la escena después. En Play, el modo se aplica antes del countdown existente de tres segundos. `Procedural_Prototype.unity` contiene la misma configuración con el modo procedural seleccionado.

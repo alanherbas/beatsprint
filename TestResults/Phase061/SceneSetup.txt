@@ -1,0 +1,1 @@
+PASS restored original NovaStar.asset mesh for 160 pickups; gold shared material and visual-only scale/hover/facing; collider radius .55 and recipe positions untouched; slope slide enabled only on procedural settings. Recipe F773078ED1C2487031754B258397EB8C78D11A45B5310658EEA50FA5E57144F6 unchanged.

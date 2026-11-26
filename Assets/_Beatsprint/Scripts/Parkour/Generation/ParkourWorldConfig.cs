@@ -1,0 +1,28 @@
+using UnityEngine;
+namespace Beatsprint.Parkour.Generation {
+public enum ParkourMusicGeneration { BPMOnly,MusicAware }
+[CreateAssetMenu(menuName="Beatsprint/Parkour/3D World Config")]
+public sealed class ParkourWorldConfig : ScriptableObject {
+ public int seed=251106;public bool useRandomSeed;
+ public ParkourMusicGeneration musicMode=ParkourMusicGeneration.MusicAware;
+ public MusicTrackData track;public MusicAnalysisProfileAsset analysisProfile;public ParkourModuleDefinition[] catalog;
+ [Range(30,600)]public float targetDurationSeconds=185.173f;
+ [Range(0,1)]public float difficulty=.55f;
+ [Range(.5f,1.5f)]public float moduleDensity=1;
+ [Range(4,32)]public int phraseBeats=16;
+ [Range(12,160)]public int maximumModules=120;
+ [Range(1,24)]public int maximumAttempts=12;
+ [Range(2,10)]public int checkpointEveryModules=4;
+ [Range(1,4)]public float maximumNovaSpacing=3.5f;
+ public bool enableChase=true;
+ [Range(.5f,4.5f)]public float baseChaseSpeed=2.8f;
+ [Range(.35f,.9f)]public float chasePressure=.65f;
+ [Range(0,8)]public float chaseGraceSeconds=3;
+ [Range(12,40)]public float initialLeadDistance=22,checkpointLeadDistance=24;
+ [Tooltip("Extra estimated arrival time reserved for looking/adjusting per module.")]
+ [Range(.2f,2)]public float sectionGraceSeconds=.8f;
+ public bool guaranteeEnabledModuleVariety=true;
+ public void Validate(){if(catalog==null||catalog.Length==0||!Finite(targetDurationSeconds)||targetDurationSeconds<20||targetDurationSeconds>600||maximumModules<4||maximumModules>160||maximumAttempts<1||maximumAttempts>24)throw new System.ArgumentException("Incomplete/out-of-budget procedural parkour config.");if(!track||!track.IsValid)throw new System.ArgumentException("A valid manual BPM track is required (audio optional).");if(!Finite(moduleDensity)||moduleDensity<.5f||moduleDensity>1.5f||!Finite(difficulty)||difficulty<0||difficulty>1||phraseBeats<4||checkpointEveryModules<2||!Finite(maximumNovaSpacing)||maximumNovaSpacing<1||maximumNovaSpacing>4||!Finite(baseChaseSpeed)||baseChaseSpeed<.5f||baseChaseSpeed>4.5f||!Finite(chasePressure)||chasePressure<.35f||chasePressure>.9f||!Finite(chaseGraceSeconds)||chaseGraceSeconds<0||!Finite(initialLeadDistance)||initialLeadDistance<5||!Finite(checkpointLeadDistance)||checkpointLeadDistance<5||!Finite(sectionGraceSeconds)||sectionGraceSeconds<.2f)throw new System.ArgumentException("Invalid parkour timing/density/chase ranges.");}
+ static bool Finite(float value)=>!float.IsNaN(value)&&!float.IsInfinity(value);
+}
+}

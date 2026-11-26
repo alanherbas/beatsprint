@@ -40,6 +40,7 @@ public sealed class MusicFeatureProvider : MonoBehaviour {
  public MusicAwareExpressiveProfile settings;
  [Tooltip("Presentation-only interpolation; never changes the procedural snapshot or planner.")]
  public bool interpolatePresentation;
+ [TextArea] public string immutableProfileJson;
  MusicAnalysisProfile profile;
  double lastVisualTime=-1;
  float visualLevel;
@@ -48,7 +49,8 @@ public sealed class MusicFeatureProvider : MonoBehaviour {
  public string ProfileFingerprint=>profile?.fingerprint;
  void Start() {
   var mode=FindAnyObjectByType<ProceduralLevelMode>();
-  if(mode && mode.mode==ProceduralLevelMode.LevelMode.ProceduralPrototype && mode.recipeAsset && mode.recipeAsset.recipe.musicPlanning!=null && mode.recipeAsset.recipe.musicPlanning.usedAnalysis)
+  if(!string.IsNullOrEmpty(immutableProfileJson))profile=JsonUtility.FromJson<MusicAnalysisProfile>(immutableProfileJson);
+  else if(mode && mode.mode==ProceduralLevelMode.LevelMode.ProceduralPrototype && mode.recipeAsset && mode.recipeAsset.recipe.musicPlanning!=null && mode.recipeAsset.recipe.musicPlanning.usedAnalysis)
    profile=JsonUtility.FromJson<MusicAnalysisProfile>(mode.recipeAsset.recipe.musicPlanning.analysisSnapshotJson);
   else if(fallbackProfile) profile=fallbackProfile.profile;
   if(profile!=null && (!profile.Validate(out string reason) || !clock || Math.Abs(profile.bpm-clock.Bpm)>.001 || Math.Abs(profile.beatOffsetSeconds-clock.Offset)>.001)) {Debug.LogWarning("BEATSPRINT visual profile unavailable/incompatible; using live audio.",this);profile=null;}

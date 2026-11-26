@@ -43,7 +43,7 @@ public sealed class ParkourActionFeedback : MonoBehaviour {
   }
   if(slideLines!=null)for(int i=0;i<2;i++){
    var line=slideLines[i];line.enabled=session.motor.State==ParkourMotionState.Sliding;
-   if(line.enabled){Vector3 point=transform.position+Vector3.up*.12f+transform.right*(i==0?-.3f:.3f);line.SetPosition(0,point);line.SetPosition(1,point-transform.forward*Mathf.Clamp(session.motor.Speed*.09f,.2f,.85f));line.startColor=settings.freeColor;var end=settings.freeColor;end.a=0;line.endColor=end;}
+   if(line.enabled){float pressure=session.motor.SlideFeedback;Vector3 point=transform.position+Vector3.up*.12f+transform.right*(i==0?-.3f:.3f);line.SetPosition(0,point);line.SetPosition(1,point-transform.forward*Mathf.Clamp(session.motor.Speed*.09f*(1+pressure*.3f),.2f,1.1f));var start=settings.freeColor;start.a=Mathf.Clamp01(start.a*(1+pressure*.15f));line.startColor=start;var end=start;end.a=0;line.endColor=end;}
   }
  }
 }

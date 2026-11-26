@@ -1,0 +1,1 @@
+PASS same phase/recipe F773078ED1C2487031754B258397EB8C78D11A45B5310658EEA50FA5E57144F6; chase pace +25%, effective cap 3.50m/s, original initial lead/countdown/grace unchanged. Full-reward conservative validation minimum lead 22.00m. NOVAS SpinYaw 45deg/s, scale breath +/-6.5% / 2.8s; collection roots/colliders unchanged.

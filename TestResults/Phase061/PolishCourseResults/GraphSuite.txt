@@ -1,0 +1,35 @@
+PASS seed=1 attempts=1, modules=29, NOVAS=159, expected=195.83s, generation=3143.8ms, 0EF9EA5319D44613950719C2A1D3D3B2D4190D5600426DAFDE9E6C7A3DB70600
+PASS seed=2 attempts=1, modules=29, NOVAS=150, expected=191.84s, generation=1973.6ms, 350162321AD2EE184838D44042F3A8C3BF23462F236FE98D2FB33EB48F822751
+PASS seed=3 attempts=1, modules=28, NOVAS=156, expected=196.55s, generation=2317.9ms, B549DFEE2AE3A6DAE8775E24BBA295F80823CBB147D58E8C1778FE093DFCC209
+PASS seed=4 attempts=1, modules=28, NOVAS=161, expected=195.48s, generation=2630.9ms, 84F7BEDA5DE16FDCA4B20914EB3E3EEBE5B379ACD303C2EB653964BB3E3624D4
+PASS seed=5 attempts=1, modules=28, NOVAS=164, expected=193.39s, generation=2685.2ms, D363F42B5270939D22E36CDD96452B3356E76694B27D6A1285829C3201924697
+PASS seed=6 attempts=1, modules=29, NOVAS=151, expected=195.02s, generation=2007.7ms, 549EA63BE16AC4B4417051D7C7AF5628FD15A82EDEA368AD3C91EB4F920912C0
+PASS seed=7 attempts=1, modules=29, NOVAS=164, expected=192.91s, generation=2443.4ms, 653AE2E0E2309ECE46155A53103A533F700D81FFFE572E92250AA52517B37284
+PASS seed=8 attempts=1, modules=28, NOVAS=154, expected=191.99s, generation=2098.4ms, 320E8C90D506C869A306F04202893E58A23B4F4807C02732013E1500C6EAD1E3
+PASS seed=9 attempts=1, modules=29, NOVAS=165, expected=193.34s, generation=2583.4ms, C8CE85E0E6DC4510268FB070255635D8CDF24BBDE5C5F3447CEAD732B59DB7B1
+PASS seed=10 attempts=1, modules=28, NOVAS=156, expected=192.03s, generation=2298.9ms, E21FB41EFDAE7A2CF9507B3B76718F4A6A22292AA0A5DB79036BA844DB36B9E3
+PASS seed=11 attempts=1, modules=28, NOVAS=151, expected=192.11s, generation=2101.4ms, 9BF8655B14E11367F8EA3346060D306245C4A87868F5F5107E712AC2101051AE
+PASS seed=12 attempts=1, modules=29, NOVAS=165, expected=192.37s, generation=2626.6ms, CB6CBA2B3F1B9009CAB9D53B22483E1BA765BC6B32FCA6A39AA92405911605B2
+PASS seed=13 attempts=1, modules=29, NOVAS=155, expected=197.27s, generation=2008.5ms, 21AC907A364EBBF07C82589654C25AC3B6D11C3A06B81334EC6A6B28ED525CA8
+PASS seed=14 attempts=1, modules=28, NOVAS=168, expected=192.92s, generation=2620.3ms, E916421D220EE4583DAE64A3DD815F43FE9E9B79CA36650821B0E3F863C68264
+PASS seed=15 attempts=1, modules=28, NOVAS=154, expected=194.24s, generation=2267.7ms, 830D44D58944F5511908F664238EB922E764FD7DEACE8ACF51612EC92A2F7FA0
+PASS seed=16 attempts=1, modules=29, NOVAS=171, expected=198.71s, generation=2828.9ms, 801A0C77A7ED03306155994EFAFB82875394CE85DD1A284346B5E4A7DF192C1B
+PASS exact JSON determinism and immutable recipe roundtrip.
+PASS negative disconnected/jump/NOVA/exclusive-reward/overlap cases rejected.
+SAME SEED comparison 251106: BPMOnly modules=28, jumps=17, climbs=1, tunnels=2, expected=196.13s; MusicAware modules=28, jumps=17, climbs=2, tunnels=3, expected=195.77s.
+Music section Impact: modules=2, jumps=3, climbs=0, tunnels=0, challenge/module=1.500, mean intensity=0.644; WideStraight=1, SteppingPlatforms=1
+Music section HighEnergy: modules=7, jumps=5, climbs=2, tunnels=2, challenge/module=1.286, mean intensity=0.696; SlideTunnel=2, LedgeClimb=2, ElevatedPlatform=1, SteppingPlatforms=1, PlatformGap=1
+Music section RisingEnergy: modules=7, jumps=3, climbs=0, tunnels=1, challenge/module=0.571, mean intensity=0.502; WideCurveLeft=1, AscendingRamp=1, PlatformGap=1, WideStraight=1, SplitAndRejoin=2, SlideTunnel=1
+Music section LowEnergy: modules=7, jumps=1, climbs=0, tunnels=0, challenge/module=0.143, mean intensity=0.185; DescendingRamp=1, WideStraight=4, SplitAndRejoin=1, WideCurveRight=1
+Music section NormalEnergy: modules=5, jumps=5, climbs=0, tunnels=0, challenge/module=1.000, mean intensity=0.515; PlatformGap=1, WideCurveLeft=1, SplitAndRejoin=1, SteppingPlatforms=1, DescendingRamp=1
+PASS missing profile gives explicit deterministic BPMOnly fallback.
+PASS synthetic feature profile at 90 BPM, 11 modules, 58 NOVAS. Original freak_it BPM/PCM unchanged.
+PASS synthetic feature profile at 134 BPM, 11 modules, 61 NOVAS. Original freak_it BPM/PCM unchanged.
+PASS synthetic feature profile at 180 BPM, 11 modules, 58 NOVAS. Original freak_it BPM/PCM unchanged.
+PASS protected SHA256 Assets/_Beatsprint/Scenes/Prototype_01.unity
+PASS protected SHA256 Assets/_Beatsprint/Scenes/Procedural_Prototype.unity
+PASS protected SHA256 Assets/_Beatsprint/Scenes/Parkour_Prototype.unity
+PASS protected SHA256 Assets/_Beatsprint/Scripts/Parkour/ParkourMotor.cs
+PASS protected SHA256 Assets/_Beatsprint/Scripts/Parkour/ParkourSession.cs
+PASS protected SHA256 Assets/_Beatsprint/Scripts/Audio/BeatClock.cs
+SUMMARY seeds=16, valid=16, repaired whole-recipe retries=0, rejected/failures=0; total suite=53.04s. Conservative constructive validation, not a PhysX or human-play guarantee.

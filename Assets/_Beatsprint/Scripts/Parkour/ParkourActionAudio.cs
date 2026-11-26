@@ -37,7 +37,7 @@ public sealed class ParkourActionAudio : MonoBehaviour {
    case ParkourRhythmAction.Bounce:cue=ParkourSound.Bounce;break;
    default:return;
   }
-  PlayCue(cue,Mathf.Clamp(action.magnitude,.5f,1.2f));
+  PlayCue(cue,Mathf.Clamp(action.magnitude*(cue==ParkourSound.Slide&&session.settings.enableSlopeSliding?Mathf.Lerp(.85f,1.15f,session.motor.Speed/session.settings.slideMaxSpeed):1),.5f,1.2f));
   if(action.grade==ParkourRhythmGrade.Perfect)PlayCue(ParkourSound.Perfect);
   else if(action.grade==ParkourRhythmGrade.Good)PlayCue(ParkourSound.Good);
  }
@@ -61,7 +61,7 @@ public sealed class ParkourActionAudio : MonoBehaviour {
  public void ResetVoices(){if(voices!=null)foreach(var voice in voices)voice.Stop();for(int i=0;i<12;i++){lastFrame[i]=-1;lastTime[i]=-100;}paused=false;}
  void Update(){if(!settings||!session)return;
   if(musicSource){musicSource.volume=Mathf.Clamp01(settings.musicVolume);if(settings.musicGroup)musicSource.outputAudioMixerGroup=settings.musicGroup;}
-  if(voices!=null)for(int i=0;i<voices.Length;i++)if(voices[i].isPlaying)voices[i].volume=Mathf.Clamp01(Gain(channels[i])*voiceLevels[i]);
+  if(voices!=null)for(int i=0;i<voices.Length;i++)if(voices[i].isPlaying){bool sliding=clips!=null&&voices[i].clip==clips[(int)ParkourSound.Slide]&&session.settings.enableSlopeSliding;float response=sliding?session.motor.SlideFeedback:0;voices[i].volume=Mathf.Clamp01(Gain(channels[i])*voiceLevels[i]*(1+response*.12f));voices[i].pitch=1+response*.08f;}
   bool shouldPause=session.Paused||(!session.ControlsAllowed&&session.State==ParkourRunState.Countdown);
   if(shouldPause==paused)return;paused=shouldPause;if(voices!=null)foreach(var voice in voices){if(paused)voice.Pause();else voice.UnPause();}
  }

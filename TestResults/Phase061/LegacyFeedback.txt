@@ -1,0 +1,1 @@
+PASS continuous original obby/chase active: real action feedback jump=3, land=2, slide=1, ledge=1, climb=1; FX=8, SFX=15, missed voice requests=0; 20 collider-free platform accents, optional rhythm never gated an action.

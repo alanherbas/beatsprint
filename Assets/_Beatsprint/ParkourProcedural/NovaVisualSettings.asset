@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4448f1c70d3fe0e4c8da38bfe659ce84, type: 3}
+  m_Name: NovaVisualSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.Parkour.Generation.ParkourNovaVisualSettings
+  novaVisualScale: 0.62
+  novaHoverAmplitude: 0.035
+  novaRotationSpeed: 45
+  novaScaleBreathAmplitude: 0.065
+  novaScaleBreathPeriodSeconds: 2.8
+  novaEmissionIntensity: 0.65
+  novaGroundClearance: 0.16
+  novaCameraFacingMode: 1

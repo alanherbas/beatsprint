@@ -8,6 +8,11 @@ public sealed class ParkourMotor : MonoBehaviour {
  CharacterController body;
  Vector3 velocity,groundNormal=Vector3.up,lastPosition,slideDirection;
  float vertical,slideRemaining;double simulationTime,lastGround=-100,jumpUntil=-100;
+ float slideBoost,slideElapsed,slideExitRemaining,groundFriction=1;double nextSlideAllowed;Collider lastGroundCollider;
+ public Vector3 GroundNormal=>groundNormal;
+ public float SlideDownhill {get;private set;}public float SlideAcceleration {get;private set;}
+ public float SlideSurfaceSpeed=>slideRemaining>0?velocity.magnitude:0;
+ public float SlideFeedback=>settings&&settings.enableSlopeSliding&&slideRemaining>0?Mathf.Clamp01(Speed/settings.slideMaxSpeed*.65f+Mathf.Max(0,SlideAcceleration)*.035f):0;
  bool jumpConsumed;
  bool shortJump,jumpCutApplied;double jumpStarted,jumpRequestedAt;float jumpOriginY;
  public bool IsShortJump=>shortJump;
@@ -31,10 +36,11 @@ public sealed class ParkourMotor : MonoBehaviour {
  void Start() {if(!settings||!input||!session||!view||!ledges){Debug.LogError("ParkourMotor missing configuration/references.",this);enabled=false;return;}body.radius=settings.radius;body.slopeLimit=settings.slopeLimit;body.stepOffset=settings.stepOffset;}
  public void SetState(ParkourMotionState state) {if(State==state) return;State=state;StateChanged?.Invoke(state);}
  public void ClearRequests() {jumpUntil=-100;lastGround=-100;}
- public void Lock(ParkourMotionState state) {ClearRequests();velocity=Vector3.zero;vertical=0;Velocity=Vector3.zero;slideRemaining=0;if(ledges) ledges.Cancel();SetState(state);}
+ public void Lock(ParkourMotionState state) {ClearRequests();velocity=Vector3.zero;vertical=0;Velocity=Vector3.zero;slideRemaining=slideBoost=slideExitRemaining=0;SlideDownhill=SlideAcceleration=0;if(ledges) ledges.Cancel();SetState(state);}
  public void ResetTo(Vector3 feet,Quaternion rotation) {
   if(!body) body=GetComponent<CharacterController>();body.enabled=false;body.height=settings.standingHeight;body.center=Vector3.up*(body.height/2);transform.SetPositionAndRotation(feet,rotation);body.enabled=true;
   ClearRequests();velocity=Vector3.zero;vertical=0;Velocity=Vector3.zero;simulationTime=0;slideRemaining=0;jumpConsumed=false;shortJump=jumpCutApplied=false;Grounded=false;lastPosition=feet;
+  nextSlideAllowed=0;slideElapsed=slideBoost=slideExitRemaining=0;SlideDownhill=SlideAcceleration=0;groundNormal=Vector3.up;lastGroundCollider=null;groundFriction=1;
   if(ledges) ledges.Cancel();SetState(ParkourMotionState.Respawning);
  }
  public bool CanOccupy(Vector3 feet,float height) {
@@ -48,7 +54,7 @@ public sealed class ParkourMotor : MonoBehaviour {
   if(vertical>0) return false;
   float castDistance=settings.radius+.1f-settings.radius*.9f+body.skinWidth+.005f;
   bool hit=Physics.SphereCast(transform.position+Vector3.up*(settings.radius+.1f),settings.radius*.9f,Vector3.down,out var ground,castDistance,settings.environmentMask,QueryTriggerInteraction.Ignore);
-  if(hit && ground.normal.y>=Mathf.Cos(settings.slopeLimit*Mathf.Deg2Rad)) {groundNormal=ground.normal;return true;}
+  if(hit && ground.normal.y>=Mathf.Cos(settings.slopeLimit*Mathf.Deg2Rad)) {groundNormal=ground.normal;if(ground.collider!=lastGroundCollider){lastGroundCollider=ground.collider;var material=ground.collider.sharedMaterial;groundFriction=material?Mathf.Clamp(material.dynamicFriction/.6f,.25f,2):1;}return true;}
   groundNormal=Vector3.up;return body.isGrounded;
  }
  void Update() {
@@ -62,7 +68,11 @@ public sealed class ParkourMotor : MonoBehaviour {
   if(input.JumpPressed){jumpUntil=simulationTime+settings.jumpBuffer;jumpRequestedAt=simulationTime;}
   if(input.JumpReleased && vertical>0 && !jumpCutApplied) ReleaseJump();
   RefreshGround();
-  if(input.CrouchPressed && Grounded && Speed>=settings.minimumSlideSpeed && slideRemaining<=0) {
+  if(settings.enableSlopeSliding){
+   if(input.CrouchPressed&&Grounded&&Speed>=settings.minimumSlideSpeed&&slideRemaining<=0&&simulationTime>=nextSlideAllowed){
+    velocity=Vector3.ProjectOnPlane(velocity,groundNormal);slideDirection=velocity.sqrMagnitude>.1f?velocity.normalized:transform.forward;slideRemaining=settings.slideDuration;slideElapsed=0;slideBoost=settings.slideEntryBoost;slideExitRemaining=0;nextSlideAllowed=simulationTime+settings.slideCooldown;SlideStarted?.Invoke();
+   }
+  }else if(input.CrouchPressed && Grounded && Speed>=settings.minimumSlideSpeed && slideRemaining<=0) {
    slideDirection=velocity.sqrMagnitude>.1f?Vector3.ProjectOnPlane(velocity,Vector3.up).normalized:transform.forward;
    velocity=slideDirection*Mathf.Max(Speed,settings.slideSpeed);slideRemaining=settings.slideDuration;SlideStarted?.Invoke();
   }
@@ -83,25 +93,37 @@ public sealed class ParkourMotor : MonoBehaviour {
    SetHeight(settings.standingHeight);jumpStarted=simulationTime;jumpOriginY=transform.position.y;shortJump=!input.JumpHeld;jumpCutApplied=shortJump;
    vertical=shortJump?settings.shortJumpGravity*settings.shortJumpFlightSeconds*.5f:Mathf.Sqrt(2*settings.gravity*settings.jumpHeight);
    LastInputToTakeoffSeconds=simulationTime-jumpRequestedAt;
-   jumpConsumed=true;jumpUntil=-100;Grounded=false;lastGround=-100;slideRemaining=0;Jumped?.Invoke();
+   jumpConsumed=true;jumpUntil=-100;Grounded=false;lastGround=-100;if(settings.enableSlopeSliding&&slideRemaining>0){EndSlopeSlide();velocity.y=0;}slideRemaining=0;Jumped?.Invoke();
   }
-  if(slideRemaining>0) {slideRemaining-=dt;velocity=Vector3.MoveTowards(velocity,slideDirection*settings.crouchSpeed,settings.slideDrag*dt);}
+  if(slideRemaining>0&&settings.enableSlopeSliding){
+   if(!Grounded){EndSlopeSlide();velocity.y=0;}
+   else{
+    velocity=ParkourSlideDynamics.Step(velocity,groundNormal,WishDirection,settings,groundFriction,dt,ref slideBoost,out float downhill,out float alongAcceleration);SlideDownhill=downhill;SlideAcceleration=alongAcceleration;slideDirection=velocity.sqrMagnitude>.001f?velocity.normalized:slideDirection;
+    slideElapsed+=dt;slideRemaining-=dt;if(input.CrouchHeld&&downhill>.03f&&slideElapsed<settings.slideDownhillMaximumDuration)slideRemaining=Mathf.Max(slideRemaining,dt*2);
+    if(slideRemaining<=0||velocity.magnitude<settings.slideMinimumSpeed)EndSlopeSlide();
+   }
+  }
+  else if(slideRemaining>0) {slideRemaining-=dt;velocity=Vector3.MoveTowards(velocity,slideDirection*settings.crouchSpeed,settings.slideDrag*dt);}
   else {
    float speed=crouch?settings.crouchSpeed:input.Sprint?settings.sprintSpeed:settings.runSpeed;
    Vector3 desired=Grounded?Vector3.ProjectOnPlane(WishDirection,groundNormal).normalized*WishDirection.magnitude*speed:WishDirection*speed;
    float acceleration=WishDirection.sqrMagnitude>.001f?settings.acceleration:settings.deceleration;
-   velocity=Vector3.MoveTowards(velocity,desired,acceleration*(Grounded?1:settings.airControl)*dt);
+   float change=acceleration*(Grounded?1:settings.airControl)*dt;
+   if(settings.enableSlopeSliding&&slideExitRemaining>0){if(velocity.magnitude>desired.magnitude)change=Mathf.Min(change,Mathf.Max(1,velocity.magnitude-desired.magnitude)*dt/Mathf.Max(dt,slideExitRemaining));slideExitRemaining=Mathf.Max(0,slideExitRemaining-dt);}
+   velocity=Vector3.MoveTowards(velocity,desired,change);
   }
-  velocity=Vector3.ClampMagnitude(velocity,Mathf.Max(settings.slideSpeed,settings.sprintSpeed)+1);
+  velocity=Vector3.ClampMagnitude(velocity,settings.enableSlopeSliding?Mathf.Max(settings.slideMaxSpeed,settings.sprintSpeed):Mathf.Max(settings.slideSpeed,settings.sprintSpeed)+1);
   float impact=vertical;float gravity=shortJump?settings.shortJumpGravity:settings.gravity;
   vertical=Mathf.Max(-settings.maximumFallSpeed,vertical-gravity*dt);
-  var flags=body.Move((velocity+Vector3.up*vertical)*dt);
+  Vector3 beforeMove=transform.position;var flags=body.Move((velocity+Vector3.up*vertical)*dt);
+  if(settings.enableSlopeSliding&&slideRemaining>0&&(flags&CollisionFlags.Sides)!=0){float actual=Vector3.ProjectOnPlane(transform.position-beforeMove,groundNormal).magnitude/dt;if(actual<settings.slideMinimumSpeed){velocity=Vector3.zero;EndSlopeSlide();}}
   if((flags&CollisionFlags.Above)!=0 && vertical>0) vertical=0;
   if((flags&CollisionFlags.Below)!=0 && vertical<=0) {
    if(!Grounded && impact< -2) ReportLanding(-impact);
    vertical=-2;Grounded=true;
   }
  }
+ void EndSlopeSlide(){slideRemaining=slideBoost=0;slideExitRemaining=settings.slideExitBlendTime;SlideDownhill=SlideAcceleration=0;}
  public void BeginHang() {velocity=Vector3.zero;vertical=0;slideRemaining=0;jumpConsumed=true;ClearRequests();SetHeight(settings.standingHeight);SetState(ParkourMotionState.LedgeHanging);}
  void ReleaseJump(){
   jumpCutApplied=true;double elapsed=simulationTime-jumpStarted;
