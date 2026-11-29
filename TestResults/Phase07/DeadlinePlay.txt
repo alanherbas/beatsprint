@@ -1,0 +1,8 @@
+PASS Music Deadline state and DSP-time fixtures
+PASS initial 3-second countdown excluded from musical time.
+PASS natural EOF -> real five-second grace; controls continue; pause freezes grace; resume preparation safe; timeout GameOver blocks collection.
+PASS ordinary physical death restores checkpoint pose and saved song time, even when legacy retry preference was RestartSong.
+PASS timeout from a real saved checkpoint still requires full restart; recipe remains fixed.
+PASS registered arrival during grace wins against a later physical death in the same frame (event fixture, not a physical finish traversal).
+PASS manual Stop and invalid clip produce explicit GameOver; exact deadline inclusive, +1 ms rejected. Original clip/scene assets untouched; isolated synthetic audio and API event tests only.
+PASS manual Stop during initial countdown also terminates safely.

@@ -15,8 +15,8 @@ public sealed class ParkourActionAudio : MonoBehaviour {
  public int ActiveVoiceCount {get{int count=0;if(voices!=null)foreach(var voice in voices)if(voice.isPlaying)count++;return count;}}
  public ParkourSound LastCue {get;private set;}
  public event Action<ParkourSound> CuePlayed;
- void OnEnable(){if(evaluator)evaluator.Evaluated+=OnAction;if(session){session.Respawned+=ResetVoices;session.Died+=OnDeath;session.Finished+=ResetVoices;session.CheckpointActivated+=OnCheckpoint;}}
- void OnDisable(){if(evaluator)evaluator.Evaluated-=OnAction;if(session){session.Respawned-=ResetVoices;session.Died-=OnDeath;session.Finished-=ResetVoices;session.CheckpointActivated-=OnCheckpoint;}ResetVoices();if(capturedMusicGain&&musicSource)musicSource.volume=originalMusicVolume;}
+ void OnEnable(){if(evaluator)evaluator.Evaluated+=OnAction;if(session){session.Respawned+=ResetVoices;session.Died+=OnDeath;session.Finished+=ResetVoices;session.GameOver+=ResetVoices;session.CheckpointActivated+=OnCheckpoint;}}
+ void OnDisable(){if(evaluator)evaluator.Evaluated-=OnAction;if(session){session.Respawned-=ResetVoices;session.Died-=OnDeath;session.Finished-=ResetVoices;session.GameOver-=ResetVoices;session.CheckpointActivated-=OnCheckpoint;}ResetVoices();if(capturedMusicGain&&musicSource)musicSource.volume=originalMusicVolume;}
  void Start(){
   if(!settings||!session||!evaluator){Debug.LogError("Parkour SFX missing bindings.",this);enabled=false;return;}
   if(musicSource){originalMusicVolume=musicSource.volume;capturedMusicGain=true;}

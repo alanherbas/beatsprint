@@ -7,7 +7,8 @@ namespace Beatsprint.Parkour.Generation {
 public static class ParkourGraphValidator {
  public static ParkourGraphValidation Validate(ParkourGraphRecipe r){
   var result=new ParkourGraphValidation();try{
-   Require(r.algorithmVersion==ParkourGraphRecipe.CurrentVersion,"Unsupported parkour graph recipe version.");r.motion.Validate();Require(r.segments.Count>=2&&r.nodes.Count>2,"Empty route.");
+   Require(r.algorithmVersion>=1&&r.algorithmVersion<=ParkourGraphRecipe.CurrentVersion,"Unsupported parkour graph recipe version.");r.motion.Validate();Require(r.segments.Count>=2&&r.nodes.Count>2,"Empty route.");
+   if(r.algorithmVersion>=2)Require(r.advanced!=null&&r.advanced.budget!=null&&r.advanced.budget.Success,"Deadline budget invalid/missing.");
    var reached=new HashSet<int>{r.segments[0].entry};int guard=0;bool changed=true;while(changed&&guard++<=r.edges.Count){changed=false;foreach(var edge in r.edges)if(reached.Contains(edge.from)&&reached.Add(edge.to))changed=true;}
    Require(reached.Contains(r.segments.Last().exit),"No start-to-finish route.");
    Require(reached.Count==r.nodes.Count,"Disconnected graph node.");
@@ -15,7 +16,7 @@ public static class ParkourGraphValidator {
    var incoming=new int[r.nodes.Count];foreach(var e in r.edges)incoming[e.to]++;var pending=new Queue<int>();for(int i=0;i<incoming.Length;i++)if(incoming[i]==0)pending.Enqueue(i);int processed=0;
    while(pending.Count>0){int node=pending.Dequeue();processed++;foreach(var e in r.edges)if(e.from==node&&--incoming[e.to]==0)pending.Enqueue(e.to);}Require(processed==r.nodes.Count,"Graph contains a cycle.");
    foreach(var edge in r.edges){Require(edge.from>=0&&edge.to>=0&&edge.from<r.nodes.Count&&edge.to<r.nodes.Count&&edge.progressEnd>edge.progressStart,"Invalid graph connection/progress.");Require((edge.points[0]-r.nodes[edge.from].position).magnitude<.005f&&(edge.points[1]-r.nodes[edge.to].position).magnitude<.005f,"Disconnected entry/exit.");ValidateEdge(r,edge);}
-   result.finish=result.allBranches=true;
+   Phase071Validation.Validate(r);result.finish=result.allBranches=true;
    foreach(var a in r.solids)foreach(var b in r.solids)if(a.id<b.id&&Mathf.Abs(a.module-b.module)>1)Require(!ParkourGraphGeometry.Overlap(a,b),"Nonadjacent module volumes overlap: "+a.module+"/"+b.module);
    result.geometry=true;
    foreach(var cp in r.checkpoints){Require(ParkourGraphGeometry.Support(r,cp.position,.12f,r.motion.radius+.1f)>=0,"Checkpoint has no safe support.");Require(ParkourGraphGeometry.CapsuleClear(r,cp.position,r.motion.standingHeight,out _),"Checkpoint blocked.");Require(r.edges[cp.edge].branch==0,"Checkpoint in exclusive branch.");}
@@ -32,6 +33,7 @@ public static class ParkourGraphValidator {
  public static float ChaseSpeed(ParkourGraphRecipe r,float progress){var segment=r.segments.FirstOrDefault(s=>progress<s.progressEnd)??r.segments.Last();float budget=(segment.progressEnd-segment.progressStart)/Mathf.Max(.1f,segment.expectedDuration);return Mathf.Min(r.chaseSpeed,budget*r.chasePressure);}
  static void Require(bool condition,string message){if(!condition)throw new InvalidOperationException(message);}
  static void ValidateEdge(ParkourGraphRecipe r,ParkourConnection e){
+  if((int)e.action>=(int)ParkourTraversalAction.WallRun){AdvancedParkourValidation.Validate(r,e);return;}
   Require(e.width>=2*r.motion.radius+1,"Landing corridor too narrow.");
   if(e.action==ParkourTraversalAction.Climb){
    float rise=e.points[1].y-e.points[0].y;Require(rise>0&&rise<=r.motion.maximumLedgeHeight&&rise<r.motion.heldHeight+r.motion.handHeight-.15f,"Climb exceeds motor reach.");
@@ -51,7 +53,7 @@ public static class ParkourGraphValidator {
  static void ValidateWitness(ParkourGraphRecipe r,List<ParkourWitnessStep> witness,bool collect,bool bonus){
   Require(witness.Count>0,"Empty traversal witness.");var visited=new HashSet<int>();Vector3 previous=r.nodes[r.segments[0].entry].position;
   foreach(var step in witness){var edge=r.edges[step.edge];visited.Add(edge.id);
-   if(step.action==ParkourTraversalAction.Walk||step.action==ParkourTraversalAction.Crouch){float height=step.action==ParkourTraversalAction.Crouch?r.motion.crouchHeight:r.motion.standingHeight;int count=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(previous,step.feet)/.2f));for(int i=1;i<=count;i++){Vector3 p=Vector3.Lerp(previous,step.feet,(float)i/count);Require(ParkourGraphGeometry.Support(r,p,.14f)>=0&&ParkourGraphGeometry.CapsuleClear(r,p,height,out _),"NOVA detour loses floor/clearance.");}previous=step.feet;}
+   if(step.action==ParkourTraversalAction.Walk||step.action==ParkourTraversalAction.Crouch){float height=step.action==ParkourTraversalAction.Crouch?r.motion.crouchHeight:r.motion.standingHeight;int count=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(previous,step.feet)/.2f));for(int i=1;i<=count;i++){Vector3 p=Vector3.Lerp(previous,step.feet,(float)i/count);if(ParkourGraphGeometry.Support(r,p,.14f)<0||!ParkourGraphGeometry.CapsuleClear(r,p,height,out _))throw new InvalidOperationException("NOVA detour loses floor/clearance: module "+edge.module+" edge "+edge.id+" pose "+p);}previous=step.feet;}
    else previous=edge.points[1];
   }
   if(!collect)return;foreach(var nova in r.novas){if(nova.optional&&!bonus)continue;Require(visited.Contains(nova.edge),"A NOVA lies on an unvisited exclusive route.");var edge=r.edges[nova.edge];

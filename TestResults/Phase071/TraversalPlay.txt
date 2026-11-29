@@ -1,0 +1,15 @@
+PASS Phase071 real traversal and pressure fixtures
+PASS 2 alternating wall-jumps, requested FPS=60, camera yaw=0, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS 3 alternating wall-jumps, requested FPS=60, camera yaw=90, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS 5 alternating wall-jumps, requested FPS=60, camera yaw=180, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS 10 alternating wall-jumps, requested FPS=60, camera yaw=0, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS 10 alternating wall-jumps, requested FPS=30, camera yaw=180, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS 10 alternating wall-jumps, requested FPS=144, camera yaw=90, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS 5 alternating wall-jumps, requested FPS=120, camera yaw=0, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS 5 alternating wall-jumps, requested FPS=60, camera yaw=180, wall-centres=3.2m; real input and collisions, no reposition during the chain.
+PASS camera rotated 180 degrees during active wall-run while W remained held; contact/run stayed active.
+PASS 3 alternating wall-jumps, requested FPS=60, camera yaw=0, wall-centres=3.6m; real input and collisions, no reposition during the chain.
+PASS electric A -> B via E and physical endpoint trigger.
+PASS electric B -> A via E and physical endpoint trigger; camera free, no direct movement calls.
+PASS OneWay refuses reverse offer; bidirectional cooldown and E required for each attachment.
+PASS actual graph chase catches a stationary player in 9.98s active time, initial lead=22.0m, average speed=2.17m/s, reason=Chase zone.

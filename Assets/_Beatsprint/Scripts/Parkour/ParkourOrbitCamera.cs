@@ -3,7 +3,7 @@ namespace Beatsprint.Parkour {
 public sealed class ParkourOrbitCamera : MonoBehaviour {
  public ParkourMotor motor;public ParkourInput input;public ParkourSession session;public ParkourSettings settings;public Transform cameraTarget;
  public Camera lens;
- float targetYaw,yaw,pitch=20,targetPitch=20,yawVelocity,pitchVelocity,distance,landingKick,idle,collisionDistance,distanceVelocity;
+ float targetYaw,yaw,pitch=20,targetPitch=20,yawVelocity,pitchVelocity,distance,landingKick,idle,collisionDistance,distanceVelocity,advancedRoll;
  Vector3 followVelocity,pivot;
  readonly RaycastHit[] hits=new RaycastHit[24];
  public Vector3 HorizontalForward=>Quaternion.Euler(0,yaw,0)*Vector3.forward;
@@ -39,7 +39,8 @@ public sealed class ParkourOrbitCamera : MonoBehaviour {
   if(Physics.CheckSphere(desired,.18f,settings.environmentMask,QueryTriggerInteraction.Ignore)) desired+=Vector3.up*landingKick;
   transform.position=desired;
   float side=Vector3.Dot(motor.Velocity,Vector3.Cross(Vector3.up,HorizontalForward))/Mathf.Max(1,settings.sprintSpeed);
-  transform.rotation=rotation*Quaternion.Euler(0,0,-side*settings.cameraTiltIntensity);
+  advancedRoll=Mathf.Lerp(advancedRoll,motor.advanced?motor.advanced.CameraRoll:0,snap?1:1-Mathf.Exp(-dt*8));
+  transform.rotation=rotation*Quaternion.Euler(0,0,-side*settings.cameraTiltIntensity+advancedRoll);
   if(lens) lens.fieldOfView=Mathf.Lerp(lens.fieldOfView,Mathf.Lerp(settings.cameraFov,settings.sprintFov,Mathf.InverseLerp(settings.runSpeed,settings.sprintSpeed,motor.Speed))+motor.SlideFeedback*1.5f,snap?1:1-Mathf.Exp(-dt*5));
  }
 }

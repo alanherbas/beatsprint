@@ -1,0 +1,17 @@
+MODIFIED Scripts/Parkour/AdvancedParkourSettings.cs
+ADDED Scripts/Parkour/ChasePressureSettings.cs
+MODIFIED Scripts/Parkour/ChaseZoneController.cs
+MODIFIED Scripts/Parkour/ParkourAdvancedTraversal.cs
+MODIFIED Scripts/Parkour/ParkourSession.cs
+MODIFIED Scripts/Parkour/ParkourZipline.cs
+ADDED Scripts/Parkour/ZiplineEndpoint.cs
+ADDED Scripts/Parkour/Generation/LegacyParkourGraphRecipeV2.cs
+MODIFIED Scripts/Parkour/Generation/ParkourAdvancedModuleGeometry.cs
+MODIFIED Scripts/Parkour/Generation/ParkourGraphPlanner.cs
+MODIFIED Scripts/Parkour/Generation/ParkourGraphRecipe.cs
+MODIFIED Scripts/Parkour/Generation/ParkourGraphValidator.cs
+MODIFIED Scripts/Parkour/Generation/ParkourGraphWorld.cs
+MODIFIED Scripts/Parkour/Generation/ParkourModuleDefinition.cs
+MODIFIED Scripts/Parkour/Generation/ParkourWorldConfig.cs
+ADDED Scripts/Parkour/Generation/Phase071RecipeData.cs
+ADDED Scripts/Parkour/Generation/Phase071Validation.cs

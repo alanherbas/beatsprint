@@ -1,0 +1,6 @@
+PASS baked Assets/_Beatsprint/Scenes/Parkour_Procedural.unity
+seed=251106, hash=A654549B592249E3D790E7F1BE74FE5F7385D57403C9C0F3B08C33D54D98C88E
+modules=22, NOVAS=96, checkpoints=5
+Expected traversal=161.935s; clip=185.173s; analysis=True
+PASS both branch paths, start/finish, constructive mandatory/all-reward witnesses, geometry, checkpoints and estimated fair chase.
+Generation and baking=1.756s

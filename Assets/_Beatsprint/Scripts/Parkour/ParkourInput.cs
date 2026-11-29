@@ -9,6 +9,7 @@ public sealed class ParkourInput : MonoBehaviour {
  public bool JumpPressed {get;private set;} public bool JumpReleased {get;private set;} public bool JumpHeld {get;private set;}
  public bool CrouchPressed {get;private set;} public bool CrouchHeld {get;private set;} public bool Sprint {get;private set;}
  public bool PausePressed {get;private set;} public bool RestartPressed {get;private set;}
+ public bool InteractPressed {get;private set;}
  void Update() {
   var k=Keyboard.current;var m=Mouse.current;
   Move=k==null?Vector2.zero:Vector2.ClampMagnitude(new Vector2((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),(k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0)),1);
@@ -17,6 +18,7 @@ public sealed class ParkourInput : MonoBehaviour {
   CrouchPressed=k!=null&&(k.cKey.wasPressedThisFrame||k.leftCtrlKey.wasPressedThisFrame);
   CrouchHeld=k!=null&&(k.cKey.isPressed||k.leftCtrlKey.isPressed);Sprint=k!=null&&(k.leftShiftKey.isPressed||k.rightShiftKey.isPressed);
   PausePressed=k!=null&&k.escapeKey.wasPressedThisFrame;RestartPressed=k!=null&&k.rKey.wasPressedThisFrame;
+  InteractPressed=k!=null&&k.eKey.wasPressedThisFrame;
  }
 }
 }

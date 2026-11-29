@@ -1,0 +1,17 @@
+SKIP intermediate Phase06 authoring probe predating the final v1 schema: Parkour_v1_251106_6CE33C400174822E
+PASS historical v1 hash/certificate Parkour_v1_251106_A638715DEA4C0EB0
+PASS historical v1 hash/certificate Parkour_v1_251106_F773078ED1C24870
+PASS seed=1 target=60.000s modules=10, advanced=3, NOVAS=56, safeComplete=70.84s, safeAll=82.46s, margin=107.71s, attempt=1, paired generation=896.2ms
+PASS seed=2 target=60.000s modules=10, advanced=4, NOVAS=49, safeComplete=68.70s, safeAll=79.94s, margin=110.23s, attempt=1, paired generation=776.2ms
+PASS seed=251106 target=60.000s modules=10, advanced=1, NOVAS=47, safeComplete=67.38s, safeAll=78.39s, margin=111.78s, attempt=1, paired generation=695.5ms
+PASS seed=1 target=120.000s modules=18, advanced=7, NOVAS=88, safeComplete=125.33s, safeAll=146.57s, margin=43.61s, attempt=1, paired generation=1709.5ms
+PASS seed=2 target=120.000s modules=18, advanced=8, NOVAS=87, safeComplete=126.61s, safeAll=148.07s, margin=42.10s, attempt=1, paired generation=1678.3ms
+PASS seed=251106 target=120.000s modules=18, advanced=7, NOVAS=88, safeComplete=125.33s, safeAll=146.57s, margin=43.61s, attempt=1, paired generation=1714.9ms
+PASS seed=1 target=185.173s modules=23, advanced=11, NOVAS=109, safeComplete=161.18s, safeAll=188.74s, margin=1.43s, attempt=1, paired generation=2502.9ms
+PASS seed=2 target=185.173s modules=23, advanced=10, NOVAS=109, safeComplete=159.61s, safeAll=186.90s, margin=3.28s, attempt=1, paired generation=2389.7ms
+PASS seed=251106 target=185.173s modules=22, advanced=11, NOVAS=101, safeComplete=155.56s, safeAll=182.13s, margin=8.04s, attempt=1, paired generation=2206.6ms
+PASS all 19 legacy+advanced module kinds in the full reference recipe.
+PASS invalid deadline/NaN budgets and impossible wall cooldown/gravity rejected.
+PASS Beginner budget: attempt=3, margin=14.11s, modules=19.
+PASS MusicAware affects the recipe; BPMOnly explicit fallback remains valid. Both are bounded by the same deadline.
+SUMMARY valid=9, whole-recipe repairs=0, failed=0; deterministic pairs, 3 seeds x 3 target durations. Approximate constructive certificates, not a PhysX proof.

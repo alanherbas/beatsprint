@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 namespace Beatsprint.Parkour.Generation {
 // Pure authoring geometry. No GameObjects, clocks or random state are touched here.
-public sealed class ParkourModuleGeometry {
+public sealed partial class ParkourModuleGeometry {
  readonly ParkourGraphRecipe r;readonly ParkourSegmentPlan m;readonly List<int> edgeIds=new List<int>();readonly List<int> localNodes=new List<int>();
  ParkourModuleSpec s=>m.definition;
  Vector3 P(Vector3 p)=>m.position+m.rotation*p;
@@ -56,7 +56,7 @@ public sealed class ParkourModuleGeometry {
      Edge(b,join,ParkourTraversalAction.Walk,branch,3.8f);
     }end=new Vector3(0,0,24);Edge(join,end);break;
    }
-   default:Deck("Wide open platform",m.id==0?-3:0,s.length,0,s.width);Edge(Vector3.zero,end);break;
+   default:if(!CreateAdvanced(ref end)) {Deck("Wide open platform",m.id==0?-3:0,s.length,0,s.width);Edge(Vector3.zero,end);}break;
   }
   m.exit=Node(end);m.exitPosition=P(end);m.exitRotation=m.rotation*turn;m.edges=edgeIds.ToArray();
   // Equivalent branch progress: both choices share one frontier and rejoin budget.

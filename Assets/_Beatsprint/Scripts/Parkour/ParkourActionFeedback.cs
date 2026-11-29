@@ -10,8 +10,8 @@ public sealed class ParkourActionFeedback : MonoBehaviour {
  public float EmissionAccent=>flash;
  public int EffectsPlayed {get;private set;}public int ActiveRings {get;private set;}
  public int PoolObjectCount=>rings==null?0:rings.Length+2;
- void OnEnable(){if(evaluator)evaluator.Evaluated+=OnAction;if(session){session.Respawned+=ResetEffects;session.Died+=ResetEffects;session.Finished+=ResetEffects;}}
- void OnDisable(){if(evaluator)evaluator.Evaluated-=OnAction;if(session){session.Respawned-=ResetEffects;session.Died-=ResetEffects;session.Finished-=ResetEffects;}ResetEffects();}
+ void OnEnable(){if(evaluator)evaluator.Evaluated+=OnAction;if(session){session.Respawned+=ResetEffects;session.Died+=ResetEffects;session.Finished+=ResetEffects;session.GameOver+=ResetEffects;}}
+ void OnDisable(){if(evaluator)evaluator.Evaluated-=OnAction;if(session){session.Respawned-=ResetEffects;session.Died-=ResetEffects;session.Finished-=ResetEffects;session.GameOver-=ResetEffects;}ResetEffects();}
  LineRenderer CreateLine(string label,int points,float width){
   var go=new GameObject(label);go.transform.SetParent(transform,false);var line=go.AddComponent<LineRenderer>();line.sharedMaterial=effectMaterial;
   line.useWorldSpace=true;line.positionCount=points;line.startWidth=line.endWidth=width;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.receiveShadows=false;line.enabled=false;return line;

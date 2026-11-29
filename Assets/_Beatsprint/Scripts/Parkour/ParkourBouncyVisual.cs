@@ -19,8 +19,8 @@ public sealed class ParkourBouncyVisual : MonoBehaviour {
  bool dustPaused;
  public void Accent(float strength){musicalAccent=Mathf.Max(musicalAccent,Mathf.Clamp(strength,0,.08f));}
  void Start() {if(landingDust){var main=landingDust.main;main.loop=true;main.simulationSpace=ParticleSystemSimulationSpace.World;landingDust.Play();}}
- void OnEnable() {if(motor){motor.Jumped+=OnJump;motor.Landed+=OnLand;if(motor.session){motor.session.Died+=OnDeath;motor.session.Respawned+=ResetVisual;}}}
- void OnDisable() {if(motor){motor.Jumped-=OnJump;motor.Landed-=OnLand;if(motor.session){motor.session.Died-=OnDeath;motor.session.Respawned-=ResetVisual;}}ResetVisual();}
+ void OnEnable() {if(motor){motor.Jumped+=OnJump;motor.Landed+=OnLand;if(motor.session){motor.session.Died+=OnDeath;motor.session.GameOver+=ResetVisual;motor.session.Respawned+=ResetVisual;}}}
+ void OnDisable() {if(motor){motor.Jumped-=OnJump;motor.Landed-=OnLand;if(motor.session){motor.session.Died-=OnDeath;motor.session.GameOver-=ResetVisual;motor.session.Respawned-=ResetVisual;}}ResetVisual();}
  void ResetVisual(){bounce=musicalAccent=landingAmplitude=0;landingAge=jumpAge=10;if(landingDust)landingDust.Clear();if(visualRoot){visualRoot.localScale=Vector3.one;visualRoot.localRotation=Quaternion.identity;}}
  void OnDeath() {landingAmplitude=squash*1.5f;landingAge=0;jumpAge=10;bounce=-landingAmplitude;if(landingDust) landingDust.Emit(9);}
  void OnJump() {landingAmplitude=0;landingAge=10;jumpAge=0;bounce=stretch;}
@@ -38,7 +38,8 @@ public sealed class ParkourBouncyVisual : MonoBehaviour {
   Vector3 local=motor.transform.InverseTransformDirection(motor.Velocity)/Mathf.Max(1,motor.settings.sprintSpeed);
   local+=motor.transform.InverseTransformDirection(motor.WishDirection)*(.12f*(1-Mathf.Clamp01(motor.Speed/motor.settings.runSpeed)));
   float slide=motor.State==ParkourMotionState.Sliding?-12:0;
-  visualRoot.localRotation=Quaternion.Slerp(visualRoot.localRotation,Quaternion.Euler(local.z*leanDegrees+slide,0,-local.x*leanDegrees),1-Mathf.Exp(-dt*10));
+  float wallLean=motor.advanced&&motor.advanced.IsWallRunning?motor.advanced.CameraRoll*2.5f:0;float hang=motor.advanced&&motor.advanced.IsZiplining?-8:0;
+  visualRoot.localRotation=Quaternion.Slerp(visualRoot.localRotation,Quaternion.Euler(local.z*leanDegrees+slide+hang,0,-local.x*leanDegrees+wallLean),1-Mathf.Exp(-dt*10));
  }
 }
 }

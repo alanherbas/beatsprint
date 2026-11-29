@@ -1,5 +1,11 @@
 # Phase 06 — procedural free 3D parkour
 
+Phase 07.1: v3 recipes add WallJumpChain, ZiplineOneWay and ZiplineBidirectional, immutable pressure/contact settings and validation of reverse exits/chain crossing time. Final v1/v2 hashes remain intact. A bounded adaptive chase replaces the old fixed pacing only when its optional profile is assigned. See [Phase 07.1](README_PHASE_071.md).
+
+## Phase 07 update
+
+New recipes use algorithm v2 with eight advanced module types, real capability snapshots and separate completion/all-NOVA musical time budgets. Previous v1 recipes retain their canonical hashes. `Parkour_Procedural` now includes wall-runs/jumps, launch pads and a zipline; free WASD remains unchanged. Configure through **Tools → Beatsprint → Phase 07**, or the existing world config Inspector. See [advanced parkour](README_ADVANCED_PARKOUR.md), [deadline/checkpoints](README_MUSIC_DEADLINE.md) and [actual Phase 07 evidence](README_PHASE_07_CHECKLIST.md). The following Phase 06 text describes the original foundation.
+
 Phase 06.1 update: original golden NovaStar mesh restored with visual-only animation; optional slope sliding enabled in the procedural scene. Geometry/recipe remain unchanged. Synthetic Low/Rising/High/Alternating profiles demonstrate actual selection contrast without adding a new level or claiming perceptual full-song validation. See [README_PHASE_061.md](README_PHASE_061.md) and [README_SLOPE_SLIDING.md](README_SLOPE_SLIDING.md).
 
 Additional tuning in the same phase: vertical-axis coin spin, slow ±6.5% visual breathing over 2.8 seconds, and a 1.25 chase pace multiplier. Effective chase safety is checked before baking; collection colliders and historical recipes stay unchanged.

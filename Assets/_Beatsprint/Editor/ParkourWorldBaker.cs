@@ -25,9 +25,9 @@ public static class ParkourWorldBaker {
   string configAssetPath=AssetDatabase.GetAssetPath(config);if(string.IsNullOrEmpty(configAssetPath))throw new InvalidOperationException("Save the world configuration as an asset before baking.");
   var sourceSettings=AssetDatabase.LoadAssetAtPath<ParkourSettings>(ParkourPrototypeBuilder.SettingsPath);
   int seed=config.useRandomSeed?unchecked((int)DateTime.UtcNow.Ticks):config.seed;
-  var timer=System.Diagnostics.Stopwatch.StartNew();var recipe=ParkourGraphPlanner.Generate(config,sourceSettings,seed);Phase061Polish.CheckChase(recipe);
+  var timer=System.Diagnostics.Stopwatch.StartNew();var recipe=ParkourGraphPlanner.Generate(config,sourceSettings,seed);if(recipe.phase071?.pressure==null)Phase061Polish.CheckChase(recipe);
   Directory.CreateDirectory(ParkourGraphBootstrap.Root+"/Recipes");AssetDatabase.Refresh();
-  string recipePath=ParkourGraphBootstrap.Root+"/Recipes/Parkour_v1_"+seed+"_"+recipe.fingerprint.Substring(0,16)+".asset";
+  string recipePath=ParkourGraphBootstrap.Root+"/Recipes/Parkour_v"+recipe.algorithmVersion+"_"+seed+"_"+recipe.fingerprint.Substring(0,16)+".asset";
   var asset=AssetDatabase.LoadAssetAtPath<ParkourGraphRecipeAsset>(recipePath);
   if(asset&&(asset.recipe==null||asset.recipe.fingerprint!=recipe.fingerprint||asset.recipe.ContentHash()!=recipe.fingerprint))throw new InvalidOperationException("Existing immutable recipe was altered: "+recipePath+". Preserve it and generate a new recipe/version explicitly.");
   if(!asset){asset=ScriptableObject.CreateInstance<ParkourGraphRecipeAsset>();asset.recipe=recipe;AssetDatabase.CreateAsset(asset,recipePath);File.WriteAllText(Path.ChangeExtension(recipePath,"json"),JsonUtility.ToJson(recipe,true));}
@@ -48,7 +48,7 @@ public static class ParkourWorldBaker {
   // Physics capabilities are copied from the real controller, never retuned by generation.
   EditorUtility.CopySerialized(sourceSettings,settings);settings.name="ParkourProceduralSettings";
   settings.enableSlopeSliding=true;
-  settings.baseChaseSpeed=recipe.chaseSpeed;settings.initialLeadDistance=recipe.initialLead;settings.checkpointLeadDistance=recipe.checkpointLead;settings.enableChaseZone=recipe.enableChase;settings.chaseDifficultyMultiplier=1.25f;settings.countdownSeconds=3;
+  settings.baseChaseSpeed=recipe.chaseSpeed;settings.initialLeadDistance=recipe.initialLead;settings.checkpointLeadDistance=recipe.checkpointLead;settings.enableChaseZone=recipe.enableChase;settings.chaseDifficultyMultiplier=Phase071Validation.DifficultyMultiplier(recipe);settings.countdownSeconds=3;
   settings.fallDeathY=recipe.solids.Min(s=>s.center.y-s.size.y*.5f)-12;
   session.settings=settings;motor.settings=settings;session.chase.settings=settings;session.view.settings=settings;session.song=config.track;session.clock.SetTrack(config.track);session.captureMouse=true;
   session.spawn.SetPositionAndRotation(recipe.nodes[0].position+Vector3.up*.05f,Quaternion.identity);motor.transform.SetPositionAndRotation(session.spawn.position,session.spawn.rotation);
@@ -57,6 +57,7 @@ public static class ParkourWorldBaker {
   foreach(var solid in recipe.solids){
    var go=GameObject.CreatePrimitive(PrimitiveType.Cube);go.name=$"M{solid.module:00} {solid.label}";go.transform.SetParent(root.transform);go.transform.SetPositionAndRotation(solid.center,solid.rotation);go.transform.localScale=solid.size;
    var renderer=go.GetComponent<Renderer>();renderer.sharedMaterial=Mat(solid.roof?"Pop Pink":solid.climbable?"Lime Accent":"Track Satin");floors.Add(renderer);if(solid.climbable)go.AddComponent<ParkourClimbable>();
+   if(recipe.advanced!=null&&recipe.advanced.wallSolids.Contains(solid.id)){go.AddComponent<ParkourWallSurface>();renderer.sharedMaterial=Mat("Lime Accent");}
    if(!solid.walkable)continue;
    var rimGo=new GameObject("Visible platform rim");rimGo.transform.SetParent(root.transform);var line=rimGo.AddComponent<LineRenderer>();line.sharedMaterial=Mat("Luminous Edges");line.widthMultiplier=.07f;line.loop=true;line.useWorldSpace=true;line.positionCount=4;
    Vector3 half=solid.size*.5f;line.SetPositions(new[]{solid.center+solid.rotation*new Vector3(-half.x,half.y+.015f,-half.z),solid.center+solid.rotation*new Vector3(half.x,half.y+.015f,-half.z),solid.center+solid.rotation*new Vector3(half.x,half.y+.015f,half.z),solid.center+solid.rotation*new Vector3(-half.x,half.y+.015f,half.z)});rims.Add(line);
@@ -75,6 +76,7 @@ public static class ParkourWorldBaker {
   }inventory.pickups=pickups.ToArray();
   var canvas=One<ParkourHud>().GetComponent<Canvas>();var oldCount=canvas.transform.Find("Procedural NOVA counts");if(oldCount)UnityEngine.Object.DestroyImmediate(oldCount.gameObject);var countGo=new GameObject("Procedural NOVA counts",typeof(RectTransform));countGo.transform.SetParent(canvas.transform,false);var rect=(RectTransform)countGo.transform;rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);rect.pivot=new Vector2(.5f,1);rect.anchoredPosition=new Vector2(0,-18);rect.sizeDelta=new Vector2(600,75);var count=countGo.AddComponent<TextMeshProUGUI>();count.font=TMP_Settings.defaultFontAsset;count.fontSize=24;count.alignment=TextAlignmentOptions.Center;count.raycastTarget=false;inventory.display=count;
   // Existing feedback and theme controllers continue to own their presentation responsibilities.
+  Phase07Setup.ConfigureScene(session,recipe,config,root.transform);
   var feel=One<ParkourMusicFeedback>();feel.surfaces=floors.ToArray();feel.edges=rims.ToArray();
   var provider=One<MusicFeatureProvider>();provider.immutableProfileJson=recipe.analysisSnapshot;provider.fallbackProfile=recipe.usedAnalysis?config.analysisProfile:null;
   var theme=One<VisualThemeController>();var serialized=new SerializedObject(theme);var targets=serialized.FindProperty("targets");var renderers=ParkourPrototypeBuilder.All<Renderer>().Where(r=>r.gameObject.activeInHierarchy).ToArray();targets.arraySize=renderers.Length;for(int i=0;i<renderers.Length;i++)targets.GetArrayElementAtIndex(i).objectReferenceValue=renderers[i];serialized.ApplyModifiedPropertiesWithoutUndo();

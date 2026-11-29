@@ -20,12 +20,14 @@ namespace Beatsprint.Parkour.Generation {
  public bool Success=>finish&&mandatoryNovas&&allRewards&&allBranches&&chaseFair&&geometry;
 }
 [Serializable]public sealed class ParkourGraphRecipe {
- public const int CurrentVersion=1;public int algorithmVersion=1,seed,attempt;public string fingerprint,configSnapshot,analysisSnapshot,analysisFingerprint,fallbackReason;
+ public const int CurrentVersion=3;public int algorithmVersion=3,seed,attempt;public string fingerprint,configSnapshot,analysisSnapshot,analysisFingerprint,fallbackReason;
  public float bpm,beatOffset,targetDuration,expectedDuration,totalProgress;public string durationPolicy="Physical finish; independent music; silent DSP timeline after natural clip end.";
  public ParkourTraversalProfile motion;public bool usedAnalysis,enableChase;public float chaseSpeed,chasePressure,chaseGrace,initialLead,checkpointLead,sectionGrace;
  public List<ParkourNode> nodes=new List<ParkourNode>();public List<ParkourConnection> edges=new List<ParkourConnection>();public List<ParkourSolid> solids=new List<ParkourSolid>();public List<ParkourGraphNova> novas=new List<ParkourGraphNova>();public List<ParkourSegmentPlan> segments=new List<ParkourSegmentPlan>();public List<MusicalSectionPlan> musicalSections=new List<MusicalSectionPlan>();
  public List<ParkourGraphCheckpoint> checkpoints=new List<ParkourGraphCheckpoint>();
  public List<ParkourWitnessStep> completionWitness=new List<ParkourWitnessStep>(),masteredWitness=new List<ParkourWitnessStep>();public ParkourGraphValidation validation;
- public string ContentHash(){string old=fingerprint;fingerprint="";string json;try{json=JsonUtility.ToJson(this);}finally{fingerprint=old;}using(var sha=System.Security.Cryptography.SHA256.Create())return BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(json))).Replace("-","");}
+ public AdvancedParkourRecipe advanced;
+ public Phase071RecipeData phase071;
+ public string ContentHash(){string old=fingerprint;fingerprint="";string json;try{json=JsonUtility.ToJson(this);if(algorithmVersion==1)json=JsonUtility.ToJson(JsonUtility.FromJson<LegacyParkourGraphRecipeV1>(json));else if(algorithmVersion==2)json=JsonUtility.ToJson(JsonUtility.FromJson<LegacyParkourGraphRecipeV2>(json));}finally{fingerprint=old;}using(var sha=System.Security.Cryptography.SHA256.Create())return BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(json))).Replace("-","");}
 }
 }

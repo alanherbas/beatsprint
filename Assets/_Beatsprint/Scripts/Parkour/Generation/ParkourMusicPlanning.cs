@@ -28,7 +28,7 @@ public static class ParkourMusicPlanning {
   return new MusicalSectionPlan{phrase=phrase,start=start,end=end,intensity=intensity,section=section};
  }
  public static float Weight(ParkourModuleKind kind,MusicalSectionPlan phrase,float difficulty){
-  bool complex=kind==ParkourModuleKind.SteppingPlatforms||kind==ParkourModuleKind.LedgeClimb||kind==ParkourModuleKind.SlideTunnel||kind==ParkourModuleKind.ElevatedPlatform;
+  bool complex=kind==ParkourModuleKind.SteppingPlatforms||kind==ParkourModuleKind.LedgeClimb||kind==ParkourModuleKind.SlideTunnel||kind==ParkourModuleKind.ElevatedPlatform||(int)kind>=(int)ParkourModuleKind.WallRunLeft;
   if(phrase.section==MusicSectionKind.LowEnergy)return complex?.12f:kind==ParkourModuleKind.WideStraight?6:2;
   if(phrase.section==MusicSectionKind.RisingEnergy)return kind==ParkourModuleKind.AscendingRamp||kind==ParkourModuleKind.SteppingPlatforms?4:complex?1.6f:1;
   if(phrase.section==MusicSectionKind.HighEnergy||phrase.section==MusicSectionKind.Impact)return complex?Mathf.Lerp(2,4,difficulty):kind==ParkourModuleKind.WideStraight?.15f:1;

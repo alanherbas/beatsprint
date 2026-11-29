@@ -31,7 +31,7 @@ public sealed class ParkourGraphRoute : MonoBehaviour {
   if(Vector3.ProjectOnPlane(feet-cursor.position,Vector3.up).magnitude>edge.width*.5f+radius||Mathf.Abs(feet.y-cursor.position.y)>cached.motion.heldHeight+1)return false;
   // Highest actual support below the feet wins; a nearby unrelated upper floor is not this edge.
   ParkourSolid support=null;float highest=float.NegativeInfinity;foreach(var solid in cached.solids)if(ParkourGraphGeometry.Top(solid,feet,out float y)&&y<=feet.y+.12f&&y>highest){highest=y;support=solid;}
-  if(support==null)return edge.action==ParkourTraversalAction.HeldJump||edge.action==ParkourTraversalAction.ShortJump;
+  if(support==null)return edge.action==ParkourTraversalAction.HeldJump||edge.action==ParkourTraversalAction.ShortJump||(int)edge.action>=(int)ParkourTraversalAction.WallRun;
   if(support.module==edge.module)return true;
   // Seam straddling is only legal with directly adjacent connected modules.
   foreach(int id in incident[edge.from])if(cached.edges[id].module==support.module)return true;
@@ -39,11 +39,11 @@ public sealed class ParkourGraphRoute : MonoBehaviour {
   return false;
  }
  public float ChaseSpeed(float distance,float cap){Prepare();foreach(var segment in cached.segments)if(distance<segment.progressEnd)return Mathf.Min(cap,(segment.progressEnd-segment.progressStart)/Mathf.Max(.1f,segment.expectedDuration)*cached.chasePressure);return Mathf.Min(cap,cached.chaseSpeed);}
- public void PlaceFrontier(Transform primary,float distance,bool enabled){
-  if(!primary)return;var frame=Evaluate(distance);Place(primary,frame);primary.gameObject.SetActive(enabled);
+ public void PlaceFrontier(Transform primary,float distance,bool enabled,float visualHeight=6,float visualThickness=.08f){
+  if(!primary)return;var frame=Evaluate(distance);Place(primary,frame,visualHeight,visualThickness);primary.gameObject.SetActive(enabled);
   if(!branchEnergyWall)return;var alternate=Evaluate(distance,2);bool split=alternate.segment!=frame.segment&&cached.edges[alternate.segment].branch==2;
-  branchEnergyWall.gameObject.SetActive(enabled&&split);if(split){Place(branchEnergyWall,alternate);if(wallBlock==null)wallBlock=new MaterialPropertyBlock();primary.GetComponent<Renderer>().GetPropertyBlock(wallBlock);branchEnergyWall.GetComponent<Renderer>().SetPropertyBlock(wallBlock);}
+  branchEnergyWall.gameObject.SetActive(enabled&&split);if(split){Place(branchEnergyWall,alternate,visualHeight,visualThickness);if(wallBlock==null)wallBlock=new MaterialPropertyBlock();primary.GetComponent<Renderer>().GetPropertyBlock(wallBlock);branchEnergyWall.GetComponent<Renderer>().SetPropertyBlock(wallBlock);}
  }
- void Place(Transform wall,ParkourRouteFrame frame){Vector3 forward=Vector3.ProjectOnPlane(frame.tangent,Vector3.up).normalized;if(forward.sqrMagnitude<.1f)forward=Vector3.forward;wall.SetPositionAndRotation(frame.position+Vector3.up*3,Quaternion.LookRotation(forward));wall.localScale=new Vector3(cached.edges[frame.segment].width+2,6,.08f);}
+ void Place(Transform wall,ParkourRouteFrame frame,float height,float thickness){Vector3 forward=Vector3.ProjectOnPlane(frame.tangent,Vector3.up).normalized;if(forward.sqrMagnitude<.1f)forward=Vector3.forward;wall.SetPositionAndRotation(frame.position+Vector3.up*(height*.5f),Quaternion.LookRotation(forward));wall.localScale=new Vector3(cached.edges[frame.segment].width+2,height,thickness);}
 }
 }

@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 namespace Beatsprint.Parkour.Generation {
-public enum ParkourModuleKind { WideStraight,WideCurveLeft,WideCurveRight,AscendingRamp,DescendingRamp,PlatformGap,SteppingPlatforms,ElevatedPlatform,LedgeClimb,SlideTunnel,SplitAndRejoin }
-public enum ParkourTraversalAction { Walk,ShortJump,HeldJump,Crouch,Climb }
-[Flags] public enum ParkourCapabilities { Walk=1,Jump=2,Crouch=4,Climb=8,ChooseBranch=16 }
+public enum ParkourModuleKind { WideStraight,WideCurveLeft,WideCurveRight,AscendingRamp,DescendingRamp,PlatformGap,SteppingPlatforms,ElevatedPlatform,LedgeClimb,SlideTunnel,SplitAndRejoin,WallRunLeft,WallRunRight,WallJump,WallToWall,JumpPadLaunch,BounceChain,ZiplineCrossing,AdvancedParkourCombination,ZiplineOneWay,ZiplineBidirectional,WallJumpChain }
+public enum ParkourTraversalAction { Walk,ShortJump,HeldJump,Crouch,Climb,WallRun,WallJump,WallToWall,JumpPad,Zipline }
+[Flags] public enum ParkourCapabilities { Walk=1,Jump=2,Crouch=4,Climb=8,ChooseBranch=16,WallRun=32,WallJump=64,JumpPad=128,Zipline=256 }
 [CreateAssetMenu(menuName="Beatsprint/Parkour/3D Module")]
 public sealed class ParkourModuleDefinition : ScriptableObject {
  public string identifier;public ParkourModuleKind kind;public bool enabledModule=true;

@@ -1,0 +1,1 @@
+PASS real-song near-EOF harness -> five-second grace -> timeout -> restart API used by R -> original settings restored, progress zero and Chase Zone visible/active. Same saved recipe, no scene/audio asset changes.

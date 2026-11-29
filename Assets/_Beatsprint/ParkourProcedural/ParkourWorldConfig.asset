@@ -29,6 +29,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 75ae844e8eb11b84f933bfc5f2030900, type: 2}
   - {fileID: 11400000, guid: 9cb376696f2382f4791046aea9450f69, type: 2}
   - {fileID: 11400000, guid: 498d8e889de14e946837bb43afb3c78e, type: 2}
+  - {fileID: 11400000, guid: 53b9162b21d161346ae381ac4e9c6e3c, type: 2}
+  - {fileID: 11400000, guid: d33c0d9ff165540468dd3b034b72802a, type: 2}
+  - {fileID: 11400000, guid: 5c1e42f65cbb6944daa85c23a4537875, type: 2}
+  - {fileID: 11400000, guid: 19549730b0f0104499df21f2cfbefa06, type: 2}
+  - {fileID: 11400000, guid: a0b581ee80fa9b74aac851e5a37b27bd, type: 2}
+  - {fileID: 11400000, guid: 3e30c3c1422b5d0418e3826c30001a24, type: 2}
+  - {fileID: 11400000, guid: ae416391c3342af4cb51923ba6767ae3, type: 2}
+  - {fileID: 11400000, guid: cfe723f9bfcda3847999f7687be1dd93, type: 2}
+  - {fileID: 11400000, guid: a1b1790aeb7988d4e8f8886da3f6870a, type: 2}
+  - {fileID: 11400000, guid: 75dd5fa5c99c9d3438df3f3069bcf2d7, type: 2}
+  - {fileID: 11400000, guid: 35792a53276ccdb44ae84fec1b59fe88, type: 2}
   targetDurationSeconds: 185.17294
   difficulty: 0.55
   moduleDensity: 1
@@ -45,3 +56,11 @@ MonoBehaviour:
   checkpointLeadDistance: 24
   sectionGraceSeconds: 0.8
   guaranteeEnabledModuleVariety: 1
+  enableAdvancedParkour: 1
+  enableMusicDeadline: 1
+  advancedSettings: {fileID: 11400000, guid: bbd25a8b1f892514ea7363952c54325e, type: 2}
+  chasePressureSettings: {fileID: 11400000, guid: 11edc992e655e9647a5acd3b6dfaf483, type: 2}
+  chaseDifficultyMultiplier: 1.25
+  skillProfile: 1
+  deadlineGraceSeconds: 5
+  deadlineReserveSeconds: 5

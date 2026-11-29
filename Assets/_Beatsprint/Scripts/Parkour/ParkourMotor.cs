@@ -1,10 +1,11 @@
 using System;
 using UnityEngine;
 namespace Beatsprint.Parkour {
-public enum ParkourMotionState { Grounded,Running,Jumping,Falling,Crouching,Sliding,LedgeHanging,Climbing,Dead,Respawning }
+public enum ParkourMotionState { Grounded,Running,Jumping,Falling,Crouching,Sliding,LedgeHanging,Climbing,Dead,Respawning,WallRunning,Ziplining }
 [RequireComponent(typeof(CharacterController))]
 public sealed class ParkourMotor : MonoBehaviour {
  public ParkourSettings settings;public ParkourInput input;public ParkourSession session;public ParkourOrbitCamera view;public ParkourLedgeTraversal ledges;
+ public ParkourAdvancedTraversal advanced;float externalMomentum;
  CharacterController body;
  Vector3 velocity,groundNormal=Vector3.up,lastPosition,slideDirection;
  float vertical,slideRemaining;double simulationTime,lastGround=-100,jumpUntil=-100;
@@ -36,11 +37,12 @@ public sealed class ParkourMotor : MonoBehaviour {
  void Start() {if(!settings||!input||!session||!view||!ledges){Debug.LogError("ParkourMotor missing configuration/references.",this);enabled=false;return;}body.radius=settings.radius;body.slopeLimit=settings.slopeLimit;body.stepOffset=settings.stepOffset;}
  public void SetState(ParkourMotionState state) {if(State==state) return;State=state;StateChanged?.Invoke(state);}
  public void ClearRequests() {jumpUntil=-100;lastGround=-100;}
- public void Lock(ParkourMotionState state) {ClearRequests();velocity=Vector3.zero;vertical=0;Velocity=Vector3.zero;slideRemaining=slideBoost=slideExitRemaining=0;SlideDownhill=SlideAcceleration=0;if(ledges) ledges.Cancel();SetState(state);}
+ public void Lock(ParkourMotionState state) {ClearRequests();velocity=Vector3.zero;vertical=0;Velocity=Vector3.zero;slideRemaining=slideBoost=slideExitRemaining=externalMomentum=0;SlideDownhill=SlideAcceleration=0;if(ledges) ledges.Cancel();if(advanced)advanced.Cancel();SetState(state);}
  public void ResetTo(Vector3 feet,Quaternion rotation) {
   if(!body) body=GetComponent<CharacterController>();body.enabled=false;body.height=settings.standingHeight;body.center=Vector3.up*(body.height/2);transform.SetPositionAndRotation(feet,rotation);body.enabled=true;
   ClearRequests();velocity=Vector3.zero;vertical=0;Velocity=Vector3.zero;simulationTime=0;slideRemaining=0;jumpConsumed=false;shortJump=jumpCutApplied=false;Grounded=false;lastPosition=feet;
   nextSlideAllowed=0;slideElapsed=slideBoost=slideExitRemaining=0;SlideDownhill=SlideAcceleration=0;groundNormal=Vector3.up;lastGroundCollider=null;groundFriction=1;
+  externalMomentum=0;if(advanced)advanced.ResetTraversal();
   if(ledges) ledges.Cancel();SetState(ParkourMotionState.Respawning);
  }
  public bool CanOccupy(Vector3 feet,float height) {
@@ -64,6 +66,7 @@ public sealed class ParkourMotor : MonoBehaviour {
   Vector3 start=transform.position;
   Vector3 forward=view?view.HorizontalForward:Vector3.forward,right=Vector3.Cross(Vector3.up,forward);
   WishDirection=Vector3.ClampMagnitude(forward*input.Move.y+right*input.Move.x,1);
+  if(advanced&&advanced.isActiveAndEnabled&&advanced.Tick(dt,WishDirection)){Velocity=(transform.position-start)/dt;lastPosition=transform.position;return;}
   if(State==ParkourMotionState.LedgeHanging || State==ParkourMotionState.Climbing) {ledges.Tick(dt);Velocity=(transform.position-start)/dt;lastPosition=transform.position;return;}
   if(input.JumpPressed){jumpUntil=simulationTime+settings.jumpBuffer;jumpRequestedAt=simulationTime;}
   if(input.JumpReleased && vertical>0 && !jumpCutApplied) ReleaseJump();
@@ -110,7 +113,7 @@ public sealed class ParkourMotor : MonoBehaviour {
    float acceleration=WishDirection.sqrMagnitude>.001f?settings.acceleration:settings.deceleration;
    float change=acceleration*(Grounded?1:settings.airControl)*dt;
    if(settings.enableSlopeSliding&&slideExitRemaining>0){if(velocity.magnitude>desired.magnitude)change=Mathf.Min(change,Mathf.Max(1,velocity.magnitude-desired.magnitude)*dt/Mathf.Max(dt,slideExitRemaining));slideExitRemaining=Mathf.Max(0,slideExitRemaining-dt);}
-   velocity=Vector3.MoveTowards(velocity,desired,change);
+   if(externalMomentum>0&&!Grounded){externalMomentum=Mathf.Max(0,externalMomentum-dt);if(WishDirection.sqrMagnitude>.1f)velocity=Vector3.RotateTowards(velocity,WishDirection.normalized*velocity.magnitude,settings.airControl*.6f*dt,0);}else{externalMomentum=0;velocity=Vector3.MoveTowards(velocity,desired,change);}
   }
   velocity=Vector3.ClampMagnitude(velocity,settings.enableSlopeSliding?Mathf.Max(settings.slideMaxSpeed,settings.sprintSpeed):Mathf.Max(settings.slideSpeed,settings.sprintSpeed)+1);
   float impact=vertical;float gravity=shortJump?settings.shortJumpGravity:settings.gravity;
@@ -124,6 +127,10 @@ public sealed class ParkourMotor : MonoBehaviour {
   }
  }
  void EndSlopeSlide(){slideRemaining=slideBoost=0;slideExitRemaining=settings.slideExitBlendTime;SlideDownhill=SlideAcceleration=0;}
+ public void LaunchExternal(Vector3 horizontal,float up,float momentumSeconds,bool emitJump){ClearRequests();velocity=Vector3.ProjectOnPlane(horizontal,Vector3.up);vertical=up;externalMomentum=momentumSeconds;shortJump=false;jumpCutApplied=jumpConsumed=true;Grounded=false;slideRemaining=slideBoost=0;jumpStarted=simulationTime;jumpOriginY=transform.position.y;SetHeight(settings.standingHeight);SetState(up>0?ParkourMotionState.Jumping:ParkourMotionState.Falling);if(emitJump)Jumped?.Invoke();}
+ public void BeginExternalState(ParkourMotionState state){ClearRequests();jumpConsumed=true;shortJump=false;jumpCutApplied=true;slideRemaining=0;Grounded=false;SetHeight(settings.standingHeight);SetState(state);}
+ public void ReleaseExternalState(){ClearRequests();SetState(ParkourMotionState.Falling);}
+ public void MoveExternal(Vector3 planar,float up,float dt){velocity=planar;vertical=up;int slices=Mathf.Max(1,Mathf.CeilToInt(dt*120));for(int i=0;i<slices;i++){var flags=body.Move((planar+Vector3.up*up)*(dt/slices));if((flags&CollisionFlags.Below)!=0&&up<=0){if(!Grounded)ReportLanding(-up);Grounded=true;vertical=-2;}}}
  public void BeginHang() {velocity=Vector3.zero;vertical=0;slideRemaining=0;jumpConsumed=true;ClearRequests();SetHeight(settings.standingHeight);SetState(ParkourMotionState.LedgeHanging);}
  void ReleaseJump(){
   jumpCutApplied=true;double elapsed=simulationTime-jumpStarted;

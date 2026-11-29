@@ -1,0 +1,8 @@
+PASS catches throughout saved route
+PASS stopped case 1: caught after 5.38s incl. grace; route progress=16.50m; visible wall, actual Chase zone death.
+PASS stopped case 2: caught after 5.40s incl. grace; route progress=132.98m; visible wall, actual Chase zone death.
+PASS stopped case 3: caught after 5.15s incl. grace; route progress=241.48m; visible wall, actual Chase zone death.
+PASS stopped case 4: caught after 5.35s incl. grace; route progress=351.27m; visible wall, actual Chase zone death.
+PASS stopped case 5: caught after 5.20s incl. grace; route progress=482.61m; visible wall, actual Chase zone death.
+
+Positions were set only between independent cases; no reposition while waiting. Recipe/music assets unchanged; deadline disabled only in fixture.

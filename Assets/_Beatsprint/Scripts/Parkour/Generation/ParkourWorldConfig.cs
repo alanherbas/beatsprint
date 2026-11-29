@@ -22,7 +22,16 @@ public sealed class ParkourWorldConfig : ScriptableObject {
  [Tooltip("Extra estimated arrival time reserved for looking/adjusting per module.")]
  [Range(.2f,2)]public float sectionGraceSeconds=.8f;
  public bool guaranteeEnabledModuleVariety=true;
- public void Validate(){if(catalog==null||catalog.Length==0||!Finite(targetDurationSeconds)||targetDurationSeconds<20||targetDurationSeconds>600||maximumModules<4||maximumModules>160||maximumAttempts<1||maximumAttempts>24)throw new System.ArgumentException("Incomplete/out-of-budget procedural parkour config.");if(!track||!track.IsValid)throw new System.ArgumentException("A valid manual BPM track is required (audio optional).");if(!Finite(moduleDensity)||moduleDensity<.5f||moduleDensity>1.5f||!Finite(difficulty)||difficulty<0||difficulty>1||phraseBeats<4||checkpointEveryModules<2||!Finite(maximumNovaSpacing)||maximumNovaSpacing<1||maximumNovaSpacing>4||!Finite(baseChaseSpeed)||baseChaseSpeed<.5f||baseChaseSpeed>4.5f||!Finite(chasePressure)||chasePressure<.35f||chasePressure>.9f||!Finite(chaseGraceSeconds)||chaseGraceSeconds<0||!Finite(initialLeadDistance)||initialLeadDistance<5||!Finite(checkpointLeadDistance)||checkpointLeadDistance<5||!Finite(sectionGraceSeconds)||sectionGraceSeconds<.2f)throw new System.ArgumentException("Invalid parkour timing/density/chase ranges.");}
+ [Header("Phase 07 — explicit generation; legacy recipes remain available")]
+ public bool enableAdvancedParkour=true,enableMusicDeadline=true;
+ public AdvancedParkourSettings advancedSettings;
+ public ChasePressureSettings chasePressureSettings;
+ [Range(.5f,2)]public float chaseDifficultyMultiplier=1.25f;
+ public ParkourSkillProfile skillProfile=ParkourSkillProfile.Normal;
+ [Range(0,15)]public float deadlineGraceSeconds=5;
+ [Range(0,20)]public float deadlineReserveSeconds=5;
+ void ValidateAdvanced(){if(!Finite(chaseDifficultyMultiplier)||chaseDifficultyMultiplier<.5f||chaseDifficultyMultiplier>2||!Finite(deadlineGraceSeconds)||deadlineGraceSeconds<0||deadlineGraceSeconds>15||!Finite(deadlineReserveSeconds)||deadlineReserveSeconds<0||deadlineReserveSeconds>20||enableAdvancedParkour&&!advancedSettings)throw new System.ArgumentException("Invalid Phase07 deadline/advanced configuration.");}
+ public void Validate(){ValidateAdvanced();if(catalog==null||catalog.Length==0||!Finite(targetDurationSeconds)||targetDurationSeconds<20||targetDurationSeconds>600||maximumModules<4||maximumModules>160||maximumAttempts<1||maximumAttempts>24)throw new System.ArgumentException("Incomplete/out-of-budget procedural parkour config.");if(!track||!track.IsValid)throw new System.ArgumentException("A valid manual BPM track is required (audio optional).");if(!Finite(moduleDensity)||moduleDensity<.5f||moduleDensity>1.5f||!Finite(difficulty)||difficulty<0||difficulty>1||phraseBeats<4||checkpointEveryModules<2||!Finite(maximumNovaSpacing)||maximumNovaSpacing<1||maximumNovaSpacing>4||!Finite(baseChaseSpeed)||baseChaseSpeed<.5f||baseChaseSpeed>4.5f||!Finite(chasePressure)||chasePressure<.35f||chasePressure>.9f||!Finite(chaseGraceSeconds)||chaseGraceSeconds<0||!Finite(initialLeadDistance)||initialLeadDistance<5||!Finite(checkpointLeadDistance)||checkpointLeadDistance<5||!Finite(sectionGraceSeconds)||sectionGraceSeconds<.2f)throw new System.ArgumentException("Invalid parkour timing/density/chase ranges.");}
  static bool Finite(float value)=>!float.IsNaN(value)&&!float.IsInfinity(value);
 }
 }

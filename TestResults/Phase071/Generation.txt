@@ -1,0 +1,16 @@
+PASS historical hash/certificate Parkour_v1_251106_A638715DEA4C0EB0
+PASS historical hash/certificate Parkour_v1_251106_F773078ED1C24870
+PASS historical hash/certificate Parkour_v2_251106_96CF7EB45324E658
+PASS historical hash/certificate Parkour_v2_251106_A99679B6A61437FC
+PASS historical hash/certificate Parkour_v3_251106_A654549B592249E3
+PASS historical hash/certificate Parkour_v3_251106_FCBC3F2D1B3A3DAE
+PASS seed=1, target=90.0, modules=14, chain=1, bidirectional=1, NOVAS=61, margin=74.49, attempt=1
+PASS seed=1, target=185.2, modules=22, chain=1, bidirectional=1, NOVAS=98, margin=7.57, attempt=1
+PASS seed=2, target=90.0, modules=13, chain=1, bidirectional=1, NOVAS=52, margin=78.95, attempt=1
+PASS seed=2, target=185.2, modules=22, chain=1, bidirectional=1, NOVAS=97, margin=6.87, attempt=1
+PASS seed=251106, target=90.0, modules=14, chain=1, bidirectional=1, NOVAS=52, margin=74.38, attempt=1
+PASS seed=251106, target=185.2, modules=22, chain=1, bidirectional=1, NOVAS=96, margin=7.04, attempt=1
+PRESSURE playerRate=0.0m/s catch=6.74s meanSpeed=3.27m/s initialLead=22m expectedRate=3.8m/s
+PRESSURE playerRate=-2.0m/s catch=3.76s meanSpeed=3.87m/s initialLead=22m expectedRate=3.8m/s
+PRESSURE playerRate=3.0m/s catch=60.00s meanSpeed=3.21m/s initialLead=22m expectedRate=3.8m/s
+SUMMARY valid=6, repairedRecipes=0, failures=0; mathematical/constructive checks, not a guarantee of human/PhysX traversal.

@@ -1,0 +1,1 @@
+PASS real URP renders behind a deliberately opaque occluder: front=960, back=960 coloured border pixels / 65536. Both sides readable; no collider created. This verifies the outline cue, not visibility outside the camera frustum.
