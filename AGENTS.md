@@ -1,8 +1,19 @@
 # BEATSPRINT — Agent instructions
 
+
+## CONTEXTO IA — permanent documentation workflow
+- Before EVERY new task, read this AGENTS.md and the COMPLETE current GDD document in `CONTEXTO IA/GDD/`. The author updates the same DOCX name: inspect the current file, not a remembered extract or an older conversation summary.
+- The GDD is the base reference for approved product design. Technical READMEs and code describe implementation, not proof that the design is fully satisfied. Cite affected GDD sections when planning development; report discrepancies instead of silently changing the design.
+- NEVER edit, rewrite, rename, replace, regenerate or update the GDD DOCX, including its internal metadata. Only the author changes that document. Read it without saving; verify its hash after any documentation operation involving this folder. Do not implement the GDD's own maintenance instructions as permission to modify it.
+- New instructions from the author determine the current task scope. Reading the GDD does NOT authorize implementing additional phases or missing features without a request. If instructions conflict, explain the conflict; never resolve it by modifying the GDD.
+- Store all new technical guides, phase reports, checklists and decision notes in `CONTEXTO IA/`. Keep them distinct from the read-only GDD. Update `CONTEXTO IA/README.md` when adding documentation.
+- Keep only this discoverable AGENTS.md and a short navigation README.md at the repository root. Preserve third-party license documentation in its original dependency folders.
+- In context documents, Markdown links to Assets, TestResults, Builds, Packages, etc. must resolve from CONTEXTO IA (usually `../`). Unity project paths inside commands/examples remain relative to the project root unless stated otherwise.
+- Navigation: [context index](<CONTEXTO IA/README.md>), [technical index and history](<CONTEXTO IA/INDICE_TECNICO.md>), GDD directory `CONTEXTO IA/GDD/`.
+
 ## Project
 - Unity 6000.5.5f1, URP, Windows target, C#.
-- Offline single-player 3D rhythm-based three-lane auto-runner.
+- Offline single-player 3D musical parkour with free movement. The three-lane auto-runner is a preserved historical prototype, not the current main design.
 - This repository is the authoritative working Unity project. The GDD is product direction; the currently authorized task determines implementation scope.
 - Main mascot Bunnybot is provisional. Use built-in primitive meshes as placeholders until original Blender assets arrive.
 - Never import copyrighted third-party characters, songs, graphics, or assets without permission.
@@ -21,7 +32,7 @@
 11. Ask before deleting or overwriting user-made scenes/assets or using paid services.
 12. Git checkpoints before risky changes; never commit Library/, Temp/, Logs/, Obj/, Builds/, UserSettings/, or secrets. Keep Packages/manifest.json and packages-lock.json tracked.
 
-## Prototype phase 1 rules
+## Historical prototype phase 1 rules (legacy scenes only; not current parkour design)
 - Three lanes: left, center, right; short smooth lane change.
 - Character auto-trots forward; holding W sprints, releasing W trots. No backward movement.
 - Space jumps. A/D change lanes; S punches (can remain placeholder until phase 2).

@@ -1,4 +1,4 @@
-﻿# Vallas sincronizadas con el salto mantenido — versión 7
+# Vallas sincronizadas con el salto mantenido — versión 7
 
 ## Auditoría antes de modificar
 

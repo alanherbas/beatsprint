@@ -1,4 +1,4 @@
-﻿# Repetición de salto por beat — regla vigente
+# Repetición de salto por beat — regla vigente
 
 El salto normal mantenido se engancha a beats completos del reloj musical. Después del salto inicial (que puede salir en un cuarto de beat por respuesta de entrada), las repeticiones salen en beats consecutivos mientras el contacto y los límites físicos lo permiten. En los tempos validados de 60–180 BPM, esto da cuatro repeticiones por compás 4/4. El compás no modifica el intervalo del beat: el BPM define ese intervalo.
 

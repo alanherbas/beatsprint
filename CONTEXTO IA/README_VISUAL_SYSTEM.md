@@ -135,18 +135,18 @@ La regresión desactiva los demás colliders de obstáculos durante el recorrido
 
 Informes:
 
-- [Escena](TestResults/VisualScene.txt).
-- [Play visual y rendimiento](TestResults/VisualPlay.txt).
-- [Regresión de jugabilidad](TestResults/TrackTurnsPlay.txt).
-- [Tempos y pausa](TestResults/VisualTempo.txt): el encabezado conserva el texto de inicio; el resultado final PASS está al final del archivo.
-- [Rendimiento](TestResults/VisualPerformance.txt).
+- [Escena](../TestResults/VisualScene.txt).
+- [Play visual y rendimiento](../TestResults/VisualPlay.txt).
+- [Regresión de jugabilidad](../TestResults/TrackTurnsPlay.txt).
+- [Tempos y pausa](../TestResults/VisualTempo.txt): el encabezado conserva el texto de inicio; el resultado final PASS está al final del archivo.
+- [Rendimiento](../TestResults/VisualPerformance.txt).
 
 Capturas:
 
-- [Recta inicial](TestResults/Visual/01-straight.png).
-- [Giro derecho](TestResults/Visual/02-right-turn.png).
-- [Giro izquierdo](TestResults/Visual/03-left-turn.png).
-- [Paleta lima/amarillo](TestResults/Visual/04-palette.png).
+- [Recta inicial](../TestResults/Visual/01-straight.png).
+- [Giro derecho](../TestResults/Visual/02-right-turn.png).
+- [Giro izquierdo](../TestResults/Visual/03-left-turn.png).
+- [Paleta lima/amarillo](../TestResults/Visual/04-palette.png).
 
 ### Rendimiento medido y sus límites
 

@@ -1,4 +1,4 @@
-﻿> Vigente: repetición mantenida en beats completos y vuelo adaptado al BPM. Ver README_BEAT_CADENCE.md; las cifras históricas anteriores al cambio no describen el vuelo actual.
+> Vigente: repetición mantenida en beats completos y vuelo adaptado al BPM. Ver README_BEAT_CADENCE.md; las cifras históricas anteriores al cambio no describen el vuelo actual.
 
 # Fase 04.1b — comprobación manual completa
 
@@ -36,4 +36,3 @@ Informes: TestResults/Refinement041b.txt, ProceduralBatch.txt, ProceduralIntegra
 
 
 Actualización vigente tras aceptación de NOVAS: despegue cuantizado a cuartos, carrera base 16 m/s. Se revalidaron 300 casos de generación y la escena nueva de 672 m; Play Mode obtuvo 53/53 NOVAS. Los saltos aislados y la regresión fija terminaron con código 0. Para comparar la respuesta, tocar Espacio entre subdivisiones: ahora espera a la siguiente frontera en vez de salir fuera de ritmo. Conservar la tecla produce nuevas salidas rítmicas solo estando en suelo.
-

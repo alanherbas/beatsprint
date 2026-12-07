@@ -43,3 +43,6 @@ Muerte: caída bajoY−10 o volumen mortal, o corredor de Chase consumido. Dead 
 ## Pruebas
 
 `TestResults/Parkour/EditMode.txt` y `Play.txt`: proyección lateral, retroceso, barrera avanzando con jugador quieto, rechazo por altura física, muerte única, captura única de checkpoint, respawn/posición/estado/cuenta y pausa de reloj/barrera. `CoursePlay.txt`: recorrido completo con persecución habilitada, ambas activaciones y meta. No prueba ramas complejas ni geometría móvil.
+# Balance del flujo de juego — Fase 08
+
+Las escenas nuevas `Beatsprint_Main` / `Beatsprint_Game` usan `ChaseRunBalance` como política optativa. En el perfil actual, WASD normal es 6 m/s y Shift sprint 9 m/s; el crucero se calcula entre ambos y resulta 7.2 m/s. La velocidad normal ya no supera por defecto a la barrera en estos modos. La asistencia durante maniobras tiene presupuesto limitado por módulo; volver atrás no lo renueva. Los prototipos y sus recetas históricas conservan la política previa. Métricas y límites de las pruebas: [README_PHASE_08.md](README_PHASE_08.md).

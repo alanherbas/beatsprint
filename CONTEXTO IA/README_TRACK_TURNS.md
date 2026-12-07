@@ -157,4 +157,3 @@ La prueba automática desactiva obstáculos durante el recorrido controlado desp
 Solo pistas planas, ancho constante y una ruta ordenada. Se validan uniones, tangencia, radio y escala; no hay detector general de auto-intersección. La cámara protege el seguimiento frente a sólidos mediante un barrido, pero falta revisión visual en curvas y futuros corredores estrechos. No se implementan bifurcaciones, wall-running, huecos, tirolinas, generación procedural, nuevos menús ni Fase 03.2. Las definiciones/evaluación están separadas para que esas fases puedan extenderlas.
 
 Commit sugerido: `feat: add modular three-lane tracks with automatic 90-degree turns`.
-

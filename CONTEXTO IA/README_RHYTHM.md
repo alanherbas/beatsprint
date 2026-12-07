@@ -1,4 +1,4 @@
-﻿# Beatsprint — Fase 02: música
+# Beatsprint — Fase 02: música
 
 ## Estado de entrega
 Scripts runtime y Editor compilados con Roslyn y las referencias del Unity 6000.5.5f1 instalado (sin errores). La comprobación matemática independiente se ejecuta con Tools/VerifyBeatGrid.ps1.
@@ -60,6 +60,3 @@ Creados por Unity: Audio/Music/FreakIt.asset y los .meta correspondientes. Modif
 Checkpoint creado: checkpoint/phase02-before-music (HEAD previo). No se hizo commit de implementación.
 Library/ArtifactDB ya estaba modificado y Library tiene archivos previamente versionados; no se añadieron al staging. Packages y ProjectSettings ya aparecían sin seguimiento. Al preparar el commit, incluir Packages/manifest.json y Packages/packages-lock.json y los assets/scripts/meta pertinentes; nunca Library, Temp, Logs, Obj, Builds, UserSettings ni secretos.
 Mensaje sugerido: feat: integrate DSP music clock and 134 BPM rhythm feedback
-
-
-

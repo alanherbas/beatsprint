@@ -1,4 +1,4 @@
-﻿> Vigente: vuelo adaptado al BPM y repetición mantenida en beats completos. Ver README_BEAT_CADENCE.md; los valores y cifras anteriores quedan como historial.
+> Vigente: vuelo adaptado al BPM y repetición mantenida en beats completos. Ver README_BEAT_CADENCE.md; los valores y cifras anteriores quedan como historial.
 
 > Alcance: este documento describe el runner musical conservado. La Fase 05 usa un salto libre independiente, documentado en [README_PARKOUR_MOVEMENT.md](README_PARKOUR_MOVEMENT.md); no reemplaza RhythmJumpGate ni altera esta cadencia en las escenas anteriores.
 
