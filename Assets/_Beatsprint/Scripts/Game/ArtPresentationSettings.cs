@@ -10,6 +10,17 @@ public sealed class ArtPresentationSettings:ScriptableObject {
  [Header("Initial level reveal")][Range(0,4)]public float introSeconds=2.6f;
  [Header("World decor budgets")][Range(8,96)]public int decorStations=48;
  [Range(30,160)]public float decorDistance=85;
+ [Header("World moods — deterministic bars, not an inferred drop detector")]
+ [Min(4)]public int barsPerMood=8;
+ [Range(.5f,5)]public float moodTransitionSeconds=2;
+ [Range(0,1)]public float nightAmbient=.13f;
+ [Header("Club lights — real URP spotlights, no shadows")]
+ [Range(0,8)]public int maximumSpotLights=8;
+ [Range(2,60)]public float spotIntensity=28;
+ [Range(15,80)]public float spotRange=42;
+ [Range(25,95)]public float spotAngle=64;
+ [Range(0,30)]public float spotSweepDegrees=18;
+ [Range(.1f,.9f)]public float lowerMistOpacity=.65f;
  static ArtPresentationSettings cached;public static ArtPresentationSettings Current {get {if(!cached)cached=Resources.Load<ArtPresentationSettings>("ArtPresentation");if(!cached){cached=CreateInstance<ArtPresentationSettings>();cached.hideFlags=HideFlags.HideAndDontSave;}return cached;}}
 }
 }

@@ -22,3 +22,12 @@ MonoBehaviour:
   introSeconds: 2.6
   decorStations: 64
   decorDistance: 85
+  barsPerMood: 8
+  moodTransitionSeconds: 2
+  nightAmbient: 0.13
+  maximumSpotLights: 8
+  spotIntensity: 28
+  spotRange: 42
+  spotAngle: 64
+  spotSweepDegrees: 18
+  lowerMistOpacity: 0.65

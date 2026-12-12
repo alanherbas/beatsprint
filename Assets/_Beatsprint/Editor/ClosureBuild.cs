@@ -1,6 +1,7 @@
 using System;using System.IO;using System.Linq;using UnityEditor;using UnityEditor.Build.Reporting;
 namespace Beatsprint.Editor {
 public static class ClosureBuild {
+ public static void Visual(){ClosureQuality.Configure();var path="Assets/Settings/PC_RPAsset.asset";var asset=AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset>(path);if(asset){asset.supportsHDR=true;var data=new SerializedObject(asset);data.FindProperty("m_AdditionalLightsRenderingMode").intValue=1;data.FindProperty("m_AdditionalLightsPerObjectLimit").intValue=8;data.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(asset);AssetDatabase.SaveAssets();}Critical();}
  public static void Ui(){Critical();}
  public static void Hud(){Critical();}
  public static void Audio(){
