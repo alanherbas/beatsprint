@@ -1,6 +1,7 @@
 using System;using System.IO;using System.Linq;using UnityEditor;using UnityEditor.Build.Reporting;
 namespace Beatsprint.Editor {
 public static class ClosureBuild {
+ public static void Hud(){Critical();}
  public static void Audio(){
   if(!UnityEngine.Resources.Load<Beatsprint.Game.ShellAudioProfile>("ShellAudio"))AssetDatabase.CreateAsset(UnityEngine.ScriptableObject.CreateInstance<Beatsprint.Game.ShellAudioProfile>(),"Assets/_Beatsprint/Resources/ShellAudio.asset");
   if(!UnityEngine.Resources.Load<Beatsprint.Game.LegacyRhythmProfile>("LegacyRhythm")){var profile=UnityEngine.ScriptableObject.CreateInstance<Beatsprint.Game.LegacyRhythmProfile>();profile.tracks=Enumerable.Range(1,15).Select(i=>new Beatsprint.Game.LegacyRhythmProfile.Entry{level=i}).ToArray();AssetDatabase.CreateAsset(profile,"Assets/_Beatsprint/Resources/LegacyRhythm.asset");}
