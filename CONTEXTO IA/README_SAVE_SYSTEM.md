@@ -1,3 +1,5 @@
+Actualización vigente: [Fase 09.3](README_PHASE_093.md). Biblioteca con scroll reciclado; cola incremental independiente de Busy; metadata validada y ritmo diferido; extensión aditiva del esquema 3. El contenido anterior se conserva como historial.
+
 # Guardado persistente
 
 Fase 08.1: el payload usa esquema **2**, con migración de las lecciones antiguas a First Flow y conservación de todos sus registros/recompensas. El envelope con checksum sigue siendo versión 1 y puede contener payload 1 o 2; se valida antes de migrar. Se añaden etapa/colección del tutorial y duración/formato de la biblioteca. Los registros nulos se rechazan antes de usarse en la UI. Los detalles del tutorial están en [README_UNIFIED_TUTORIAL.md](README_UNIFIED_TUTORIAL.md).

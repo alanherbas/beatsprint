@@ -16,6 +16,7 @@ public sealed class ParkourZipline : MonoBehaviour {
  public bool allowEarlyRelease=true;
  public Vector3 StartFeet=>startAnchor.position-Vector3.up*minimumHeight;
  public Vector3 EndFeet=>dismountZone?dismountZone.position:endAnchor.position-Vector3.up*minimumHeight;
+ void Start(){if(!GetComponent<ZiplinePresentation>())gameObject.AddComponent<ZiplinePresentation>().cable=this;}
  void OnTriggerStay(Collider other){var motor=other.GetComponentInParent<ParkourMotor>();if(motor&&motor.advanced)motor.advanced.OfferZipline(this);}
  void OnTriggerEnter(Collider other){var motor=other.GetComponentInParent<ParkourMotor>();if(motor&&motor.advanced)motor.advanced.OfferZipline(this);}
 }

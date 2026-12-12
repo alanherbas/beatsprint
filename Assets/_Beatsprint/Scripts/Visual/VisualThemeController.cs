@@ -38,6 +38,7 @@ public sealed class VisualThemeController : MonoBehaviour {
  public VisualThemeData InitialTheme=>initialTheme;
  public Material RuntimeSky=>liveSky;
  public bool IsTransitioning=>transitioning;
+ public void AppendRuntimeTargets(Renderer[] renderers){if(!ready||renderers==null)return;int offset=targets.Length;Array.Resize(ref targets,offset+renderers.Length);Array.Resize(ref original,targets.Length);for(int i=0;i<renderers.Length;i++){var r=renderers[i];targets[offset+i]=r;if(!r)continue;original[offset+i]=r.sharedMaterials;var assigned=(Material[])original[offset+i].Clone();for(int j=0;j<assigned.Length;j++)for(int k=0;k<materials.Length;k++)if(assigned[j]==materials[k].asset&&live[k]){assigned[j]=live[k];break;}r.sharedMaterials=assigned;}}
  public int RuntimeMaterialCount=>live==null?0:live.Length+1;
  public bool ReactiveEmission {get=>reactiveEmission;set=>reactiveEmission=value;}
  public bool AllowTransitions {get=>allowTransitions;set {allowTransitions=value;if(!value) transitioning=false;}}

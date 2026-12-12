@@ -1,0 +1,32 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using Beatsprint.Game;
+namespace Beatsprint.Editor {
+public static class Phase092Checks {
+ static StringBuilder report,rows;static int assertions;static void Need(bool value,string name){if(!value)throw new Exception("FAIL "+name);report.AppendLine("PASS "+(++assertions)+" "+name);File.WriteAllText("TestResults/Phase092/Checks.txt",report.ToString());}
+ public sealed class DenseSource:IMusicPcmSource {
+  readonly double bpm;readonly bool variable;public DenseSource(double b,bool changing=false){bpm=b;variable=changing;}public int SampleRate=>22050;public int Channels=>2;public int SampleFrames=>42*SampleRate;
+  public bool Read(float[] data,int start,int count){for(int i=0;i<count;i++){double t=(double)(start+i)/SampleRate,tempo=variable&&t>21?bpm*1.32:bpm,period=60/tempo,p=t%period,hat=t%(period/4);double pulse=Math.Sin(2*Math.PI*90*p)*Math.Exp(-70*p)*.7,treble=Math.Sin(2*Math.PI*5700*hat)*Math.Exp(-110*hat)*.12,pad=Math.Sin(2*Math.PI*330*t)*.12;float v=(float)Math.Tanh((pulse+treble+pad)*2);data[2*i]=v;data[2*i+1]=-v;}return true;}
+ }
+ public static void Batch(){Directory.CreateDirectory("TestResults/Phase092");report=new StringBuilder();rows=new StringBuilder("source,reference,estimated,errorBpm,equivalentErrorBpm,confidence,sectionAgreement,methodAgreement,ms,alternatives\n");assertions=0;int stable=0,accurate=0;
+  foreach(float bpm in new[]{90f,110f,120f,134f,137f,145f,180f})foreach(int variant in new[]{0,1,2,3,4,8}){var t=OfflineTempoEstimator.Analyze(new Phase082Checks.PulseSource(bpm,variant));Row("pulse-"+variant,bpm,t);Need(OfflineTempoEstimator.ValidEstimate(t)&&Math.Abs(t.bpm-bpm)<=1,"stable pulse "+bpm+" variant "+variant+" within ±1 BPM");stable++;if(Math.Abs(t.bpm-bpm)<=1)accurate++;}
+  foreach(float bpm in new[]{90f,134f,137f,180f}){var t=OfflineTempoEstimator.Analyze(new DenseSource(bpm));Row("dense-synthetic",bpm,t);Need(EquivalentError(t.bpm,bpm)<=1,"dense rhythmic synthetic "+bpm+" octave-equivalent within ±1 BPM");}
+  foreach(int variant in new[]{6,7}){var t=OfflineTempoEstimator.Analyze(new Phase082Checks.PulseSource(134,variant));Row("octave-"+variant,variant==6?67:268,t);Need(EquivalentError(t.bpm,variant==6?67:268)<=1,"half/double pulse hypothesis retained");}
+  foreach(int variant in new[]{5,9}){var t=OfflineTempoEstimator.Analyze(new Phase082Checks.PulseSource(134,variant));Row("no-pulse-"+variant,0,t);Need(t.bpm==0&&t.confidence==0,"silence/tone does not manufacture tempo");}
+  var variable=OfflineTempoEstimator.Analyze(new DenseSource(110,true));Row("changing-tempo-synthetic",110,variable);Need(variable.status=="Uncertain"&&variable.confidence<.55,"conflicting song sections report uncertainty");
+  var real=AssetDatabase.FindAssets("freak_it t:AudioClip").Select(AssetDatabase.GUIDToAssetPath).First(p=>p.EndsWith(".wav",StringComparison.OrdinalIgnoreCase));Real("freak_it",real,134);
+  var user=new SaveService(Path.Combine(Application.persistentDataPath,"BeatsprintGameV1"));var reference=user.Data.library.FirstOrDefault(s=>s.manualBpm&&Math.Abs(s.bpm-137)<.01&&s.tempo!=null&&Math.Abs(s.tempo.bpm-165)<.01);if(reference!=null&&File.Exists(reference.path)){string pcm=Path.GetExtension(reference.path).Equals(".wav",StringComparison.OrdinalIgnoreCase)?reference.path:Path.Combine(user.DirectoryPath,"audio-cache",reference.contentHash+".wav");if(File.Exists(pcm))Real("user-reference-137",pcm,137);}
+  foreach(double bpm in new[]{90d,110d,120d,134d,137d,145d,180d}){var tap=new TapTempoEstimator();for(int i=0;i<12;i++)tap.Tap(10+i*60/bpm);Need(tap.CanApply&&Math.Abs(tap.Bpm-bpm)<.01,"exact Tap BPM "+bpm);tap.Reset();for(int i=0;i<16;i++){double t=20+i*60/bpm+(i%2==0?.015:-.015);tap.Tap(t);if(i==8)tap.Tap(t+.03);}Need(Math.Abs(tap.Bpm-bpm)/bpm<.03,"jitter/accidental tap robust "+bpm);tap.Tap(100);Need(tap.TapCount==1&&!tap.CanApply,"inactivity starts a fresh sequence");}
+  var root=Path.GetFullPath("TestResults/Phase092/Pure/profile");var save=new SaveService(root);save.Data.library.Clear();save.Data.library.Add(new LocalSong{id="test",path=real,title="Test",bpm=137,manualBpm=true,bpmSource="Tap",tempo=new TempoEstimate{version=1,bpm=165,confidence=.18f,candidates=new[]{165f,137f}}});Need(save.Save(),"v1 detector record saves without migration loss");var loaded=new SaveService(root);Need(!loaded.ReadOnly&&loaded.Data.library[0].bpm==137&&loaded.Data.library[0].bpmSource=="Tap","manual/tap source persists while old automatic estimate remains readable");
+  foreach(string file in new[]{"Scripts/Parkour/ChaseZoneController.cs","Scripts/Parkour/ParkourMotor.cs","Scripts/Parkour/ParkourFinishDetector.cs","Scripts/Parkour/Generation/ParkourRouteOccupancy.cs","Scripts/Parkour/Generation/ParkourGraphRecipe.cs"})Need(File.ReadAllBytes("Assets/_Beatsprint/"+file).SequenceEqual(File.ReadAllBytes("Backups/Phase092_Before/"+file.Replace("Scripts/","Scripts/"))),"critical gameplay source preserved: "+file);
+  File.WriteAllText("TestResults/Phase092/Tempo.csv",rows.ToString());report.AppendLine($"Stable pulse direct accuracy: {accurate}/{stable}; total assertions={assertions}. Real files are read-only; no audio copied or played.");File.WriteAllText("TestResults/Phase092/Checks.txt",report.ToString());Debug.Log("PASS Phase092 checks "+assertions);
+ }
+ static double EquivalentError(double estimated,double actual)=>Math.Min(Math.Abs(estimated-actual),Math.Min(Math.Abs(estimated*2-actual),Math.Abs(estimated*.5-actual)));
+ static void Row(string source,float actual,TempoEstimate t){rows.AppendLine($"{source},{actual},{t.bpm},{Math.Abs(t.bpm-actual):F3},{EquivalentError(t.bpm,actual):F3},{t.confidence:F3},{t.sectionAgreement:F3},{t.methodAgreement:F3},{t.milliseconds:F1},{string.Join("/",t.candidates.Select(v=>v.ToString("F2")))}");File.WriteAllText("TestResults/Phase092/Tempo.csv",rows.ToString());}
+ static void Real(string label,string path,float expected){TempoEstimate a,b;using(var pcm=new WavePcmSource(path))a=OfflineTempoEstimator.Analyze(pcm);using(var pcm=new WavePcmSource(path))b=OfflineTempoEstimator.Analyze(pcm);Row(label,expected,a);File.WriteAllText("TestResults/Phase092/"+label+".json",JsonUtility.ToJson(a,true));a.milliseconds=b.milliseconds=0;Need(JsonUtility.ToJson(a)==JsonUtility.ToJson(b),label+" deterministic analysis");Need(Math.Abs(a.bpm-expected)<=1,label+" reference within ±1 BPM");}
+}
+}

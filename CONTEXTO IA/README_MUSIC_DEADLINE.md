@@ -1,5 +1,7 @@
 # Fase 07 — Music Deadline
 
+Actualización 09.3b: [políticas y estado vigente](README_PHASE_093B.md). Se conserva debajo el informe histórico de esta fase; las pruebas y límites nuevos se documentan por separado.
+
 Actualización 07.1: las muertes durante gracia conservan un mínimo de tiempo musical para no rebobinar y regalar una gracia nueva. Se añade un harness de desarrollo que usa la canción real cerca del final, sin barrera sólo durante el test. Ver [pasos de prueba](README_DEADLINE_TESTING.md).
 
 `Parkour_Procedural` conserva WASD libre. `MusicDeadlineController` arbitra el final de partida sobre `BeatClock.MusicTime`, tiempo relativo al archivo calculado desde DSP. No añade un reloj ni consume los tres segundos de preparación.

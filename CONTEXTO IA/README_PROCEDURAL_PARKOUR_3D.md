@@ -61,3 +61,13 @@ Missing, invalid or incompatible analysis produces an explicit BPMOnly warning a
 Parkour graph algorithm **v1** is independent of runner recipe v7+. Generated assets/JSON live in `ParkourProcedural/Recipes` with seed and content hash in the name. Same content reuses the asset; changed input creates a new file. Old recipes are not silently rewritten. Geometry, motion profile, music snapshot, checkpoints, currency, chase parameters and witnesses are saved. Visual animation randomness never touches the gameplay PRNG.
 
 See `README_PARKOUR_GRAPH_VALIDATION.md`, `README_CHASE_PROCEDURAL_INTEGRATION.md` and `README_PHASE_06_CHECKLIST.md` for certificate limits, chase policy and actual tests. No Phase 07 mechanics, final art or user-facing editor are included.
+
+## Fase 09.1 — geometría vertical y dificultad
+
+Las nuevas generaciones v4 incorporan islas de precisión, escaleras cuadradas, torres, varios pisos, descensos y bifurcaciones elevadas. Practice/Free usan el catálogo de GameGenerator; las partidas y prototipos guardados conservan sus datos. La escena nueva de demostración es `Parkour_Vertical_Demo`, sin sustituir los seis archivos de escena anteriores.
+
+Consultar [informe 09.1](README_PHASE_091.md), [módulos](README_VERTICAL_MODULES.md), [dificultad](README_PROCEDURAL_DIFFICULTY.md) y [validación geométrica](README_GEOMETRY_VALIDATION.md). Las secciones anteriores describen sus versiones históricas, incluidas las antiguas restricciones de rumbo y selección.
+
+## Fase 09.1b — integridad
+
+Las nuevas recetas v5 unifican los pasajes de slide con soportes y validan una zona terminal estable. La persecución consume progreso topológico con independencia del renderer; la meta observa también barridos físicos. Las recetas archivadas permanecen intactas y tienen una capa estructural explícita de soportes. Véanse [informe 09.1b](README_PHASE_091B.md) y [decisiones](DECISION-LOG.md) para pruebas y límites.

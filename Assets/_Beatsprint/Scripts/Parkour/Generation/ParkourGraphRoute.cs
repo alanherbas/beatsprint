@@ -14,18 +14,7 @@ public sealed class ParkourGraphRoute : MonoBehaviour {
   float u=(distance-selected.progressStart)/Mathf.Max(.001f,selected.progressEnd-selected.progressStart);Vector3 position=Vector3.LerpUnclamped(selected.points[0],selected.points[1],u);Vector3 tangent=(selected.points[1]-selected.points[0]).normalized;
   return new ParkourRouteFrame{position=position,tangent=tangent,segment=selected.id,distance=distance};
  }
- public ParkourRouteFrame Project(Vector3 point,int cursor,float previous,float limit){
-  Prepare();cursor=Mathf.Clamp(cursor,0,cached.edges.Count-1);var current=cached.edges[cursor];float best=float.PositiveInfinity,result=previous;int chosen=cursor;
-  Consider(current,point,previous,limit,ref best,ref result,ref chosen);
-  if(Vector3.Distance(point,cached.nodes[current.from].position)<4.5f)foreach(int id in incident[current.from])Consider(cached.edges[id],point,previous,limit,ref best,ref result,ref chosen);
-  if(Vector3.Distance(point,cached.nodes[current.to].position)<4.5f)foreach(int id in incident[current.to])Consider(cached.edges[id],point,previous,limit,ref best,ref result,ref chosen);
-  var edge=cached.edges[chosen];float t=Mathf.Clamp01((result-edge.progressStart)/Mathf.Max(.001f,edge.progressEnd-edge.progressStart));return new ParkourRouteFrame{position=Vector3.Lerp(edge.points[0],edge.points[1],t),tangent=(edge.points[1]-edge.points[0]).normalized,segment=chosen,distance=Mathf.Clamp(result,0,cached.totalProgress)};
- }
- static void Consider(ParkourConnection edge,Vector3 point,float previous,float limit,ref float best,ref float result,ref int chosen){
-  Vector3 delta=Vector3.ProjectOnPlane(edge.points[1]-edge.points[0],Vector3.up),offset=Vector3.ProjectOnPlane(point-edge.points[0],Vector3.up);float u=Mathf.Clamp01(Vector3.Dot(offset,delta)/Mathf.Max(.001f,delta.sqrMagnitude));Vector3 p=Vector3.Lerp(edge.points[0],edge.points[1],u);
-  if(Mathf.Abs(point.y-p.y)>3.5f)return;float distance=Mathf.Lerp(edge.progressStart,edge.progressEnd,u);float score=Vector3.ProjectOnPlane(point-p,Vector3.up).sqrMagnitude+(point.y-p.y)*(point.y-p.y)*.5f;
-  if(score>=best-.00001f)return;best=score;result=Mathf.Clamp(distance,previous-limit,previous+limit);chosen=edge.id;
- }
+ public ParkourRouteFrame Project(Vector3 point,int cursor,float previous,float limit){Prepare();return ParkourRouteOccupancy.Project(cached,point,cursor,previous,limit);}
  public bool PhysicallyOnCursor(Vector3 feet,ParkourRouteFrame cursor,float radius){
   Prepare();if(cursor.segment<0||cursor.segment>=cached.edges.Count)return false;var edge=cached.edges[cursor.segment];
   if(Vector3.ProjectOnPlane(feet-cursor.position,Vector3.up).magnitude>edge.width*.5f+radius||Mathf.Abs(feet.y-cursor.position.y)>cached.motion.heldHeight+1)return false;

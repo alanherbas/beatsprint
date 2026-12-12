@@ -1,0 +1,13 @@
+BEATSPRINT — Fase 09.5 — 2026-12-09
+
+Decisión explícita del autor: la muerte normal restaura música y reloj al tiempo exacto capturado en el checkpoint, incluso si ello recupera tiempo consumido después. Sustituye para esta conducta la política anterior de suelo temporal de 09.3b. El Music Deadline sigue siendo duración del clip más cinco segundos, medido desde el tiempo musical autoritativo restaurado. Timeout exige reinicio completo.
+
+La repetición de explicaciones del tutorial se ofrece desde la pausa; se retira del HUD con cursor capturado.
+
+Los diálogos Windows se desacoplan del hilo de actualización de Unity y conservan propietario/contexto DPI y modo de ventana. La interfaz definitiva, ruleta de modos, modelos y pantallas de carga siguen fuera de alcance.
+
+No se modifica el GDD maestro. El autor puede incorporar estas aclaraciones en su siguiente versión. El autor proporcionó tres precargas (CSIRAC 145, anthems 150, BEAT UP CHANEL$ 134 BPM), dos archivos separados (iPod Touch y Unlock it) y Freak It FLAC 134 para Legacy 01. Solicitó un paquete local para probar en clase y declaró no disponer de permisos de redistribución; esto no se registra como una licencia ni se publica el paquete en Git. Los archivos originales no se modifican ni transcodifican en la distribución.
+
+Formulario: título BEATSPRINT - Encuesta y URL exacta proporcionada por el autor. Por indicación posterior explícita, no añadir textos sobre anonimato ni permisos en el juego; Formulario.txt contiene invitación breve y enlace. Las atribuciones se conservan en LICENSES_CREDITOS.txt, fuera de la interfaz.
+
+La distribución usa manifiesto externo con rutas relativas y perfil BeatsprintClassDemo095 separado. Precarga idempotente: tres canciones iniciales, sin reponer canciones eliminadas voluntariamente. Las dos pistas de Musica_para_importar no se precargan. El FLAC de Legacy se carga bajo demanda, sin sustituir el asset de música histórico ni alterar el proyecto normal.

@@ -17,6 +17,7 @@ public sealed class MusicTrackData : ScriptableObject {
  public int BeatUnit => beatUnit;
  public double BeatDuration => 60.0 / bpm;
  public void SetClip(AudioClip value) { clip = value; }
+ public void Configure(AudioClip audio,string trackTitle,string trackArtist,float tempo,float offset){if(tempo<=0||float.IsNaN(tempo)||float.IsInfinity(tempo)||float.IsNaN(offset)||float.IsInfinity(offset))throw new System.ArgumentException("Invalid manual BPM/offset");clip=audio;title=trackTitle??"";artist=trackArtist??"";bpm=tempo;beatOffsetSeconds=offset;}
  public bool IsValid => bpm > 0 && !float.IsInfinity(bpm) && !float.IsNaN(bpm)
      && !float.IsNaN(beatOffsetSeconds) && !float.IsInfinity(beatOffsetSeconds);
  void OnValidate() {

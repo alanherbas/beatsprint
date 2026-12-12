@@ -20,7 +20,7 @@ namespace Beatsprint.Parkour.Generation {
  public bool Success=>finish&&mandatoryNovas&&allRewards&&allBranches&&chaseFair&&geometry;
 }
 [Serializable]public sealed class ParkourGraphRecipe {
- public const int CurrentVersion=3;public int algorithmVersion=3,seed,attempt;public string fingerprint,configSnapshot,analysisSnapshot,analysisFingerprint,fallbackReason;
+ public const int CurrentVersion=6;public int algorithmVersion=5,seed,attempt;public string fingerprint,configSnapshot,analysisSnapshot,analysisFingerprint,fallbackReason;
  public float bpm,beatOffset,targetDuration,expectedDuration,totalProgress;public string durationPolicy="Physical finish; independent music; silent DSP timeline after natural clip end.";
  public ParkourTraversalProfile motion;public bool usedAnalysis,enableChase;public float chaseSpeed,chasePressure,chaseGrace,initialLead,checkpointLead,sectionGrace;
  public List<ParkourNode> nodes=new List<ParkourNode>();public List<ParkourConnection> edges=new List<ParkourConnection>();public List<ParkourSolid> solids=new List<ParkourSolid>();public List<ParkourGraphNova> novas=new List<ParkourGraphNova>();public List<ParkourSegmentPlan> segments=new List<ParkourSegmentPlan>();public List<MusicalSectionPlan> musicalSections=new List<MusicalSectionPlan>();

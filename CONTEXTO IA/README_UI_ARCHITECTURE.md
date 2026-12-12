@@ -1,3 +1,5 @@
+Actualización vigente: [Fase 09.3](README_PHASE_093.md). Biblioteca con scroll reciclado; cola incremental independiente de Busy; metadata validada y ritmo diferido; extensión aditiva del esquema 3. El contenido anterior se conserva como historial.
+
 # Interfaz provisional y puntos de sustitución
 
 La presentación continúa en uGUI/TMP y conserva el New Input System. No se añade una ruleta final, carrusel animado ni arte definitivo.

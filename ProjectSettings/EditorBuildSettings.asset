@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Beatsprint/Scenes/Beatsprint_Main.unity
+    guid: 0c8294e97dfaadd468cd554823769a43
+  - enabled: 1
+    path: Assets/_Beatsprint/Scenes/Beatsprint_Game.unity
+    guid: 3827d3118cf711540b5d3f87bf5057ad
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

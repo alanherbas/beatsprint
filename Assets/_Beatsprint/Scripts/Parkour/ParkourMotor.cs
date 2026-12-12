@@ -33,6 +33,8 @@ public sealed class ParkourMotor : MonoBehaviour {
  public event Action Jumped,SlideStarted;
  public event Action<float> Landed;
  public event Action<ParkourMotionState> StateChanged;
+ public event Action<Vector3,Vector3> Traversed;
+ public CollisionFlags MoveBody(Vector3 displacement){var before=transform.position;var flags=body.Move(displacement);if((transform.position-before).sqrMagnitude>.0000000001f)Traversed?.Invoke(before,transform.position);return flags;}
  void Awake() {body=GetComponent<CharacterController>();lastPosition=transform.position;}
  void Start() {if(!settings||!input||!session||!view||!ledges){Debug.LogError("ParkourMotor missing configuration/references.",this);enabled=false;return;}body.radius=settings.radius;body.slopeLimit=settings.slopeLimit;body.stepOffset=settings.stepOffset;}
  public void SetState(ParkourMotionState state) {if(State==state) return;State=state;StateChanged?.Invoke(state);}
@@ -118,7 +120,7 @@ public sealed class ParkourMotor : MonoBehaviour {
   velocity=Vector3.ClampMagnitude(velocity,settings.enableSlopeSliding?Mathf.Max(settings.slideMaxSpeed,settings.sprintSpeed):Mathf.Max(settings.slideSpeed,settings.sprintSpeed)+1);
   float impact=vertical;float gravity=shortJump?settings.shortJumpGravity:settings.gravity;
   vertical=Mathf.Max(-settings.maximumFallSpeed,vertical-gravity*dt);
-  Vector3 beforeMove=transform.position;var flags=body.Move((velocity+Vector3.up*vertical)*dt);
+  Vector3 beforeMove=transform.position;var flags=MoveBody((velocity+Vector3.up*vertical)*dt);
   if(settings.enableSlopeSliding&&slideRemaining>0&&(flags&CollisionFlags.Sides)!=0){float actual=Vector3.ProjectOnPlane(transform.position-beforeMove,groundNormal).magnitude/dt;if(actual<settings.slideMinimumSpeed){velocity=Vector3.zero;EndSlopeSlide();}}
   if((flags&CollisionFlags.Above)!=0 && vertical>0) vertical=0;
   if((flags&CollisionFlags.Below)!=0 && vertical<=0) {
@@ -130,7 +132,7 @@ public sealed class ParkourMotor : MonoBehaviour {
  public void LaunchExternal(Vector3 horizontal,float up,float momentumSeconds,bool emitJump){ClearRequests();velocity=Vector3.ProjectOnPlane(horizontal,Vector3.up);vertical=up;externalMomentum=momentumSeconds;shortJump=false;jumpCutApplied=jumpConsumed=true;Grounded=false;slideRemaining=slideBoost=0;jumpStarted=simulationTime;jumpOriginY=transform.position.y;SetHeight(settings.standingHeight);SetState(up>0?ParkourMotionState.Jumping:ParkourMotionState.Falling);if(emitJump)Jumped?.Invoke();}
  public void BeginExternalState(ParkourMotionState state){ClearRequests();jumpConsumed=true;shortJump=false;jumpCutApplied=true;slideRemaining=0;Grounded=false;SetHeight(settings.standingHeight);SetState(state);}
  public void ReleaseExternalState(){ClearRequests();SetState(ParkourMotionState.Falling);}
- public void MoveExternal(Vector3 planar,float up,float dt){velocity=planar;vertical=up;int slices=Mathf.Max(1,Mathf.CeilToInt(dt*120));for(int i=0;i<slices;i++){var flags=body.Move((planar+Vector3.up*up)*(dt/slices));if((flags&CollisionFlags.Below)!=0&&up<=0){if(!Grounded)ReportLanding(-up);Grounded=true;vertical=-2;}}}
+ public void MoveExternal(Vector3 planar,float up,float dt){velocity=planar;vertical=up;int slices=Mathf.Max(1,Mathf.CeilToInt(dt*120));for(int i=0;i<slices;i++){var flags=MoveBody((planar+Vector3.up*up)*(dt/slices));if((flags&CollisionFlags.Below)!=0&&up<=0){if(!Grounded)ReportLanding(-up);Grounded=true;vertical=-2;}}}
  public void BeginHang() {velocity=Vector3.zero;vertical=0;slideRemaining=0;jumpConsumed=true;ClearRequests();SetHeight(settings.standingHeight);SetState(ParkourMotionState.LedgeHanging);}
  void ReleaseJump(){
   jumpCutApplied=true;double elapsed=simulationTime-jumpStarted;
@@ -149,7 +151,7 @@ public sealed class ParkourMotor : MonoBehaviour {
  public void DropLedge() {shortJump=false;vertical=-1;SetState(ParkourMotionState.Falling);}
  public bool MoveClimb(Vector3 desired) {
   Vector3 delta=desired-transform.position;int slices=Mathf.Max(1,Mathf.CeilToInt(delta.magnitude/.08f));
-  for(int i=0;i<slices;i++) body.Move(delta/slices);
+  for(int i=0;i<slices;i++) MoveBody(delta/slices);
   return Vector3.Distance(transform.position,desired)<.09f;
  }
  public void CompleteClimb() {vertical=-2;Grounded=true;SetState(ParkourMotionState.Grounded);}

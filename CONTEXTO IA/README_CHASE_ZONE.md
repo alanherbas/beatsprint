@@ -1,3 +1,9 @@
+# Estado vigente — Fase 09.2
+
+Desde 09.1b la letalidad depende de progreso topológico consumido, independientemente del renderer y de una cercanía XYZ. 09.2 conserva esa regla y añade advertencias anticipadas con oclusión real. Véanse [integridad 09.1b](README_PHASE_091B.md) y [presentación/configuración 09.2](README_PHASE_092.md). El resto conserva etapas históricas; sus valores iniciales y gates físicos no describen el sistema vigente.
+
+---
+
 # Beatsprint — Chase Zone y checkpoints
 
 ChaseZoneController y ParkourProgress usan ParkourRoute (polilínea3D con distancias acumuladas). No se usa world Z para progreso, meta o barrera. Los nodos pueden editarse manualmente y la ruta se evalúa independientemente de cámara/motor.

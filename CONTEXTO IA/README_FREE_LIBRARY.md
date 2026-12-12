@@ -1,3 +1,13 @@
+Actualización vigente: [Fase 09.3](README_PHASE_093.md). Biblioteca con scroll reciclado; cola incremental independiente de Busy; metadata validada y ritmo diferido; extensión aditiva del esquema 3. El contenido anterior se conserva como historial.
+
+Actualización 09.3b: [políticas y estado vigente](README_PHASE_093B.md). Se conserva debajo el informe histórico de esta fase; las pruebas y límites nuevos se documentan por separado.
+
+Actualización vigente: [09.2c](README_PHASE_092C.md). Tap inicia la escucha automáticamente y detiene su audio al salir; Volver conserva el contexto. Las instrucciones anteriores de escucha previa o Escape al menú se conservan debajo como historial.
+
+# Actualización 09.2
+
+Editar canción incorpora vista previa, [BPM recomendado v2](README_BPM_DETECTION.md) separado del valor aplicado y [Tap BPM](README_TAP_BPM.md). Reanalizar preserva correcciones manuales/marcadas; confirmar otro BPM invalida solo la referencia de recorrido dependiente. Los formatos y políticas de biblioteca siguientes se conservan.
+
 # Biblioteca Free
 
 La biblioteca separa **Canciones** y **Playlists**. Canciones permite añadir archivos, importar una carpeta, buscar por título/artista y ordenar por título, artista, BPM o incorporación. La lista tiene páginas de cinco entradas y un panel de detalle con metadata, duración, ritmo, estadísticas, edición, nuevo recorrido y eliminación.

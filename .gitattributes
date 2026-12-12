@@ -1,0 +1,15 @@
+# Unity serializes empty YAML properties with a trailing space. Keep engine output
+# intact; retain normal whitespace checking for source code and documentation.
+*.asset whitespace=-blank-at-eol
+*.unity whitespace=-blank-at-eol
+*.prefab whitespace=-blank-at-eol
+*.mat whitespace=-blank-at-eol
+*.meta whitespace=-blank-at-eol
+*.controller whitespace=-blank-at-eol
+# Preserve third-party license texts byte for byte.
+Assets/_Beatsprint/ThirdParty/**/License.txt whitespace=-blank-at-eol,-blank-at-eof
+*.docx -text
+*.blend -text
+*.fbx -text
+*.dll -text
+*.wav -text

@@ -56,10 +56,11 @@ public sealed class MusicFeatureProvider : MonoBehaviour {
   if(profile!=null && (!profile.Validate(out string reason) || !clock || Math.Abs(profile.bpm-clock.Bpm)>.001 || Math.Abs(profile.beatOffsetSeconds-clock.Offset)>.001)) {Debug.LogWarning("BEATSPRINT visual profile unavailable/incompatible; using live audio.",this);profile=null;}
  }
  public MusicalFeatures GetFeaturesAtSongTime(double time)=>MusicFeatureLookup.GetFeaturesAtSongTime(profile,time);
+ void OnEnable(){if(clock)clock.TimelineReset+=ResetPresentation;} void OnDisable(){if(clock)clock.TimelineReset-=ResetPresentation;}
  public void ResetPresentation(){Current=default;lastVisualTime=-1;visualLevel=0;}
  void Update() {
   if(clock && clock.IsPlaying) {
-   double now=clock.MusicTime;var next=interpolatePresentation?MusicFeatureLookup.GetInterpolatedFeaturesAtSongTime(profile,now):GetFeaturesAtSongTime(now);
+   double now=clock.MusicTime;if(clock.RepeatPlaybackUntil>0&&clock.Track&&clock.Track.Clip)now%=(double)clock.Track.Clip.samples/clock.Track.Clip.frequency;var next=interpolatePresentation?MusicFeatureLookup.GetInterpolatedFeaturesAtSongTime(profile,now):GetFeaturesAtSongTime(now);
    if(interpolatePresentation){Current=next;lastVisualTime=now;return;}
    if(lastVisualTime<0 || now<lastVisualTime) visualLevel=next.visualIntensity;
    else {double smoothing=settings?Mathf.Clamp(settings.visualSmoothingSeconds,.05f,1):.18;visualLevel+=(next.visualIntensity-visualLevel)*(float)(1-Math.Exp(-(now-lastVisualTime)/smoothing));}

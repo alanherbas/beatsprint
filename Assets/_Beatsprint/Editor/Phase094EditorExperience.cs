@@ -1,0 +1,9 @@
+using System;using System.IO;using UnityEditor;using UnityEditor.SceneManagement;
+namespace Beatsprint.Editor {
+// Reuses real physics/runtime regression without modifying historical reports.
+[InitializeOnLoad]public static class Phase094EditorExperience {
+ const string Flag="Phase094.Editor";static double deadline;
+ static Phase094EditorExperience(){EditorApplication.playModeStateChanged+=state=>{if(!SessionState.GetBool(Flag,false))return;if(state==PlayModeStateChange.EnteredPlayMode){deadline=EditorApplication.timeSinceStartup+600;var go=new UnityEngine.GameObject("Phase094 Editor QA");UnityEngine.Object.DontDestroyOnLoad(go);go.AddComponent<Beatsprint.Game.Phase093bVerification>();}if(state==PlayModeStateChange.EnteredEditMode){bool ok=SessionState.GetBool("Phase093b.Success",false);SessionState.SetBool(Flag,false);EditorApplication.Exit(ok?0:1);}};EditorApplication.update+=()=>{if(!SessionState.GetBool(Flag,false))return;EditorApplication.QueuePlayerLoopUpdate();if(deadline>0&&EditorApplication.timeSinceStartup>deadline)EditorApplication.Exit(1);};}
+ public static void Run(){string output=Path.GetFullPath("TestResults/Phase094/Editor");Environment.SetEnvironmentVariable("BEATSPRINT_TEST_OUTPUT",output);Environment.SetEnvironmentVariable("BEATSPRINT_TEST_SAVE",Path.Combine(output,"profile"));Environment.SetEnvironmentVariable("BEATSPRINT_TEST_AUDIO",Path.GetFullPath("Backups/Phase082Tools/Fixtures"));Environment.SetEnvironmentVariable("BEATSPRINT_AAC_FIXTURE",Path.GetFullPath("Backups/Phase093bTools/Fixtures/pulse.m4a"));Environment.SetEnvironmentVariable("BEATSPRINT_093B_QUICK","1");EditorSceneManager.OpenScene("Assets/_Beatsprint/Scenes/Beatsprint_Main.unity");AutomatedAudioSilence.EnableForBatch();SessionState.SetBool(Flag,true);SessionState.SetBool("Phase093b.Success",false);EditorApplication.EnterPlaymode();}
+}
+}

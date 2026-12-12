@@ -1,0 +1,9 @@
+using UnityEngine;using UnityEngine.UI;using TMPro;
+namespace Beatsprint.Game {
+public sealed partial class MainMenuUI {
+ RectTransform importPanel;TMP_Text importMessage;Button importAction;int dismissedImportRevision;
+ void TickImportPanel(){if(!flow.Imports)return;var queue=flow.Imports;if(!importPanel){importPanel=GameUI.Rect(canvas.transform,"Import status",745,120,1105,64);importPanel.gameObject.AddComponent<Image>().color=GameUI.Paper;importMessage=GameUI.Text(importPanel,"",8,2,765,60,20);importMessage.textWrappingMode=TextWrappingModes.NoWrap;importAction=GameUI.Button(importPanel,"Cancelar importación",790,5,310,54,()=>{if(queue.Active)queue.Cancel();else dismissedImportRevision=queue.Revision;},GameUI.Pink);}
+  bool library=Page!=null&&(Page.StartsWith("Free")||Page.StartsWith("Playlist")||Page.StartsWith("LibraryPackage"));bool show=library&&(queue.Active||queue.Revision!=dismissedImportRevision);importPanel.gameObject.SetActive(show);if(!show)return;importPanel.SetAsLastSibling();var r=queue.Report;int pending=queue.PendingCount;string state=queue.CancelRequested?"Cancelando…":queue.Suspended?"Importación en pausa":queue.Stage=="Analysing"?"Analizando ritmo…":queue.Discovering?"Buscando canciones…":"Importando canciones…";importMessage.text=queue.Active?$"{state}\n{r.imported} añadidas · {pending} pendientes · {r.failed} fallidas":$"{(r.cancelled?"Importación cancelada":"Importación terminada")}\n{r.imported} añadidas · {r.duplicates} duplicadas · {r.failed} fallidas";if(!queue.Active&&queue.RecoveredInterrupted&&r.found==0)importMessage.text="La importación anterior se interrumpió. Tus canciones se conservaron.\nAñade la carpeta para continuar.";importAction.GetComponentInChildren<TMP_Text>().text=queue.Active?"Cancelar importación":"Cerrar";importAction.interactable=!queue.CancelRequested||!queue.Active;
+ }
+}
+}

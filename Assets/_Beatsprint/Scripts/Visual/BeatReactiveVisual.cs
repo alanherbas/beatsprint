@@ -22,18 +22,18 @@ public sealed class BeatReactiveVisual : MonoBehaviour {
  public BeatClock Clock=>clock;
  public bool EffectsEnabled { get=>effectsEnabled; set=>effectsEnabled=value; }
  public void Configure(BeatClock value,Renderer visible=null,float amount=.055f,Light light=null) {
-  if(isActiveAndEnabled && clock) clock.Beat-=OnBeat;
+  if(isActiveAndEnabled && clock){clock.Beat-=OnBeat;clock.TimelineReset-=ResetPulse;}
   clock=value; visibilityRenderer=visible; scaleAmount=amount; targetLight=light;
-  if(isActiveAndEnabled && Application.isPlaying && clock) clock.Beat+=OnBeat;
+  if(isActiveAndEnabled && Application.isPlaying && clock){clock.Beat+=OnBeat;clock.TimelineReset+=ResetPulse;}
  }
  public void SetEnvelope(float beats,AnimationCurve curve) { durationBeats=Mathf.Clamp(beats,.1f,1); falloff=curve; }
  void OnEnable() {
   if(!Application.isPlaying) return;
   if(!captured) { baseScale=transform.localScale; baseLight=targetLight?targetLight.intensity:0; captured=true; }
-  punch=GetComponentInParent<VisualPunchSettings>(); ResetPulse(); if(clock) clock.Beat+=OnBeat;
+  punch=GetComponentInParent<VisualPunchSettings>(); ResetPulse(); if(clock){clock.Beat+=OnBeat;clock.TimelineReset+=ResetPulse;}
  }
  void OnDisable() {
-  if(clock) clock.Beat-=OnBeat;
+  if(clock){clock.Beat-=OnBeat;clock.TimelineReset-=ResetPulse;}
   ResetPulse();
   if(captured) { transform.localScale=baseScale; if(targetLight) targetLight.intensity=baseLight; }
  }

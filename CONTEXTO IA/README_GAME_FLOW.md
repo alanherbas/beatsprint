@@ -1,3 +1,5 @@
+Actualización vigente: [09.2c](README_PHASE_092C.md). Tap inicia la escucha automáticamente y detiene su audio al salir; Volver conserva el contexto. Las instrucciones anteriores de escucha previa o Escape al menú se conservan debajo como historial.
+
 # Beatsprint — flujo de juego (Fase 08)
 
 Actualización 08.1: el acceso Tutorial pasa a **FIRST FLOW**, continuo y con tres etapas. Free admite MP3/WAV/OGG/FLAC y su interfaz se llama Mi música. Datos internos y previews Legacy quedan en opciones avanzadas/desarrollo; el HUD del jugador se separa del diagnóstico. Véase [README_PHASE_081.md](README_PHASE_081.md). La descripción de cuatro lecciones más abajo documenta la estructura histórica conservada como recursos de desarrollo.

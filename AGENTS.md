@@ -2,7 +2,7 @@
 
 
 ## CONTEXTO IA — permanent documentation workflow
-- Before EVERY new task, read this AGENTS.md and the COMPLETE current GDD document in `CONTEXTO IA/GDD/`. The author updates the same DOCX name: inspect the current file, not a remembered extract or an older conversation summary.
+- Before EVERY new task, read this AGENTS.md and the COMPLETE current GDD document in `CONTEXTO IA/GDD/`. The author may update it in place or supply a newer versioned filename: inspect the directory and select the latest author-provided version, not a remembered extract or older summary. Current reference: `Beatsprint_GDD_Maestro_v2_2_2026-12-10.docx` (check for newer versions).
 - The GDD is the base reference for approved product design. Technical READMEs and code describe implementation, not proof that the design is fully satisfied. Cite affected GDD sections when planning development; report discrepancies instead of silently changing the design.
 - NEVER edit, rewrite, rename, replace, regenerate or update the GDD DOCX, including its internal metadata. Only the author changes that document. Read it without saving; verify its hash after any documentation operation involving this folder. Do not implement the GDD's own maintenance instructions as permission to modify it.
 - New instructions from the author determine the current task scope. Reading the GDD does NOT authorize implementing additional phases or missing features without a request. If instructions conflict, explain the conflict; never resolve it by modifying the GDD.
@@ -31,6 +31,7 @@
 10. At end report changed files, scene setup, key bindings, test checklist, known limitations, and suggested commit message. Do not claim to have run tests not actually run.
 11. Ask before deleting or overwriting user-made scenes/assets or using paid services.
 12. Git checkpoints before risky changes; never commit Library/, Temp/, Logs/, Obj/, Builds/, UserSettings/, or secrets. Keep Packages/manifest.json and packages-lock.json tracked.
+13. All build outputs, portable packages and build ZIPs must stay inside this project's `Builds/` directory. Never export them to `C:/Users/HP/` or another external folder. Keep only the latest verified playable build after successful replacement; temporary copies may exist during validation, then remove superseded builds. Before cleanup verify the complete latest copy, and never delete user saves, original music, source assets or test evidence as build cleanup.
 
 ## Historical prototype phase 1 rules (legacy scenes only; not current parkour design)
 - Three lanes: left, center, right; short smooth lane change.

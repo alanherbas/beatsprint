@@ -40,8 +40,31 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a1b1790aeb7988d4e8f8886da3f6870a, type: 2}
   - {fileID: 11400000, guid: 75dd5fa5c99c9d3438df3f3069bcf2d7, type: 2}
   - {fileID: 11400000, guid: 35792a53276ccdb44ae84fec1b59fe88, type: 2}
+  - {fileID: 11400000, guid: 4f16b68dd1af1ef4189305714e92a9d2, type: 2}
+  - {fileID: 11400000, guid: 892b36dbc3e5d4b48ab2ca4cf96e0c6a, type: 2}
+  - {fileID: 11400000, guid: c35aab63acdb6f04daf3dff0ce3d9248, type: 2}
+  - {fileID: 11400000, guid: 22ed28ca4a392174bbbd071659f74e64, type: 2}
+  - {fileID: 11400000, guid: 3d5ae34a03779fa4b85544daed140899, type: 2}
+  - {fileID: 11400000, guid: 66e4d7f2e6540f94f8f9d19f716cfd87, type: 2}
+  - {fileID: 11400000, guid: 5f937e80d08a19048aff1325baa049cd, type: 2}
+  - {fileID: 11400000, guid: 91d5c51acd6889046aa6e75c7a8016e7, type: 2}
+  - {fileID: 11400000, guid: 5295b935c3d417c45af92c380a42c749, type: 2}
+  - {fileID: 11400000, guid: bc152a003b654f541b03b6c9c5049d6c, type: 2}
+  - {fileID: 11400000, guid: f5e3712d3ff9aa646ade400b5cff453b, type: 2}
   targetDurationSeconds: 185.17294
   difficulty: 0.55
+  enableVerticalGeometry: 1
+  vertical:
+    minimumVerticalShare: 0.45
+    easyIslandWidth: 5.4
+    expertIslandWidth: 3.2
+    easyRise: 0.35
+    expertRise: 0.8
+    easyChainLength: 3
+    expertChainLength: 6
+    quietComplexity: 0.2
+  runPressureBlend: 0.4
+  manoeuvreBudget: 3.5
   moduleDensity: 1
   phraseBeats: 16
   maximumModules: 120

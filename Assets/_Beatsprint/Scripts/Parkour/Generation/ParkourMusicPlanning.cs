@@ -11,7 +11,7 @@ public static class ParkourMusicPlanning {
   if(profile.status!=MusicAnalysisStatus.Complete || Math.Abs(profile.bpm-config.track.Bpm)>.001 || Math.Abs(profile.beatOffsetSeconds-config.track.BeatOffsetSeconds)>.001){fallback="Profile status/BPM/offset incompatible; BPM-only fallback.";return null;}
   if(config.track.Clip&&(profile.sampleFrames!=config.track.Clip.samples||profile.sampleRate!=config.track.Clip.frequency||profile.channels!=config.track.Clip.channels)){fallback="Profile PCM metadata differs from clip; BPM-only fallback.";return null;}
 #if UNITY_EDITOR
-  if(config.track.Clip){string path=UnityEditor.AssetDatabase.GetAssetPath(config.track.Clip),guid=UnityEditor.AssetDatabase.AssetPathToGUID(path);if(!profile.sourceIdentifier.StartsWith(guid+":"+SourceHash(path)+":",StringComparison.Ordinal)){fallback="Analysis belongs to a different/changed audio file; BPM-only fallback.";return null;}}
+  if(config.track.Clip&&!string.IsNullOrEmpty(UnityEditor.AssetDatabase.GetAssetPath(config.track.Clip))){string path=UnityEditor.AssetDatabase.GetAssetPath(config.track.Clip),guid=UnityEditor.AssetDatabase.AssetPathToGUID(path);if(!profile.sourceIdentifier.StartsWith(guid+":"+SourceHash(path)+":",StringComparison.Ordinal)){fallback="Analysis belongs to a different/changed audio file; BPM-only fallback.";return null;}}
 #endif
   fallback="";return profile;
  }

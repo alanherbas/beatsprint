@@ -1,0 +1,29 @@
+# Retomar — cierre final de Beatsprint
+
+Cierre integrado y paquete verificado entregados; falta aceptación manual. Este documento conserva el checkpoint histórico anterior. El estado actual está en README_CIERRE_FINAL.md y TestResults/FinalPolish/Delivery.txt; no repetir las tareas pendientes de esta copia histórica. No es una fase nueva. El Original y brazos están aprobados; NO rehacer malla, usar Tripo ni editar GDD.
+
+## Guardado y compilado
+- Pose Crouch y Slide separadas sobre el .blend aprobado; geometría SHA intacta. Error encontrado: Root.location.z desplazaba hacia atrás, no abajo. Ahora local Y baja el cuerpo, pies orientados al suelo, orejas recogidas. Poses de prueba en TestResults/FinalPolish; Blender contact minZ 0.0045m; alturas 1.0176 y 1.0233 antes de escala visual 0.92.
+- Intro 2.6s, legibilidad/texto contenido; no consumir reloj antes de countdown. Biblioteca: portada 330x330 con máscara redondeada y título/metadatos en columna separada. Autosizing/Ellipsis general. Layouts ajustados en carga y resultados.
+- Skins Aero/Bubblegum/Acid implementadas: materiales en Resources/Characters/Looks, mismo rig/malla. Bubblegum conserva precio30; Aero45; Acid incluido con precio0 configurable, sin inventar precio de pago. Seleccionar/comprar/confirmar/equipar con guardado existente. Preview 3D y gameplay; tests de compra/guardado aprobaron en perfil aislado.
+- FinalWorldPresentation: bruma bajo el mínimo del recorrido, 12 haces máximos, 2 luces sin sombras, reloj existente, ajustes de accesibilidad/calidad. Motivos/burbujas/ecualizadores con más pulsación y saturación. WorldDecorationSafety: bounds contra sólidos y oclusión de jugador/siguiente tramo, sin búsquedas de renderers por frame. NOVA aura dorada limitada por distancia/calidad. Labels de checkpoint.
+- PackagedLegacy.cs: manifest opcional legacyLevels[15], carga/preview mediante pipeline real, un clip/analysis Legacy cacheado; progresión secuencial y registro Legacy canónico si hay catálogo empaquetado. Sin catálogo externo completo sigue perfil clase01. Verificar completamente antes de entrega.
+- Build en Builds/Beatsprint_Final/Beatsprint.exe compila 0errores/7warnings. NO es final validada. Build anterior conservada en Builds/BeforeFinal y Builds/Phase12/Reconstruction: no borrar hasta reemplazo verificado.
+
+## Prioridad al retomar
+1. **Prueba de contacto pendiente**: IntegratedPresentation aprobó hasta check68 (crouch físico). CheckFeetFinal reportó min=-2.9754/max=85.4615 por BakeMesh+TransformPoint; probablemente unidades/escala del bake FBX, NO diagnosticar física sin inspección. Falta registrar renderer.lossyScale y comparar BakeMesh(mesh,true), capturar ANTES del assert. Ver capturas reales, corregir medición o pose según evidencia. No relajar tolerancias para aprobar. Fuente: FinalPolishCases.cs.
+2. Terminar verificar slide, materiales/apariencias en gameplay, intro real2–3s; capturas 4res y FPS medidos. No dar por aprobado manualmente.
+3. **El autor YA proporcionó los quince audios/BPM**. Lista exacta guardada privadamente en Backups/FinalPolish_Before/LegacyInput.json (ignorada Git), no volver a pedirla. Legacy01 ahora360120; FreakIt ahora15. Overrides de10 y12: Beatsprint Originals (sin portada). Verificar existencia, metadata/portadas13 restantes y dificultad progresiva.
+4. Copiar audios SOLO a distribución dentro de Builds (no Assets/repo). Ampliar DemoContent/manifest.json con legacyLevels número/path relativo/title/artist/bpm/duration/offset; conservar3preloads+2importación y perfil/saves existentes. Resolve/ValidateLegacy ya implementados. No ha sido poblado: build aún usa manifest antiguo con FreakIt01.
+5. Medir offset a BPM manual confirmado por pista. OfflineTempoEstimator/TempoConsensus actuales dan offsetConfidence limitado .35, no asumir ese resultado correcto a BPM manual distinto. Reutilizar análisis PCM/onsets con BPM fijo y reportar evidencia/confianza; no fingir escucha humana (QA silenciada). Mantener tempo/duración. Ajustar offsets en segundos con reporte ms si fiables.
+6. **Petición adicional del autor**: portada en resultados si existe; no mostrar portada inventada para Originals. Aún sin implementar para resultados. Extender manifest con coverPath relativo y/o obtener imagen desde archivo activo; liberar Sprite/Texture al cerrar. Mi Música ya extrae cover.
+7. QA individual de15Legacy: carga real, BPM/duración/perfil, certificado de ruta, meta física preparada, resultados/desbloqueo y recompensas deduplicadas. Documentar fixture vs partida humana completa. Adaptar smoke demo02-Próximamente a nuevo catálogo15 autorizado sin quitar progresión.
+8. Regresión Windows completa, Player.log, capturas, ZIP final si corresponde. Cleanup deja solo última copia verificada dentro Builds. Documentación breve con archivos/cambios/evidencia/limitaciones y notas externas GDD.
+
+## Herramientas y evidencia
+- Tools/Art/build_final_polish.ps1 -> FinalPolishBuild.Windows (Editor genera assets; nunca YAML a mano). Restaura3ProjectSettings tras salir Unity.
+- Tools/Art/verify_final_polish.ps1 -RunPrefix NUEVO: seis grupos; Presentation agrega --bs-final-polish. No sobrescribe evidencia. -CharacterOnly limita personaje/tutorial.
+- Tools/Art/polish_bunnybot_actions.py: carga .blend aprobado y cambia solo Crouch/Slide; no ejecutar rebuild completo del Original.
+- TestResults/FinalPolish/Integrated*: Presentation FAIL de contacto citado. Tutorial/Audio/paleta y demás pueden estar completos o incompletos al pausar; leer finales reales, no asumir aprobación. Se detuvo helper y player de QA al salir el autor.
+- Backups/FinalPolish_Before conserva fuentes antes de esta pasada (ignorado Git). Árbol Git ya muy sucio: no reset/commit global.
+- GDD vigente v2_2_2026-12-10.docx, SHA256 53E4B4F1A2961B5E450B11DEDF6F147187713B506043FDFBB8E85EF268078C1B. Leer completo al retomar, verificar versión; nunca editarlo.

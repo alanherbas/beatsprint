@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef35777455ac3a24088d6887e299a4ec, type: 3}
+  m_Name: Legacy_11
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.Game.GameLevel
+  revision: 1
+  chaseBlend: 0.4
+  manoeuvreBudget: 3.5
+  id: Legacy_11
+  title: Legacy_11
+  artist: 
+  number: 11
+  seed: 160190
+  mode: 1
+  track: {fileID: 0}
+  analysis: {fileID: 0}
+  theme: {fileID: 0}
+  provisionalAudio: 1
+  enableChase: 1
+  enableDeadline: 1
+  difficulty: 0.7
+  duration: 115
+  lesson: 
+  instruction: 
+  modules: 0000000001000000020000000300000004000000050000000900000008000000070000000a0000000b0000000f000000060000000c0000000d0000001500000010000000130000001400000012000000
+  developmentRecipe: {fileID: 11400000, guid: 0560202262a71d7459b0e26df51c6400, type: 2}

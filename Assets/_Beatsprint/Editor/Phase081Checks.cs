@@ -1,0 +1,12 @@
+using System;
+using System.IO;
+using Beatsprint.Game;
+using UnityEngine;
+namespace Beatsprint.Editor {
+public static class Phase081Checks {
+ static void Need(bool value,string reason){if(!value)throw new InvalidOperationException(reason);}
+ static void Write(string folder,GameSave save){Directory.CreateDirectory(folder);string payload=JsonUtility.ToJson(save);File.WriteAllText(Path.Combine(folder,"progress.json"),JsonUtility.ToJson(new Envelope{schema=1,payload=payload,checksum=SaveService.Hash(payload)}));}
+ [Serializable]sealed class Envelope {public int schema;public string payload,checksum;}
+ public static void Batch(){string root="Temp/Phase081Save-"+Guid.NewGuid().ToString("N");var old=new GameSave{schema=1,earned=120,spent=30,equipped="bubblegum"};old.owned.Add("bubblegum");for(int i=1;i<=4;i++){old.Record("Tutorial_"+i).completed=true;old.Record("Tutorial_"+i).creditedNovas=5;}old.Record("Legacy_01").completed=true;Write(root,old);var migrated=new SaveService(root);Need(!migrated.ReadOnly&&migrated.Data.schema==2&&migrated.Data.tutorialStage==3&&migrated.Data.Record("FirstFlow").completed,"Schema1 tutorial migration");Need(migrated.Data.Wallet==90&&migrated.Data.equipped=="bubblegum"&&migrated.Data.Record("Legacy_01").completed,"Progress/currency preserved");Need(migrated.Data.Record("FirstFlow").creditedNovas==20,"Prior tutorial reward credit retained");Need(migrated.Save(),"Migration save");var again=new SaveService(root);Need(again.Data.tutorialStage==3&&again.Data.earned==120,"Migration repeat is idempotent");var p=new ProgressionService(again);var result=new GameResult{id="FirstFlow",mode=GameMode.Tutorial,victory=true,novas=25};p.Complete(result);Need(result.reward==5,"Unified tutorial reward high-water");p.Complete(result);Need(result.reward==0,"Replay did not duplicate reward");string corrupt=root+"-null";var malformed=new GameSave();malformed.library.Add(null);Write(corrupt,malformed);var bad=new SaveService(corrupt);Need(bad.ReadOnly&&!bad.Save(),"Checksum-valid null library entry rejected before UI dereference");Phase08SaveChecks.Batch();Phase08MediaChecks.Batch();Phase081Setup.Build();Directory.CreateDirectory("TestResults/Phase081");File.WriteAllText("TestResults/Phase081/SaveMigration.txt","PASS schema1->2, legacy/tutorial unlocks, wallet, equipped tint, prior tutorial reward credit, idempotence, replay reward protection, null-record rejection and original save/PCM regression checks. All profiles isolated in Temp.\n");}
+}
+}

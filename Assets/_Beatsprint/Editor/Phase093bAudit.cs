@@ -1,0 +1,22 @@
+using System;using System.IO;using System.Linq;using System.Text;using UnityEditor;using UnityEngine;using Beatsprint.Game;using Beatsprint.Parkour.Generation;
+namespace Beatsprint.Editor {
+public static class Phase093bAudit {
+ public static void Baseline()=>Run("Before");public static void After()=>Run("After");public static void Final()=>Run("Final");public static void OldFinal()=>Run("OldFinal");public static void Recheck()=>Run("Rechecked");
+ public static void Closure(){
+  string folder="TestResults/Phase093b/Closure";Directory.CreateDirectory(folder);var content=Resources.Load<GameContent>("GameContent");var lines=new StringBuilder();
+  foreach(int seed in new[]{42,251106}){
+   var c=UnityEngine.Object.Instantiate(content.catalog.generator);var track=ScriptableObject.CreateInstance<MusicTrackData>();var clip=AudioClip.Create("Original silent closure fixture",90*8000,1,8000,false);
+   try{track.Configure(clip,"Closure","Beatsprint QA",134,0);c.track=track;c.analysisProfile=null;c.musicMode=ParkourMusicGeneration.BPMOnly;c.useCalibratedTiming=true;c.targetDurationSeconds=90;c.difficulty=.55f;c.maximumAttempts=24;c.maximumModules=160;
+    var first=ParkourGraphPlanner.Generate(c,content.movement,seed);var second=ParkourGraphPlanner.Generate(c,content.movement,seed);if(first.fingerprint!=second.fingerprint)throw new InvalidOperationException("Determinism mismatch seed "+seed);
+    var restored=JsonUtility.FromJson<ParkourGraphRecipe>(JsonUtility.ToJson(first));if(restored.ContentHash()!=first.fingerprint)throw new InvalidOperationException("Recipe roundtrip mismatch "+seed);
+    string record=$"seed={seed} hash={first.fingerprint} modules={first.segments.Count}";string previous=Path.Combine(folder,"Determinism-"+seed+".txt");if(File.Exists(previous)&&File.ReadAllText(previous)!=record)throw new InvalidOperationException("Cross-process recipe mismatch "+seed);File.WriteAllText(previous,record);lines.AppendLine("PASS repeated generation and JSON roundtrip "+record);
+   }finally{UnityEngine.Object.DestroyImmediate(c);UnityEngine.Object.DestroyImmediate(track);UnityEngine.Object.DestroyImmediate(clip);}
+  }File.AppendAllText(Path.Combine(folder,"Determinism.txt"),DateTime.UtcNow.ToString("O")+"\n"+lines);
+ }
+ static void Run(string name){Directory.CreateDirectory("TestResults/Phase093b");var content=Resources.Load<GameContent>("GameContent");var t=new ParkourTimingTuning();t.Capture(content.movement);File.WriteAllText("TestResults/Phase093b/Capabilities.json",JsonUtility.ToJson(content.movement,true)+"\n"+JsonUtility.ToJson(content.advanced,true));var rows=new StringBuilder("duration,bpm,difficulty,seed,version,modules,oldExpected,fastEstimate,typicalEstimate,masteredEstimate,ratio,margin,minimumLead,result\n");
+  foreach(int duration in new[]{45,134,300})foreach(float difficulty in new[]{.2f,.55f,.9f})foreach(int seed in new[]{251106,42}){var c=UnityEngine.Object.Instantiate(content.catalog.generator);var track=ScriptableObject.CreateInstance<MusicTrackData>();var clip=AudioClip.Create("Authorized silent calibration",duration*8000,1,8000,false);track.Configure(clip,"Calibration","Beatsprint QA",duration==45?90:duration==134?134:180,0);c.useCalibratedTiming=name!="OldFinal";c.track=track;c.analysisProfile=null;c.musicMode=ParkourMusicGeneration.BPMOnly;c.targetDurationSeconds=duration;c.difficulty=difficulty;c.maximumAttempts=24;c.maximumModules=160;
+   try{var r=ParkourGraphPlanner.Generate(c,content.movement,seed);float fast=r.algorithmVersion>=6?ParkourCalibratedTiming.Read(r).fastSeconds:ParkourShortcutAudit.Fastest(r,t,out _),usual=ParkourCalibratedTiming.Typical(r,t),all=ParkourCalibratedTiming.Mastered(r,t);if(name=="Final"||name=="Rechecked")Phase093bDiagnostics.Write(r,$"TestResults/Phase093b/Recipes/{duration}-{difficulty}-{seed}");rows.AppendLine($"{duration},{track.Bpm},{difficulty},{seed},{r.algorithmVersion},{r.segments.Count},{r.expectedDuration:F3},{fast:F3},{usual:F3},{all:F3},{fast/duration:F4},{r.advanced.budget.estimatedTimeMargin:F3},{r.validation.minimumLead:F3},PASS estimates only");}catch(Exception e){rows.AppendLine($"{duration},{track.Bpm},{difficulty},{seed},,,,,,,,,,,REJECT {e.Message.Replace(',',';')}");}finally{UnityEngine.Object.DestroyImmediate(c);UnityEngine.Object.DestroyImmediate(track);UnityEngine.Object.DestroyImmediate(clip);}File.WriteAllText("TestResults/Phase093b/"+name+".csv",rows.ToString());}
+  File.WriteAllText("TestResults/Phase093b/"+name+".csv",rows.ToString());
+ }
+}
+}

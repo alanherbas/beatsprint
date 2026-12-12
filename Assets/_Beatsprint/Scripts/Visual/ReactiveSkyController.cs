@@ -46,10 +46,10 @@ public sealed class ReactiveSkyController : MonoBehaviour {
   rest=new Vector3[floatingAccents==null?0:floatingAccents.Length];
   restRotations=new Quaternion[rest.Length];
   for(int i=0;i<rest.Length;i++) if(floatingAccents[i]) {rest[i]=floatingAccents[i].localPosition;restRotations[i]=floatingAccents[i].localRotation;}
-  ResetVisuals();if(clock) clock.Beat+=OnBeat;
+  ResetVisuals();if(clock){clock.Beat+=OnBeat;clock.TimelineReset+=ResetPresentation;}
  }
  void OnDisable() {
-  if(clock) clock.Beat-=OnBeat;
+  if(clock){clock.Beat-=OnBeat;clock.TimelineReset-=ResetPresentation;}
   if(rest!=null) for(int i=0;i<rest.Length;i++) if(floatingAccents[i]) {floatingAccents[i].localPosition=rest[i];floatingAccents[i].localRotation=restRotations[i];}
   if(panels!=null) foreach(var p in panels) if(p) p.SetVisible(false);
  }

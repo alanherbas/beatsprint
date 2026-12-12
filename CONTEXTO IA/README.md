@@ -5,7 +5,7 @@ Esta carpeta reúne el contexto de trabajo del proyecto: diseño de referencia, 
 ## Lectura obligatoria antes de trabajar
 
 1. Leer [AGENTS.md](../AGENTS.md).
-2. Leer COMPLETO el [GDD maestro del autor](GDD/Beatsprint_GDD_Maestro_v2_2026-12-06.docx), en su versión actual. El autor lo actualiza bajo el mismo nombre: no reutilizar una lectura antigua como si siguiera vigente.
+2. Leer COMPLETO el [GDD maestro vigente v2.2 del autor](GDD/Beatsprint_GDD_Maestro_v2_2_2026-12-10.docx). Verificar si el autor adjuntó una versión posterior en `GDD/`; no reutilizar una lectura antigua como si siguiera vigente.
 3. Consultar el [índice técnico e histórico](INDICE_TECNICO.md), los informes relevantes y el código/configuración real antes de proponer cambios.
 
 **El GDD es solo de lectura para los agentes.** No se edita, renombra, convierte, reemplaza ni se guarda sobre él; tampoco se cambia su metadata interna. Únicamente el autor lo actualiza. Esta regla prevalece sobre cualquier indicación de mantenimiento del propio documento.
@@ -13,6 +13,15 @@ Esta carpeta reúne el contexto de trabajo del proyecto: diseño de referencia, 
 El GDD describe el diseño deseado; los informes y el código describen el estado de implementación. Distinguir requisitos confirmados, contenido provisional, pruebas realmente ejecutadas y pendientes. Leer el diseño no autoriza nuevas fases: trabajar únicamente en el prompt vigente. Registrar decisiones e informes fuera de `GDD/` y no modificar silenciosamente el diseño para ajustarlo al código.
 
 ## Organización
+
+- [Cierre maestro 12.12.2026: subfases, Git y QA](CIERRE_MAESTRO_20261212.md).
+
+- [Cierre integrado: implementación, evidencia y checklist manual](README_CIERRE_FINAL.md).
+- [Historial del punto de reanudación](RETOMAR_CIERRE_FINAL.md).
+
+- [Bunnybot Original: revisión 02, codos, orejas y acabado glossy](CHANGELOG_BUNNYBOT_REVISION_02.md). Diseño Original aprobado posteriormente por el autor; conservarlo.
+
+- [Fase 12: Bunnybot y presentación musical](README_PHASE_12.md) · [decisiones para el autor](CHANGELOG_PHASE_12.md).
 
 - `GDD/`: documento DOCX del autor, referencia base inalterable para los agentes.
 - `INDICE_TECNICO.md`: antiguo README extenso de la raíz, conservado con su historial.
@@ -24,6 +33,14 @@ Los enlaces Markdown desde esta carpeta a recursos del proyecto usan rutas como 
 
 ## Catálogo de guías
 
+- [Fase 10.1 — Tutorial interactivo y objetivos](README_PHASE_101.md)
+- [Changelog técnico Fase 10.1](CHANGELOG_PHASE_101.md)
+- [Checklist manual Fase 10.1](CHECKLIST_MANUAL_PHASE_101.md)
+- [Fase 10 — pulido jugable y UX](README_PHASE_10.md)
+- [Checklist manual Fase 10](CHECKLIST_MANUAL_FASE_10.md)
+- [Notas para GDD v2.1 — Fase 10](NOTAS_GDD_V21_FASE_10.md)
+- [Fase 09.5 — correcciones y preparación de demo](README_PHASE_095.md)
+- [Decisiones y changelog 09.5](CHANGELOG_09_5.txt)
 - [INDICE_TECNICO.md](INDICE_TECNICO.md)
 - [README_ADVANCED_PARKOUR.md](README_ADVANCED_PARKOUR.md)
 - [README_AUDIO_FORMAT_SUPPORT.md](README_AUDIO_FORMAT_SUPPORT.md)
@@ -77,3 +94,41 @@ Los enlaces Markdown desde esta carpeta a recursos del proyecto usan rutas como 
 - [README_UNIFIED_TUTORIAL.md](README_UNIFIED_TUTORIAL.md)
 - [README_VISUAL_SYSTEM.md](README_VISUAL_SYSTEM.md)
 - [README_WALL_JUMP_CHAINS.md](README_WALL_JUMP_CHAINS.md)
+
+## Fase 09.1
+
+- [Informe y pruebas](README_PHASE_091.md)
+- [Módulos verticales](README_VERTICAL_MODULES.md)
+- [Dificultad procedural](README_PROCEDURAL_DIFFICULTY.md)
+- [Validación geométrica](README_GEOMETRY_VALIDATION.md)
+
+- [Fase 09.1b — integridad de gameplay](README_PHASE_091B.md)
+- [Registro de decisiones técnicas](DECISION-LOG.md)
+
+- [Fase 09.2 — música y persecución](README_PHASE_092.md)
+- [Detección BPM vigente](README_BPM_DETECTION.md)
+- [Tap BPM](README_TAP_BPM.md)
+
+- [Fase 09.2c — preview, carga y navegación](README_PHASE_092C.md)
+- [Changelog 09.2c](CHANGELOG_PHASE_092C.md)
+- [Trazabilidad GDD 09.2c](GDD_CHANGE_REQUEST_092C.md)
+
+- [Fase 09.3 — biblioteca e importación progresiva](README_PHASE_093.md)
+- [Changelog técnico 09.3](CHANGELOG_PHASE_093.md)
+
+## Fase 09.3b — revisión 2
+
+- [Implementación, uso y aceptación](README_PHASE_093B.md)
+- [Cierre de regresión Windows, reapertura y determinismo](../TestResults/Phase093b/Closure/Phase082.txt)
+- [Decisiones para próxima revisión del GDD](GDD_CHANGE_REQUEST_093B.md)
+
+## Fase 09.4 — Demo de clase
+
+- [Implementación, perfiles y checklist](README_PHASE_094.md)
+- [Changelog técnico](CHANGELOG_PHASE_094.md)
+- [Decisiones para futura revisión GDD 2.1](GDD_CHANGE_REQUEST_094.md)
+- [Resultados, métricas y límites](../TestResults/Phase094/Results.txt)
+
+- Fase 10.1b: [informe](README_PHASE_101B.md), [registro](CHANGELOG_PHASE_101B.md), [checklist manual](CHECKLIST_MANUAL_PHASE_101B.md). GDD vigente: v2.2 (10/12/2026).
+
+- [Fase 11 — correcciones de gameplay y Tutorial](CHANGELOG_PHASE_11.md).

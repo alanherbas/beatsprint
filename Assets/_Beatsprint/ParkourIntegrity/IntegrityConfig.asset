@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 084d421b888b536439427795c8ad61ee, type: 3}
+  m_Name: IntegrityConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.Parkour.Generation.ParkourWorldConfig
+  seed: 910134
+  useRandomSeed: 0
+  musicMode: 1
+  track: {fileID: 11400000, guid: 678981728e85fcd4aaa1546260c11452, type: 2}
+  analysisProfile: {fileID: 11400000, guid: be2abdb59abc3574192eebad40dcb0ee, type: 2}
+  catalog:
+  - {fileID: 11400000, guid: 9eecf20042dc2fa48896ee2e341cf59b, type: 2}
+  - {fileID: 11400000, guid: 08bd8f2c2487d24418821899ea46b3d9, type: 2}
+  - {fileID: 11400000, guid: 83a5814dd4179bc48b6b485ff6a40b90, type: 2}
+  - {fileID: 11400000, guid: 0f2684f0dd2eaa04e958bac69f33d941, type: 2}
+  - {fileID: 11400000, guid: 1a3825a38c6f3e746bc98f9cd08b989b, type: 2}
+  - {fileID: 11400000, guid: e78ec9c3c27eb2a4289290052f05f1fb, type: 2}
+  - {fileID: 11400000, guid: 8b54c7a8e6227d444b43de691c72f3c7, type: 2}
+  - {fileID: 11400000, guid: 0a4725693d59a5346b829239466a70f9, type: 2}
+  - {fileID: 11400000, guid: 75ae844e8eb11b84f933bfc5f2030900, type: 2}
+  - {fileID: 11400000, guid: 9cb376696f2382f4791046aea9450f69, type: 2}
+  - {fileID: 11400000, guid: 498d8e889de14e946837bb43afb3c78e, type: 2}
+  - {fileID: 11400000, guid: 53b9162b21d161346ae381ac4e9c6e3c, type: 2}
+  - {fileID: 11400000, guid: d33c0d9ff165540468dd3b034b72802a, type: 2}
+  - {fileID: 11400000, guid: 5c1e42f65cbb6944daa85c23a4537875, type: 2}
+  - {fileID: 11400000, guid: 19549730b0f0104499df21f2cfbefa06, type: 2}
+  - {fileID: 11400000, guid: a0b581ee80fa9b74aac851e5a37b27bd, type: 2}
+  - {fileID: 11400000, guid: 3e30c3c1422b5d0418e3826c30001a24, type: 2}
+  - {fileID: 11400000, guid: ae416391c3342af4cb51923ba6767ae3, type: 2}
+  - {fileID: 11400000, guid: cfe723f9bfcda3847999f7687be1dd93, type: 2}
+  - {fileID: 11400000, guid: a1b1790aeb7988d4e8f8886da3f6870a, type: 2}
+  - {fileID: 11400000, guid: 75dd5fa5c99c9d3438df3f3069bcf2d7, type: 2}
+  - {fileID: 11400000, guid: 35792a53276ccdb44ae84fec1b59fe88, type: 2}
+  - {fileID: 11400000, guid: 4f16b68dd1af1ef4189305714e92a9d2, type: 2}
+  - {fileID: 11400000, guid: 892b36dbc3e5d4b48ab2ca4cf96e0c6a, type: 2}
+  - {fileID: 11400000, guid: c35aab63acdb6f04daf3dff0ce3d9248, type: 2}
+  - {fileID: 11400000, guid: 22ed28ca4a392174bbbd071659f74e64, type: 2}
+  - {fileID: 11400000, guid: 3d5ae34a03779fa4b85544daed140899, type: 2}
+  - {fileID: 11400000, guid: 66e4d7f2e6540f94f8f9d19f716cfd87, type: 2}
+  - {fileID: 11400000, guid: 5f937e80d08a19048aff1325baa049cd, type: 2}
+  - {fileID: 11400000, guid: 91d5c51acd6889046aa6e75c7a8016e7, type: 2}
+  - {fileID: 11400000, guid: 5295b935c3d417c45af92c380a42c749, type: 2}
+  - {fileID: 11400000, guid: bc152a003b654f541b03b6c9c5049d6c, type: 2}
+  - {fileID: 11400000, guid: f5e3712d3ff9aa646ade400b5cff453b, type: 2}
+  targetDurationSeconds: 125
+  difficulty: 0.65
+  enableVerticalGeometry: 1
+  vertical:
+    minimumVerticalShare: 0.45
+    easyIslandWidth: 5.4
+    expertIslandWidth: 3.2
+    easyRise: 0.35
+    expertRise: 0.8
+    easyChainLength: 3
+    expertChainLength: 6
+    quietComplexity: 0.2
+  runPressureBlend: 0.4
+  manoeuvreBudget: 3.5
+  moduleDensity: 1
+  phraseBeats: 16
+  maximumModules: 120
+  maximumAttempts: 12
+  checkpointEveryModules: 4
+  maximumNovaSpacing: 3.5
+  enableChase: 1
+  baseChaseSpeed: 2.8
+  chasePressure: 0.65
+  chaseGraceSeconds: 3
+  initialLeadDistance: 22
+  checkpointLeadDistance: 24
+  sectionGraceSeconds: 0.8
+  guaranteeEnabledModuleVariety: 1
+  enableAdvancedParkour: 1
+  enableMusicDeadline: 1
+  advancedSettings: {fileID: 11400000, guid: bbd25a8b1f892514ea7363952c54325e, type: 2}
+  chasePressureSettings: {fileID: 11400000, guid: 11edc992e655e9647a5acd3b6dfaf483, type: 2}
+  chaseDifficultyMultiplier: 1.25
+  skillProfile: 1
+  deadlineGraceSeconds: 5
+  deadlineReserveSeconds: 5

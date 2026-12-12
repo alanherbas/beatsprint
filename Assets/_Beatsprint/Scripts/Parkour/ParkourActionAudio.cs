@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 namespace Beatsprint.Parkour {
 public enum ParkourSound { Jump,LandSoft,LandHard,Slide,LedgeGrab,Climb,Bounce,Perfect,Good,NovaCollect,Checkpoint,Death }
@@ -9,6 +9,7 @@ public sealed class ParkourActionAudio : MonoBehaviour {
  AudioSource[] voices;AudioClip[] clips;float[] voiceLevels;ParkourAudioChannel[] channels;
  readonly int[] lastFrame=new int[12];readonly double[] lastTime=new double[12];
  bool paused,capturedMusicGain;float originalMusicVolume;
+ public float MusicPresentationGain {get;set;}=1;
  public int Played {get;private set;}public int Suppressed {get;private set;}public int CapacityRejected {get;private set;}
  public int Dropped=>Suppressed+CapacityRejected;
  public int VoiceCount=>voices==null?0:voices.Length;
@@ -60,7 +61,7 @@ public sealed class ParkourActionAudio : MonoBehaviour {
  void OnCheckpoint(ParkourCheckpointSnapshot checkpoint){PlayCue(ParkourSound.Checkpoint);}
  public void ResetVoices(){if(voices!=null)foreach(var voice in voices)voice.Stop();for(int i=0;i<12;i++){lastFrame[i]=-1;lastTime[i]=-100;}paused=false;}
  void Update(){if(!settings||!session)return;
-  if(musicSource){musicSource.volume=Mathf.Clamp01(settings.musicVolume);if(settings.musicGroup)musicSource.outputAudioMixerGroup=settings.musicGroup;}
+  if(musicSource){musicSource.volume=Mathf.Clamp01(settings.musicVolume)*Mathf.Clamp01(MusicPresentationGain);if(settings.musicGroup)musicSource.outputAudioMixerGroup=settings.musicGroup;}
   if(voices!=null)for(int i=0;i<voices.Length;i++)if(voices[i].isPlaying){bool sliding=clips!=null&&voices[i].clip==clips[(int)ParkourSound.Slide]&&session.settings.enableSlopeSliding;float response=sliding?session.motor.SlideFeedback:0;voices[i].volume=Mathf.Clamp01(Gain(channels[i])*voiceLevels[i]*(1+response*.12f));voices[i].pitch=1+response*.08f;}
   bool shouldPause=session.Paused||(!session.ControlsAllowed&&session.State==ParkourRunState.Countdown);
   if(shouldPause==paused)return;paused=shouldPause;if(voices!=null)foreach(var voice in voices){if(paused)voice.Pause();else voice.UnPause();}

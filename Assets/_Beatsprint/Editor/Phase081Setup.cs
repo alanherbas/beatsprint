@@ -1,0 +1,14 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using Beatsprint.Game;
+using Beatsprint.Parkour.Generation;
+using UnityEditor;
+using UnityEngine;
+namespace Beatsprint.Editor {
+public static class Phase081Setup {
+ [MenuItem("Tools/Beatsprint/Phase 08.1/Configure First Flow")]
+ public static void Build(){var content=Resources.Load<GameContent>("GameContent");string path=Phase08Setup.Root+"/FirstFlow.asset";var level=AssetDatabase.LoadAssetAtPath<GameLevel>(path);if(!level){level=ScriptableObject.CreateInstance<GameLevel>();level.id="FirstFlow";level.title="FIRST FLOW";level.number=1;level.mode=GameMode.Tutorial;level.continuousTutorial=true;level.seed=81081;level.duration=300;level.enableChase=true;level.stageTwoModule=18;level.stageThreeModule=42;level.lesson="Un recorrido · tres etapas · a tu ritmo";var kinds=new List<ParkourModuleKind>();for(int i=0;i<3;i++)kinds.AddRange(new[]{ParkourModuleKind.WideStraight,ParkourModuleKind.PlatformGap,ParkourModuleKind.WideStraight,ParkourModuleKind.WideCurveLeft,ParkourModuleKind.WideStraight,ParkourModuleKind.WideCurveRight});for(int i=0;i<2;i++)kinds.AddRange(new[]{ParkourModuleKind.AscendingRamp,ParkourModuleKind.SlideTunnel,ParkourModuleKind.DescendingRamp,ParkourModuleKind.WideStraight,ParkourModuleKind.LedgeClimb,ParkourModuleKind.WideStraight,ParkourModuleKind.WallRunLeft,ParkourModuleKind.WideStraight,ParkourModuleKind.WallJump,ParkourModuleKind.WideStraight,ParkourModuleKind.JumpPadLaunch,ParkourModuleKind.WideStraight});for(int i=0;i<3;i++)kinds.AddRange(new[]{ParkourModuleKind.WideStraight,ParkourModuleKind.ZiplineOneWay,ParkourModuleKind.WideStraight,ParkourModuleKind.ZiplineBidirectional,ParkourModuleKind.WideStraight,ParkourModuleKind.JumpPadLaunch});level.modules=kinds.ToArray();AssetDatabase.CreateAsset(level,path);}if(level.revision<2){level.revision=2;EditorUtility.SetDirty(level);}content.catalog.firstFlow=level;EditorUtility.SetDirty(content.catalog);AssetDatabase.SaveAssets();var config=UnityEngine.Object.Instantiate(content.catalog.generator);config.track=content.catalog.developmentTrack;var recipe=TutorialRecipePlanner.Build(config,content.movement,level);Directory.CreateDirectory("TestResults/Phase081");File.WriteAllText("TestResults/Phase081/FirstFlowPlan.txt",$"modules={recipe.segments.Count}; route={recipe.totalProgress:F1}m; estimated={recipe.expectedDuration:F1}s; conservative all-NOVA={recipe.advanced.budget.safeAllNovaTimeEstimate:F1}s; tutorial musical window={recipe.advanced.budget.musicDuration:F1}s; checkpoints={recipe.checkpoints.Count}; validation={recipe.validation.diagnostic}. Estimates are not human completion measurements.");if(!recipe.validation.Success)throw new InvalidOperationException(recipe.validation.diagnostic);UnityEngine.Object.DestroyImmediate(config);Debug.Log("PASS First Flow configured; legacy lessons and scenes preserved.");}
+}
+}

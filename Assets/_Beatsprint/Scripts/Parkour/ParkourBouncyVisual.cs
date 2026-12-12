@@ -6,7 +6,7 @@ public sealed class ParkourBouncyVisual : MonoBehaviour {
  [Range(0,15)] public float leanDegrees=7;
  [Min(1)] public float recovery=13;
  [Min(.5f)] public float visualStandingHeight=2.12f;
- float bounce;
+ public bool articulatedCrouch;float bounce;
  [Header("Damped landing response — visual only")]
  [Range(.1f,.32f)] public float landingSquash=.25f;
  [Range(8,22)] public float landingDamping=13;
@@ -31,7 +31,7 @@ public sealed class ParkourBouncyVisual : MonoBehaviour {
   if(dustPaused){if(landingDust)landingDust.Play();dustPaused=false;}
   float dt=Time.deltaTime;landingAge+=dt;jumpAge+=dt;bounce=LandingResponse+stretch*Mathf.Exp(-Mathf.Max(1,recovery)*jumpAge);musicalAccent*=Mathf.Exp(-dt*16);
   float weight=Mathf.InverseLerp(motor.settings.standingHeight,motor.settings.crouchingHeight,motor.CurrentHeight);
-  float crouch=Mathf.Lerp(1,Mathf.Min(1,(motor.settings.crouchingHeight-.04f)/visualStandingHeight),weight);
+  float crouch=articulatedCrouch?Mathf.Lerp(1,.92f,weight):Mathf.Lerp(1,Mathf.Min(1,(motor.settings.crouchingHeight-.04f)/visualStandingHeight),weight);
   float accent=bounce>=0?musicalAccent:-musicalAccent;
   Vector3 desired=new Vector3(1-(bounce+accent)*.5f,crouch*(1+bounce+accent),1-(bounce+accent)*.5f);
   desired.y=Mathf.Clamp(desired.y,crouch*.70f,crouch*1.18f);desired.x=desired.z=Mathf.Clamp(desired.x,.89f,1.15f);visualRoot.localScale=desired;
@@ -39,7 +39,7 @@ public sealed class ParkourBouncyVisual : MonoBehaviour {
   local+=motor.transform.InverseTransformDirection(motor.WishDirection)*(.12f*(1-Mathf.Clamp01(motor.Speed/motor.settings.runSpeed)));
   float slide=motor.State==ParkourMotionState.Sliding?-12:0;
   float wallLean=motor.advanced&&motor.advanced.IsWallRunning?motor.advanced.CameraRoll*2.5f:0;float hang=motor.advanced&&motor.advanced.IsZiplining?-8:0;
-  visualRoot.localRotation=Quaternion.Slerp(visualRoot.localRotation,Quaternion.Euler(local.z*leanDegrees+slide+hang,0,-local.x*leanDegrees+wallLean),1-Mathf.Exp(-dt*10));
+  var targetRotation=articulatedCrouch&&weight>.2f?Quaternion.identity:Quaternion.Euler(local.z*leanDegrees+slide+hang,0,-local.x*leanDegrees+wallLean);visualRoot.localRotation=Quaternion.Slerp(visualRoot.localRotation,targetRotation,1-Mathf.Exp(-dt*10));
  }
 }
 }

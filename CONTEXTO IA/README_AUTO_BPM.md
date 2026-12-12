@@ -1,3 +1,9 @@
+# Estado vigente — Fase 09.2
+
+El detector actual es v2. Reanalizar conserva el BPM aplicado; cambiarlo requiere confirmación. Véanse [detección actual](README_BPM_DETECTION.md) y [Tap BPM](README_TAP_BPM.md). La descripción siguiente conserva el algoritmo y comportamiento históricos de 08.2.
+
+---
+
 # Ritmo automático — Fase 08.2
 
 Al añadir una canción, deja el BPM vacío y pulsa **Guardar canción**. Se decodifica localmente y aparece «Analizando ritmo…». Puedes cancelar la tarea; una decodificación ya iniciada termina antes de liberar sus buffers. No se envía audio a Internet.

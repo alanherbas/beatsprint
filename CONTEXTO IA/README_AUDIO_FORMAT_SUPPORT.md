@@ -1,5 +1,7 @@
 # Audio local — Fase 08.1
 
+Actualización 09.3b: [políticas y estado vigente](README_PHASE_093B.md). Se conserva debajo el informe histórico de esta fase; las pruebas y límites nuevos se documentan por separado.
+
 Free acepta **MP3, WAV PCM/float, Ogg Vorbis y FLAC**. M4A y AAC no se anuncian ni aceptan en esta fase. Los cuatro formatos prioritarios se verifican en Windows con señales originales de 45 segundos: importación desde la UI, metadata, PCM no silencioso, reproducción nativa programada a pitch 1, BPM manual, análisis offline, generación, pausa, reinicio y JSON. Los informes finales distinguen Development y Release Test.
 
 ## Decodificación

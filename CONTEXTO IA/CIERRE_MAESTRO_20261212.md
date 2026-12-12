@@ -1,0 +1,34 @@
+# Cierre maestro — 12.12.2026
+
+## Subfase 0: repositorio y recuperación
+
+Repositorio real: `https://github.com/alanherbas/beatsprint.git`; raíz Unity Beatsprint, rama original `main`, HEAD inicial `53511e6`. Fetch comprobado: main y origin/main sin divergencia. Rama de trabajo: `closure/2026-12-12-final`. Se conservan las ramas y commits de checkpoints locales; no se reescribe historia ni se hace force push.
+
+Respaldo local ignorado por Git: `Backups/Closure_20261212_Before/`, con bundle completo verificado, diff binario, inventario de estado y copia de Assets, Packages, ProjectSettings, ArtSource, Tools y CONTEXTO IA antes de cambios. No se borra ni reemplaza ningún save o asset del autor.
+
+Había 9836 archivos de caché Unity rastreados y 456 archivos de backups rastreados. Se retiran **solo del índice**, conservándolos en disco. Se excluyen también proyectos IDE generados y el WAV comercial de Freak It, que ya existía en el historial anterior; su copia local permanece. Ese historial antiguo no se puede eliminar sin una operación de reescritura, que no está autorizada. No se suben nuevos audios comerciales, builds, perfiles QA, capturas masivas o herramientas locales de decodificación. Git LFS instalado, sin archivos LFS actuales; los nuevos assets fuente revisados no superan el límite de archivo de GitHub. No se añade una migración LFS ni servicios de pago.
+
+Consolidación: fuentes Unity, .meta, Packages/ProjectSettings, código y herramientas, Blender editable aprobado, dependencias CSCore/Kenney con licencias y documentación técnica del autor. La biblioteca/música externa de distribución permanece fuera del repositorio. Una copia nueva del proyecto necesitará suministrar audio autorizado al track de desarrollo; no se anuncia que el WAV privado esté incluido.
+
+## Requisitos → sistemas → aceptación
+
+| Subfase | Sistemas reales | Evidencia requerida |
+|---|---|---|
+| 0 | Git, .gitignore, fuentes y documentación | Bundle, diff revisado, commit y SHA remoto |
+| 1 | GameFlowController, PackagedLegacy, LevelLaunchContext, LevelLoadingPresentation, BunnybotAppearance, GameSessionBridge, ProgressionService | N→N+1, ninguna órbita adherida, compra/guardado, pausa→Legacy |
+| 2 | BeatClock, previews existentes, ArtPresentationSettings, RhythmActionEvaluator | Una reproducción, cambio de BPM visual, offset por pista, ventana PERFECT acotada |
+| 3 | SculptedWorldPresentation, PlayerGameHud, GameSessionBridge, ProgressionService/SaveService | Franja de checkpoint, mini reproductor real, Mastered/historial y migración |
+| 4 | PremiumUi, MainMenuPreferences, MainMenuLibrary, MainMenuDemoLegacy, tutorial y resultados | Layout 720p/1080p/1440p/16:10 y retorno contextual |
+| 5 | FinalWorldPresentation, MusicalArtDirection, MusicalArchitecture, ReactiveSkyController, URP | Day/Night/Club en Windows, luces incidiendo, fog y frames medidos |
+| 6 | Audio local y paquete de fábrica existente | Archivos/licencias confirmados, fades y seed idempotente |
+| 7 | Build/QA existente y rama de cierre | Release versionada dentro de Builds, logs, evidencia y pushes verificados |
+
+GDD afectado: §§4–6, 8–20, 25–26. Se leyó el maestro v2.2; no se modifica. SHA256 inicial: `53E4B4F1A2961B5E450B11DEDF6F147187713B506043FDFBB8E85EF268078C1B`.
+
+Discrepancias del encargo nuevo: Acid estaba incluida a precio0 en la pasada anterior, no existe precio definitivo superior a Aero45/Bubblegum30; se solicita al autor. El aro está creado por BunnybotAppearance como hijo de Hand_L, que hereda la escala del rig importado: se debe retirar ese adorno sin modificar la malla. La carga Legacy comienza antes de resolver Current al destino, lo que permite mostrar el tema anterior. Se mantendrá el gameplay aprobado y se corregirán estas integraciones.
+
+Los nuevos audios de menú/resultados y las autorizaciones de contenido distribuible están pendientes de respuesta del autor. Se prepara lo independiente sin inventar canciones ni permisos. El GDD conserva estados históricos desactualizados; las instrucciones posteriores del autor delimitan este cierre. No se reconstruye Bunnybot ni se utiliza Tripo.
+
+Riesgos: cachés previamente rastreadas, publicación accidental de audio, referencias de audio que no existen en un clone limpio, migración de compras legítimas frente a concesiones gratuitas antiguas, ownership de preview/resultados, y oscurecer plataformas con Night/Club. Se verifica cada bloque antes de su commit/push. Las pruebas previas no equivalen a aprobación manual del nuevo cierre.
+
+Validación subfase0: Unity6000.5.5f1 batch cerró con código0, sin errores de compilación; log local en TestResults/Closure20261212/Sub0Compile.log. Diff staged --check limpio. Se conservaron textos de licencia byte a byte y YAML generado por Unity; los espacios al final de propiedades vacías se declaran en .gitattributes y se normalizaron únicamente líneas vacías finales de fuentes propias. No se anuncian nuevas pruebas manuales. Los cambios locales de capturas/TestResults anteriores no se descartan ni se incluyen masivamente en la consolidación.

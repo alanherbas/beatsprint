@@ -5,6 +5,7 @@ namespace Beatsprint.Parkour {
 public sealed class ParkourAdvancedTraversal : MonoBehaviour {
  public ParkourMotor motor;public AdvancedParkourSettings settings;
  public bool IsWallRunning=>wall;public bool IsZiplining=>zip;
+ public string ZiplinePrompt {get {if(zip)return zip.allowEarlyRelease?"Espacio · Soltar":"";if(!offer||!settings||ActiveTime<nextZip)return "";Vector3 entry=offerReverse?offer.EndFeet:offer.StartFeet;return Vector3.ProjectOnPlane(transform.position-entry,Vector3.up).magnitude<=Mathf.Min(settings.ziplineAttachReach,offer.attachRadius)&&Mathf.Abs(transform.position.y-entry.y)<=settings.ziplineAttachReach&&motor.CanOccupy(entry,motor.settings.standingHeight)?"E · Agarrar tirolina":"";}}
  public float CameraRoll=>wall?Mathf.Sign(Vector3.Dot(normal,Vector3.Cross(Vector3.up,direction)))*5:0;
  public string Context=>zip?"SPACE / C: soltar cable":offer?"E: agarrar tirolina":wall?"SPACE: impulso desde pared":"";
  public float ActiveTime {get;private set;}

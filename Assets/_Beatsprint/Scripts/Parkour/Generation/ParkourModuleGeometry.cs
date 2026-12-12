@@ -44,8 +44,9 @@ public sealed partial class ParkourModuleGeometry {
     Edge(Vector3.zero,launch);Edge(launch,landing,ParkourTraversalAction.Climb);end.y=s.ledgeHeight;Edge(landing,end);break;
    }
    case ParkourModuleKind.SlideTunnel:{
-    Deck("Tunnel deck",0,s.length,0,s.width);Box("Low roof",new Vector3(0,s.tunnelClearance+.4f,8),new Vector3(s.width,.8f,4),Quaternion.identity,false,false,true);
-    Box("Tunnel side L",new Vector3(-s.width*.5f+.15f,.7f,8),new Vector3(.3f,1.4f,4),Quaternion.identity,false);Box("Tunnel side R",new Vector3(s.width*.5f-.15f,.7f,8),new Vector3(.3f,1.4f,4),Quaternion.identity,false);
+    Deck("Tunnel deck",0,s.length,0,s.width);if(r.algorithmVersion>=5){SlidePassage("Mandatory tunnel",0,8,s.tunnelClearance);}else{float roofThickness=r.algorithmVersion>=4?3f:.8f;Box("Low roof",new Vector3(0,s.tunnelClearance+roofThickness*.5f,8),new Vector3(s.width,roofThickness,4),Quaternion.identity,false,false,true);
+    Box("Tunnel side L",new Vector3(-s.width*.5f+.15f,s.tunnelClearance*.5f,8),new Vector3(.3f,s.tunnelClearance,4),Quaternion.identity,false);Box("Tunnel side R",new Vector3(s.width*.5f-.15f,s.tunnelClearance*.5f,8),new Vector3(.3f,s.tunnelClearance,4),Quaternion.identity,false);
+    }
     Edge(Vector3.zero,new Vector3(0,0,4.5f));Edge(new Vector3(0,0,4.5f),new Vector3(0,0,11),ParkourTraversalAction.Crouch);Edge(new Vector3(0,0,11),end);break;
    }
    case ParkourModuleKind.SplitAndRejoin:{
@@ -56,7 +57,7 @@ public sealed partial class ParkourModuleGeometry {
      Edge(b,join,ParkourTraversalAction.Walk,branch,3.8f);
     }end=new Vector3(0,0,24);Edge(join,end);break;
    }
-   default:if(!CreateAdvanced(ref end)) {Deck("Wide open platform",m.id==0?-3:0,s.length,0,s.width);Edge(Vector3.zero,end);}break;
+   default:if(!CreateVertical(ref end,ref turn)&&!CreateAdvanced(ref end)) {Deck("Wide open platform",m.id==0?-3:0,s.length,0,s.width);Edge(Vector3.zero,end);}break;
   }
   m.exit=Node(end);m.exitPosition=P(end);m.exitRotation=m.rotation*turn;m.edges=edgeIds.ToArray();
   // Equivalent branch progress: both choices share one frontier and rejoin budget.
