@@ -15,10 +15,12 @@ MonoBehaviour:
   menu: {fileID: 0}
   victory: {fileID: 0}
   defeat: {fileID: 0}
-  menuBpm: 134
+  intro: {fileID: 0}
+  menuBpm: 104
   menuOffsetSeconds: 0
   menuGain: 0.55
   resultGain: 0.8
+  introGain: 0.65
   fadeSeconds: 0.35
   victoryLoop: 0
   defeatLoop: 0

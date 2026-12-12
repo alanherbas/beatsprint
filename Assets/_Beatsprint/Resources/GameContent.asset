@@ -40,7 +40,7 @@ MonoBehaviour:
     soon: 0
   - id: acid
     title: Bunnybot Acid
-    price: 0
+    price: 70
     color: {r: 0.55, g: 1, b: 0.025, a: 1}
     soon: 0
   enableDevelopmentRanks: 0

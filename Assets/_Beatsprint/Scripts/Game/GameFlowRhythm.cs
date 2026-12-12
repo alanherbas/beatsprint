@@ -13,8 +13,8 @@ public sealed partial class GameFlowController {
  public PreviewTimings LastPreviewTimings {get;private set;}
  public int OpenRhythmEditor(){StopEditPreview();return ++editOwner;}
  public void CloseRhythmEditor(int owner){if(owner!=editOwner)return;Interlocked.Increment(ref editOwner);if(Busy)CancelLibraryWork();StopEditPreview();}
- public void StopEditPreview(){selectionPreviewVersion++;previewGeneration++;previewCancellation?.Cancel();previewCancellation?.Dispose();previewCancellation=null;EditPreviewLoading=false;if(editSource){editSource.Stop();editSource.clip=null;}if(editClip&&previewClipOwned)Destroy(editClip);editClip=null;previewClipOwned=true;editPath=null;editPaused=false;}
- public void StartEditPreview(int owner,string path,Action done,float startSeconds=0){if(owner!=editOwner)return;StopEditPreview();previewCancellation=new CancellationTokenSource();StartCoroutine(LoadEditPreview(owner,previewGeneration,path,startSeconds,previewCancellation.Token,done));}
+ public void StopEditPreview(){selectionPreviewVersion++;previewGeneration++;previewCancellation?.Cancel();previewCancellation?.Dispose();previewCancellation=null;EditPreviewLoading=false;if(editSource){editSource.Stop();editSource.clip=null;}if(editClip&&previewClipOwned)Destroy(editClip);editClip=null;previewClipOwned=true;editPath=null;editPaused=false;previewBpm=previewOffset=previewTimeBase=0;}
+ public void StartEditPreview(int owner,string path,Action done,float startSeconds=0){if(owner!=editOwner)return;StopEditPreview();var song=Saves.Data.library.Find(s=>s.path==path);SetPreviewRhythm(song?.bpm??0,song?.offset??0,startSeconds);previewCancellation=new CancellationTokenSource();StartCoroutine(LoadEditPreview(owner,previewGeneration,path,startSeconds,previewCancellation.Token,done));}
  public void ToggleEditPreview(int owner,string path,Action done){if(owner!=editOwner)return;if(editClip&&editPath==path){if(editSource.isPlaying){editSource.Pause();editPaused=true;}else if(editPaused){editSource.UnPause();editPaused=false;}else editSource.Play();done?.Invoke();return;}StartEditPreview(owner,path,done);}
  IEnumerator LoadEditPreview(int owner,int generation,string path,float start,CancellationToken token,Action done){EditPreviewLoading=true;yield return QuietShell();if(owner!=editOwner||generation!=previewGeneration)yield break;Status="Preparando canción…";var audio=new PreviewAudio();yield return PreviewAudioLoader.Load(path,Saves.DirectoryPath,start,audio,token);
   if(owner!=editOwner||generation!=previewGeneration||token.IsCancellationRequested){if(audio.clip)Destroy(audio.clip);yield break;}
@@ -24,7 +24,7 @@ public sealed partial class GameFlowController {
  void OnApplicationFocus(bool focused){applicationFocused=focused;if(!focused){StopEditPreview();StopShellAudio();}}
  void OnDisable(){StopEditPreview();StopShellAudio();}
  void PreviewSceneChanged(UnityEngine.SceneManagement.Scene before,UnityEngine.SceneManagement.Scene after){StopEditPreview();}
- void OnDestroy(){UnityEngine.SceneManagement.SceneManager.activeSceneChanged-=PreviewSceneChanged;StopEditPreview();StopShellAudio();if(Instance==this)Instance=null;}
+ void OnDestroy(){UnityEngine.SceneManagement.SceneManager.activeSceneChanged-=PreviewSceneChanged;StopEditPreview();StopShellAudio();ReleaseShellContent();if(Instance==this)Instance=null;}
  public void DetectTempoForEdit(int owner,string path,LocalSong existing,Action<TempoEstimate> done){if(owner!=editOwner||Busy)return;Interlocked.Exchange(ref cancelImport,0);StartCoroutine(DetectEdit(owner,path,existing,done));}
  IEnumerator DetectEdit(int owner,string path,LocalSong existing,Action<TempoEstimate> done){Busy=true;var audio=new LoadedLocalAudio();yield return AudioFileLoader.Load(path,Saves.DirectoryPath,audio,value=>Status=value,false);TempoEstimate estimate=null;
   if(audio.error==null&&owner==editOwner)yield return AnalyzeTempo(audio,true,()=>Volatile.Read(ref editOwner)!=owner,value=>estimate=value);

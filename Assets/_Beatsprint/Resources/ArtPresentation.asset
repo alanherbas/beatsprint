@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2543587b94e4c0459c3e0332b49523d, type: 3}
   m_Name: ArtPresentation
   m_EditorClassIdentifier: Assembly-CSharp::Beatsprint.Game.ArtPresentationSettings
-  menuBpm: 134
+  menuBpm: 104
   visualIntensity: 0.9
   reducedFlashes: 0
   previewDebounce: 0.28

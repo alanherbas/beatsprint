@@ -3,7 +3,9 @@ using UnityEngine.SceneManagement;
 namespace Beatsprint.Game {
 public sealed partial class GameFlowController {
  AudioSource shellSource;AudioClip shellClip;GameResult shellResult;
- bool shellSuspended,shellPreviewPreparing;float previewBpm,previewOffset,previewTimeBase;bool applicationFocused=true;
+ bool shellSuspended,shellPreviewPreparing,arrivalCue,arrivalEnding;float previewBpm,previewOffset,previewTimeBase;bool applicationFocused=true;
+ public void BeginArrivalCue(){StopEditPreview();StopShellAudio();arrivalEnding=false;arrivalCue=true;}
+ public void EndArrivalCue(float countdownSeconds=0){float tail=shellSource&&shellSource.clip?Mathf.Max(0,shellSource.clip.length-shellSource.time):0;if(shellSource&&shellSource.isPlaying&&tail+.1f<countdownSeconds){arrivalEnding=true;return;}arrivalCue=arrivalEnding=false;StopShellAudio();}
  double fallbackBeatEpoch;
  public double PresentationBeat {
   get {
@@ -19,15 +21,16 @@ public sealed partial class GameFlowController {
  void LateUpdate(){
   if(Saves==null)return;
   var profile=ShellAudioProfile.Current;
+  if(arrivalEnding&&(!shellSource||!shellSource.isPlaying))arrivalCue=arrivalEnding=false;
   bool game=SceneManager.GetActiveScene().name=="Beatsprint_Game";
   bool preview=shellPreviewPreparing||EditPreviewLoading||EditPreviewPlaying||editPaused;
   var result=game?LastResult:null;
-  AudioClip wanted=!applicationFocused||PreparingLevel||game&&result==null?null:result!=null?(result.victory?profile.victory:profile.defeat):profile.menu;
+  AudioClip wanted=!applicationFocused?null:arrivalCue?profile.intro:PreparingLevel||game&&result==null?null:result!=null?(result.victory?profile.victory:profile.defeat):profile.menu;
   // Stop before gameplay can schedule its track; fade only within the shell.
   if(!wanted){StopShellAudio();return;}
   if(!shellSource){var child=new GameObject("Menu and results audio");child.transform.SetParent(transform,false);shellSource=child.AddComponent<AudioSource>();shellSource.playOnAwake=false;shellSource.spatialBlend=0;shellSource.dopplerLevel=0;}
-  if(shellClip!=wanted||shellResult!=result){shellSource.Stop();shellClip=wanted;shellResult=result;shellSource.clip=wanted;shellSource.loop=result==null||(result.victory?profile.victoryLoop:profile.defeatLoop);shellSource.volume=0;shellSuspended=false;if(!preview)shellSource.Play();else shellSuspended=true;}
-  float target=preview?0:Saves.Data.options.music*(result==null?profile.menuGain:profile.resultGain);
+  if(shellClip!=wanted||shellResult!=result){shellSource.Stop();shellClip=wanted;shellResult=result;shellSource.clip=wanted;shellSource.loop=!arrivalCue&&(result==null||(result.victory?profile.victoryLoop:profile.defeatLoop));shellSource.volume=0;shellSuspended=false;if(!preview)shellSource.Play();else shellSuspended=true;}
+  float target=preview?0:Saves.Data.options.music*(arrivalCue?profile.introGain:result==null?profile.menuGain:profile.resultGain);
   // Preview owns audibility exclusively; remember the menu cursor while suspended.
   if(preview){shellSource.volume=Mathf.MoveTowards(shellSource.volume,0,Time.unscaledDeltaTime/Mathf.Max(.1f,profile.fadeSeconds));if(shellSource.volume<=.001f){if(shellSource.isPlaying)shellSource.Pause();shellSuspended=true;}}
   else {if(shellSuspended){shellSource.UnPause();if(!shellSource.isPlaying)shellSource.Play();shellSuspended=false;}shellSource.volume=Mathf.MoveTowards(shellSource.volume,target,Time.unscaledDeltaTime/Mathf.Max(.1f,profile.fadeSeconds));}

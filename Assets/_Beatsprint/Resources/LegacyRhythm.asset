@@ -16,90 +16,90 @@ MonoBehaviour:
   - level: 1
     enabled: 0
     bpm: 120
-    offsetMs: 0
+    offsetMs: 229.90001
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 2
     enabled: 0
-    bpm: 120
+    bpm: 138
     offsetMs: 0
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 3
     enabled: 0
-    bpm: 120
+    bpm: 99
     offsetMs: 0
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 4
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 106
+    offsetMs: 8.1
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 5
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 135
+    offsetMs: 282.2
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 6
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 138
+    offsetMs: 403.3
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 7
     enabled: 0
-    bpm: 120
+    bpm: 136
     offsetMs: 0
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 8
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 150
+    offsetMs: 224.3
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 9
     enabled: 0
-    bpm: 120
+    bpm: 124
     offsetMs: 0
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 10
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 160
+    offsetMs: 371.5
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 11
     enabled: 0
-    bpm: 120
+    bpm: 149
     offsetMs: 0
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 12
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 161
+    offsetMs: 52.9
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 13
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 134
+    offsetMs: 47.8
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 14
     enabled: 0
-    bpm: 120
-    offsetMs: 0
+    bpm: 145
+    offsetMs: 299.6
     diagnosticSubdivisions: 1
     manuallyVerified: 0
   - level: 15
     enabled: 0
-    bpm: 120
+    bpm: 134
     offsetMs: 0
     diagnosticSubdivisions: 1
     manuallyVerified: 0

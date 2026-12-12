@@ -181,10 +181,8 @@ TestResults/Phase082/**/*.zip
 /TestResults/FinalPolish/**/profile/
 /Backups/FinalPolish_Before/
 
-# Recovery copies, QA user profiles, captures and local-only commercial audio.
+# Recovery copies and QA user profiles. Personal audio explicitly authorized 12 Dec is tracked via LFS.
 /Backups/
 /TestResults/**/profile/
 /TestResults/**/package-profile/
 /TestResults/**/*.zip
-/Assets/_Beatsprint/Audio/Music/freak_it.wav
-/Assets/_Beatsprint/Audio/Music/freak_it.wav.meta
