@@ -1,5 +1,7 @@
 # Beatsprint — cierre integrado y catálogo Legacy
 
+Informe histórico anterior al cierre maestro del 12.12.2026. Para el estado vigente consultar [cierre maestro](CIERRE_MAESTRO_20261212.md) y [QA final](QA_CIERRE_20261212.md): Acid ahora cuesta 70 NOVAS, la órbita del personaje fue eliminada y el contenido personal se versiona por LFS en el repositorio privado. Las observaciones antiguas se conservan como historial.
+
 Continuación del polish autorizado; no es una fase nueva. El Original ya está aprobado por el autor. El GDD DOCX permanece intacto. Secciones afectadas: 4–6, 8, 10–15, 19–20 y 25–26; las decisiones posteriores del autor autorizan ahora los quince audios Legacy y las skins.
 
 ## Implementado

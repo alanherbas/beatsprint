@@ -101,3 +101,15 @@ Windows FinalQA_Run1_Content:64 PASS, errors0, exit0. Se decodifican las21 pista
 Unity batch build Windows Succeeded0errors9warnings, con carpeta portable limpia generada bajo Builds/Release_20261212 (puntero exacto en TestResults/Closure20261212/PersonalBuildPath.txt). No ZIP final hasta terminar QA7. Play Mode Editor adicional:30 PASS/0errores; ruta física seed45,45s,93/93NOVAS, llegada42.585s, margen Chase38.948m. Evidencia Editor_20261212_160320/Integration.txt; no demuestra todos los recorridos humanos.
 
 Reproducir fuente con contenido: git lfs install y git lfs pull; Unity6000.5.5f1. Build: powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Build/RunClosureBuild.ps1 -Stage Final. QA: Tools/Build/VerifyClosure.ps1. No se modifica el GDD; su SHA256 sigue53E4B4F1A2961B5E450B11DEDF6F147187713B506043FDFBB8E85EF268078C1B.
+
+## Subfase 7 — integración y QA de cierre
+
+Subfase6 publicada como 6966a6301451423b60ffc54d3b936a9c7f849bf8: Git LFS39 archivos/512MB. La autenticación se resolvió seleccionando la cuenta existente alanherbas en configuración LOCAL del repositorio; push y SHA remoto verificados, sin force push ni secretos registrados.
+
+La regresión Legacy encontró duración de cabecera distinta de PCM nativo en los dos Beatsprint Originals: Want U So Bad334.595856→335.621002s; SPOTLIGHT276.720001→278.687988s. El gameplay ya usaba la duración del clip, pero el manifiesto quedaba inconsistente. Se miden las15 pistas con el decoder Windows, se corrige metadata por identidad de contenido y el staging conserva esos resultados en reconstrucciones. No se relaja la tolerancia de la prueba. Nuevo banco Legacy:197PASS/0errores.
+
+El catálogo final estaba limitado a DemoContent de Player: Editor no encontraba Content/manifest.json. Se permite descubrimiento desde fuente SOLO en Editor y se reutiliza el selector de catálogo existente; guardados y archivos del usuario se conservan. Play Mode final32PASS/0errores verifica21pistas/15Legacy y ruta física93/93NOVAS. La restricción de audio oficial sigue vigente cuando no hay contenido asignado.
+
+Se actualiza el fixture antiguo del explorador: la lectura tutorial debe conservar una única canción en marcha y congelar plazo/frontier, no exigir que se detenga la música. Los límites de UI excluyen únicamente filas bajo RectMask2D, que son recortadas intencionalmente por ScrollRect. No se elimina la validación de textos/controles visibles. Confirmación CHECKPOINT usa texto ACTIVADO compatible con la fuente, en vez de un glifo que aparecía como cuadrado. Estado nullable de retorno se marca no serializable explícitamente, coherente con navegación solo de sesión.
+
+Build Windows final Succeeded,0errores,8warnings. Warnings del runner histórico y APIs obsoletas (incluido wrapping TMP del HUD) no son errores de compilación; quedan registrados sin refactors innecesarios. Paquete y ZIP permanecen en Builds/Release_20261212; no se borran builds anteriores. Ver [QA y checklist](QA_CIERRE_20261212.md). La aprobación manual del autor continúa pendiente, al igual que escucha fina de offsets y mezcla.

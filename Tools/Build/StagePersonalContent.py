@@ -30,12 +30,19 @@ def stage(path):
 
 def main():
     config=json.loads((ROOT/'Backups/Closure_20261212_Before/AuthorAudioInput.json').read_text(encoding='utf-8-sig'))
-    old=json.loads((ROOT/'Builds/Beatsprint_Final/DemoContent/manifest.json').read_text(encoding='utf-8-sig'))
+    current=OUT/'manifest.json'
+    old=json.loads((current if current.exists() else ROOT/'Builds/Beatsprint_Final/DemoContent/manifest.json').read_text(encoding='utf-8-sig'))
+    native={}
+    for report_path in (ROOT/'TestResults/FinalPolish/LegacyNativeDurations.json',ROOT/'TestResults/Closure20261212/LegacyNativeDurations.json'):
+        if report_path.exists():native.update({e['number']:e for e in json.loads(report_path.read_text(encoding='utf-8-sig'))['entries']})
     legacy_input=json.loads((ROOT/'Backups/FinalPolish_Before/LegacyInput.json').read_text(encoding='utf-8-sig'))
     spec=importlib.util.spec_from_file_location('legacy_phase',ROOT/'Tools/Art/package_final_legacy.py');phase=importlib.util.module_from_spec(spec);spec.loader.exec_module(phase)
     songs=[];legacy=[];report=[]
     for i,item in enumerate(config['songs']):
         song=stage(item['path']);song['id']='demo095-3' if i==0 else 'shipped-'+song['contentHash'][:20].lower()
+        known=next((s for s in old['songs'] if s.get('contentHash')==song['contentHash']),None)
+        if known:
+            for key in ('duration','sampleRate','channels'):song[key]=known[key]
         song.update(bpm=item['bpm'],offset=0,seed=121200+i,manualBpm=True,bpmSource='Manual',analysisState='Ready',recipeHash='',importedAt=0)
         for key in ('title','artist'):
             if key in item:song[key]=item[key]
@@ -51,8 +58,11 @@ def main():
         accepted=number not in (6,7,11,14) and measured['sectionAgreement']>=.9 and measured['strength']>=.06
         if accepted:entry['offset']=round(measured['proposedMs']*.001,4)
         if number in (10,12):entry['coverPath']=''
-        # Decoder duration was measured in Windows in the preceding accepted pass.
-        if abs(audio['duration']-previous['duration'])<1:entry['duration']=previous['duration']
+        # Codec/container header durations can differ by more than a second.
+        # Preserve Windows measurements by exact content identity, never tolerance.
+        calibrated=native.get(number)
+        if calibrated and calibrated['hash'].upper()==audio['contentHash']:entry['duration']=calibrated['duration']
+        elif previous['path']==audio['path']:entry['duration']=previous['duration']
         legacy.append(entry);report.append(dict(number=number,previousOffsetMs=previous['offset']*1000,offsetMs=entry['offset']*1000,proposalApplied=accepted,manualVerified=False,legacyEstimator=measured,rule='Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening.'))
         print('Legacy',number,entry['title'],'offset ms',entry['offset']*1000,flush=True)
     shell={}

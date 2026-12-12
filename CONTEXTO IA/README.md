@@ -15,6 +15,7 @@ El GDD describe el diseño deseado; los informes y el código describen el estad
 ## Organización
 
 - [Cierre maestro 12.12.2026: subfases, Git y QA](CIERRE_MAESTRO_20261212.md).
+- [QA del cierre: evidencia, límites y checklist del autor](QA_CIERRE_20261212.md).
 
 - [Cierre integrado: implementación, evidencia y checklist manual](README_CIERRE_FINAL.md).
 - [Historial del punto de reanudación](RETOMAR_CIERRE_FINAL.md).

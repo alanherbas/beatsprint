@@ -186,3 +186,7 @@ TestResults/Phase082/**/*.zip
 /TestResults/**/profile/
 /TestResults/**/package-profile/
 /TestResults/**/*.zip
+
+# Generated Python bytecode (Blender tooling)
+__pycache__/
+*.pyc

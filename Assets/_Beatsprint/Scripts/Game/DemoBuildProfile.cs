@@ -12,7 +12,7 @@ public static class DemoBuildProfile {
   }
  }
  public static bool CanOffer(GameLevel level)=>!IsClassDemo||level.mode!=GameMode.Legacy||(level.number==1||DemoPackage.HasLegacy(level.number));
- public static string LevelTitle(GameLevel level)=>level.mode==GameMode.Tutorial&&level.continuousTutorial?"Tutorial":IsClassDemo&&level.mode==GameMode.Legacy&&DemoPackage.HasLegacy(level.number)?DemoPackage.Entry(level.number).title:IsClassDemo&&level.mode==GameMode.Legacy?"Legacy "+level.number.ToString("00"):level.title;
+ public static string LevelTitle(GameLevel level)=>level.mode==GameMode.Tutorial&&level.continuousTutorial?"Tutorial":level.mode==GameMode.Legacy&&DemoPackage.HasLegacy(level.number)?DemoPackage.Entry(level.number).title:IsClassDemo&&level.mode==GameMode.Legacy?"Legacy "+level.number.ToString("00"):level.title;
 }
 public sealed class MainModeSelection {
  public MenuDestination Selected {get;private set;}=MenuDestination.Tutorial;

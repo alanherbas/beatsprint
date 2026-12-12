@@ -1,0 +1,16 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 real runtime floor presentation and palette bound
+PASS 2 floor visibly advances through intermediate palette colors while advice stays open
+PASS 3 rendered property block follows current shared palette during reading
+PASS 4 route edge colors also update behind advice
+PASS 5 gameplay body and idle pose remain frozen while colors update
+PASS 6 palette updates do not advance frontier or consume deadline
+PASS 7 same music and clock continue without restart
+PASS 8 close returns to gameplay and palette completes naturally
+PASS 9 no deferred palette jump when Entendido closes advice
+PASS 10 test performed a substantial actual color change
+PALETTE samples=143 maxFrameColorStep=0.042659 totalChange=1.090195
+PASS 11 three reopen cycles do not duplicate audio or reset music
+PASS 12 ordinary pause retains frozen musical presentation
+PASS 13 palette correction has no runtime exceptions
+PASS COMPLETE finished checks=13 errors=0

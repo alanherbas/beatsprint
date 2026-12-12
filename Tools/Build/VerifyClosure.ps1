@@ -7,7 +7,7 @@ $executable=Join-Path $root ($relative+'/Beatsprint.exe')
 if(!(Test-Path -LiteralPath $executable)){throw 'Verified candidate pointer has no executable'}
 $env:BEATSPRINT_TEST_AUDIO=Join-Path $root 'Backups/Phase082Tools/Fixtures'
 $env:BEATSPRINT_AAC_FIXTURE=Join-Path $root 'Backups/Phase093bTools/Fixtures/pulse.m4a'
-$flags=@{Content='--bs-closure-content';Critical='--bs-closure-critical';Legacy='--bs-final-legacy';Tutorial='--bs-phase11';Palette='--bs-palette-modal';Physics='--bs-phase094';CheckpointAudio='--bs-fast-audio';Presentation='--bs-phase12';Library='--bs-closure-library';Hud='--bs-closure-hud';Ui='--bs-closure-ui';Visual='--bs-closure-visual'}
+$flags=@{Content='--bs-closure-content';ContentInteraction='--bs-closure-content';Critical='--bs-closure-critical';Legacy='--bs-final-legacy';LegacyBake='--bs-final-legacy';Tutorial='--bs-phase11';Palette='--bs-palette-modal';Physics='--bs-phase094';CheckpointAudio='--bs-fast-audio';Presentation='--bs-phase12';Library='--bs-closure-library';Hud='--bs-closure-hud';Ui='--bs-closure-ui';Visual='--bs-closure-visual';Dialogs='--bs-ui-probe'}
 $failures=0
 foreach($case in $Cases){
  if(!$flags.ContainsKey($case)){throw ('Unknown QA case '+$case)}
@@ -18,7 +18,9 @@ foreach($case in $Cases){
  $testArgs=@('--bs-selftest','--bs-phase095',$flags[$case])
  if($case-eq'Physics'){$testArgs=@('--bs-selftest','--bs-phase094')}
 
+ if($case-eq'ContentInteraction'){$testArgs+='--bs-content-interaction'}
  if($case-eq'Presentation'){$testArgs+='--bs-final-polish'}
+ if($case-eq'LegacyBake'){$testArgs+='--bs-legacy-bake'}
  Write-Output ('START '+$case+' '+$relative)
  # Visible player is intentional: these are Game View/focus/input checks.
  $player=Start-Process -FilePath $executable -ArgumentList ($testArgs+@('-screen-fullscreen','0','-logFile',('"'+$out+'/Player.log"'))) -PassThru

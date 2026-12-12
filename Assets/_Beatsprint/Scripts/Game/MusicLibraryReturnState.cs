@@ -3,7 +3,7 @@ namespace Beatsprint.Game {
 // Session-only navigation. Does not alter profile schema or playlist playback order.
 public sealed class MusicLibraryReturnState {public bool playlist;public string songId,playlistId,search;public LibrarySort sort;public float songScroll,playlistScroll,tracksScroll;}
 public sealed partial class GameFlowController {
- [System.NonSerialized]public MusicLibraryReturnState MusicReturn;public bool ReturnToMusicRequested,ReturnToMainRequested;public MenuDestination? ResultsDestination;
+ [System.NonSerialized]public MusicLibraryReturnState MusicReturn;public bool ReturnToMusicRequested,ReturnToMainRequested;[System.NonSerialized]public MenuDestination? ResultsDestination;
  public void ReturnFromResults(){if(Current?.mode==GameMode.Legacy&&Current.level)SelectedLegacyIndex=Mathf.Clamp(Current.level.number-1,0,14);ReturnToMusicRequested=Current!=null&&Current.mode==GameMode.Free;ResultsDestination=Current==null||ReturnToMusicRequested?(MenuDestination?)null:Current.mode==GameMode.Legacy?MenuDestination.Legacy:Current.mode==GameMode.Tutorial?MenuDestination.Tutorial:MenuDestination.Practice;Home();}
  public void MainMenuExplicit(){ReturnToMusicRequested=false;ResultsDestination=null;ReturnToMainRequested=true;Home();}
 }

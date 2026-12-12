@@ -1,0 +1,16 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 actual gameplay active
+PASS 2 existing art systems provide mood director and bounded spot rig
+PASS 3 Night Neon darkens actual environment rather than changing only palette
+SPOT count=8 quality=3 budget=8
+PASS 4 bounded real URP spotlights active in route space
+MEASURE real spot on/off central route RGB delta=0.149508
+PASS 5 spotlights visibly illuminate rendered route surfaces
+PASS 6 night fog plus lower-world layered haze enabled
+PASS 7 moving heads sweep from actual musical beat position
+FRAME 1080p quality=Ultra mean=16.668ms p95=16.671ms CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; stationary QA, not full-course benchmark
+PASS 8 reduced motion stops sweeping fixture
+PASS 9 Low quality removes real spot cost and retains emissive fallback
+PASS 10 visual pass does not change certified recipe
+PASS 11 visual Windows pass without critical runtime errors
+PASS COMPLETE finished checks=11 errors=0

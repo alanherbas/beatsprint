@@ -16,7 +16,7 @@ public sealed class CheckpointScanPresentation:MonoBehaviour {
   label=new GameObject("Checkpoint sign").AddComponent<TextMeshPro>();label.transform.SetParent(transform,false);label.transform.localPosition=new Vector3(0,2.05f,0);label.rectTransform.sizeDelta=new Vector2(5,.6f);label.text="CHECKPOINT "+cp.index;label.font=TMP_Settings.defaultFontAsset;label.fontSize=1.5f;label.alignment=TextAlignmentOptions.Center;label.color=GameUI.Cyan;
   surfaces=GetComponentsInChildren<Renderer>();session.CheckpointActivated+=Activated;
  }
- void Activated(ParkourCheckpointSnapshot cp){if(cp.index!=checkpoint.index)return;activated=true;flash=1;label.text="CHECKPOINT ✓";}
+ void Activated(ParkourCheckpointSnapshot cp){if(cp.index!=checkpoint.index)return;activated=true;flash=1;label.text="CHECKPOINT ACTIVADO";}
  void LateUpdate(){if(!session)return;var flow=GameFlowController.Instance;bool reduced=flow&&flow.Saves.Data.options.reducedMotion;float beat=(float)((session.clock.MusicTime-session.clock.Offset)/session.clock.BeatDuration);if(sweep)sweep.localPosition=new Vector3(0,reduced?.7f:.18f+Mathf.PingPong(beat*.3f,1)*1.1f,0);if(label&&session.view)label.transform.rotation=Quaternion.LookRotation(label.transform.position-session.view.transform.position,Vector3.up);flash=Mathf.MoveTowards(flash,0,Time.unscaledDeltaTime);Color c=activated?GameUI.Lime:GameUI.Cyan;foreach(var r in surfaces){if(label&&r.gameObject==label.gameObject)continue;r.GetPropertyBlock(block);block.SetColor("_EmissionColor",c*(.7f+(reduced?0:flash)));r.SetPropertyBlock(block);}}
  void OnDestroy(){if(session)session.CheckpointActivated-=Activated;}
 }

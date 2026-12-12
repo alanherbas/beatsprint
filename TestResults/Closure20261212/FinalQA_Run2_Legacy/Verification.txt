@@ -1,0 +1,245 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+15 actual local tracks: decode/analysis/generation and terminal landing fixture; not human full-course runs. Audio listener muted.
+PASS 1 packaged catalog entry 1
+PASS 2 difficulty grows 1
+PASS 3 sequential unlock 1
+PASS 4 launch 1
+PASS 5 actual gameplay active
+PASS 6 author BPM and measured phase 1
+PASS 7 valid route with NOVAS 1
+DURATION 01 manifest=133.824000 native=133.824000 difference=0.000000
+PASS 8 decoded duration 1
+PASS 9 pause freezes track 1
+PASS 10 canonical victory 1
+PASS 11 completion saved 1
+PASS 12 results real cover policy 1
+PASS 13 rewards cannot duplicate 1
+TIMING estimatedFast=116.15 typical=126.26 mastered=121.03; types=WideStraight,RooftopTransfer,DescendingRamp,AscendingRamp,PlatformGap,PrecisionPlatformChain,WideCurveRight,WideCurveLeft
+LEGACY 01 bpm=120 offsetMs=229.9 duration=133.824 difficulty=0.20 modules=39 prepareAndFixtureSeconds=17.12 cover=True
+PASS 14 packaged catalog entry 2
+PASS 15 difficulty grows 2
+PASS 16 sequential unlock 2
+PASS 17 launch 2
+PASS 18 actual gameplay active
+PASS 19 author BPM and measured phase 2
+PASS 20 valid route with NOVAS 2
+DURATION 02 manifest=184.080000 native=184.080000 difference=0.000000
+PASS 21 decoded duration 2
+PASS 22 pause freezes track 2
+PASS 23 canonical victory 2
+PASS 24 completion saved 2
+PASS 25 results real cover policy 2
+PASS 26 rewards cannot duplicate 2
+TIMING estimatedFast=160.52 typical=173.21 mastered=165.19; types=WideStraight,SquareStaircaseRight,PlatformGap,SlideTunnel,AscendingRamp,VerticalDescent,PrecisionPlatformChain,WideCurveRight,DescendingRamp
+LEGACY 02 bpm=138 offsetMs=0.0 duration=184.080 difficulty=0.25 modules=46 prepareAndFixtureSeconds=18.24 cover=True
+PASS 27 packaged catalog entry 3
+PASS 28 difficulty grows 3
+PASS 29 sequential unlock 3
+PASS 30 launch 3
+PASS 31 actual gameplay active
+PASS 32 author BPM and measured phase 3
+PASS 33 valid route with NOVAS 3
+DURATION 03 manifest=200.645000 native=200.645000 difference=0.000000
+PASS 34 decoded duration 3
+PASS 35 pause freezes track 3
+PASS 36 canonical victory 3
+PASS 37 completion saved 3
+PASS 38 results real cover policy 3
+PASS 39 rewards cannot duplicate 3
+TIMING estimatedFast=177.57 typical=192.83 mastered=184.55; types=WideStraight,SquareStaircaseLeft,WideCurveRight,VerticalDescent,PrecisionPlatformChain,WideCurveLeft,AscendingRamp,SquareStaircaseRight,SlideTunnel,DescendingRamp,PlatformGap
+LEGACY 03 bpm=99 offsetMs=0.0 duration=200.645 difficulty=0.30 modules=51 prepareAndFixtureSeconds=13.77 cover=True
+PASS 40 packaged catalog entry 4
+PASS 41 difficulty grows 4
+PASS 42 sequential unlock 4
+PASS 43 launch 4
+PASS 44 actual gameplay active
+PASS 45 author BPM and measured phase 4
+PASS 46 valid route with NOVAS 4
+DURATION 04 manifest=163.735000 native=163.735000 difference=0.000000
+PASS 47 decoded duration 4
+PASS 48 pause freezes track 4
+PASS 49 canonical victory 4
+PASS 50 completion saved 4
+PASS 51 results real cover policy 4
+PASS 52 rewards cannot duplicate 4
+TIMING estimatedFast=144.51 typical=157.24 mastered=150.97; types=WideStraight,SquareStaircaseLeft,PlatformGap,PrecisionPlatformChain,WideCurveRight,VerticalDescent,SquareStaircaseRight,DescendingRamp,AscendingRamp,SlideTunnel,WideCurveLeft
+LEGACY 04 bpm=106 offsetMs=8.1 duration=163.735 difficulty=0.35 modules=47 prepareAndFixtureSeconds=15.45 cover=True
+PASS 53 packaged catalog entry 5
+PASS 54 difficulty grows 5
+PASS 55 sequential unlock 5
+PASS 56 launch 5
+PASS 57 actual gameplay active
+PASS 58 author BPM and measured phase 5
+PASS 59 valid route with NOVAS 5
+DURATION 05 manifest=233.482000 native=233.482000 difference=0.000000
+PASS 60 decoded duration 5
+PASS 61 pause freezes track 5
+PASS 62 canonical victory 5
+PASS 63 completion saved 5
+PASS 64 results real cover policy 5
+PASS 65 rewards cannot duplicate 5
+TIMING estimatedFast=207.48 typical=222.10 mastered=213.95; types=WideStraight,SquareStaircaseRight,PrecisionPlatformChain,SquareStaircaseLeft,AscendingRamp,VerticalDescent,LedgeClimb,SlideTunnel,MultilevelStructure,JumpPadLaunch,SplitAndRejoin,WideCurveLeft,WallRunLeft,PlatformGap,ElevatedPlatform
+LEGACY 05 bpm=135 offsetMs=282.2 duration=233.482 difficulty=0.40 modules=49 prepareAndFixtureSeconds=19.32 cover=True
+PASS 66 packaged catalog entry 6
+PASS 67 difficulty grows 6
+PASS 68 sequential unlock 6
+PASS 69 launch 6
+PASS 70 actual gameplay active
+PASS 71 author BPM and measured phase 6
+PASS 72 valid route with NOVAS 6
+DURATION 06 manifest=196.522000 native=196.522000 difference=0.000000
+PASS 73 decoded duration 6
+PASS 74 pause freezes track 6
+PASS 75 canonical victory 6
+PASS 76 completion saved 6
+PASS 77 results real cover policy 6
+PASS 78 rewards cannot duplicate 6
+TIMING estimatedFast=175.42 typical=188.01 mastered=179.96; types=WideStraight,VerticalDescent,PrecisionPlatformChain,MultilevelStructure,SplitAndRejoin,DescendingRamp,WideCurveLeft,SquareStaircaseLeft,LedgeClimb,WallRunLeft,AscendingRamp,SquareStaircaseRight,PlatformGap,WideCurveRight,SlideTunnel,ElevatedPlatform
+LEGACY 06 bpm=138 offsetMs=403.3 duration=196.522 difficulty=0.45 modules=44 prepareAndFixtureSeconds=12.81 cover=True
+PASS 79 packaged catalog entry 7
+PASS 80 difficulty grows 7
+PASS 81 sequential unlock 7
+PASS 82 launch 7
+PASS 83 actual gameplay active
+PASS 84 author BPM and measured phase 7
+PASS 85 valid route with NOVAS 7
+DURATION 07 manifest=190.577000 native=190.577000 difference=0.000000
+PASS 86 decoded duration 7
+PASS 87 pause freezes track 7
+PASS 88 canonical victory 7
+PASS 89 completion saved 7
+PASS 90 results real cover policy 7
+PASS 91 rewards cannot duplicate 7
+TIMING estimatedFast=173.70 typical=186.52 mastered=178.52; types=WideStraight,MultilevelStructure,SlideTunnel,PrecisionPlatformChain,WideCurveLeft,WideCurveRight,PlatformGap,SplitAndRejoin,SquareStaircaseLeft,AscendingRamp,VerticalDescent,LedgeClimb,ElevatedPlatform,WallRunLeft,DescendingRamp,SquareStaircaseRight
+LEGACY 07 bpm=136 offsetMs=0.0 duration=190.577 difficulty=0.50 modules=43 prepareAndFixtureSeconds=12.66 cover=True
+PASS 92 packaged catalog entry 8
+PASS 93 difficulty grows 8
+PASS 94 sequential unlock 8
+PASS 95 launch 8
+PASS 96 actual gameplay active
+PASS 97 author BPM and measured phase 8
+PASS 98 valid route with NOVAS 8
+DURATION 08 manifest=170.088000 native=170.088000 difference=0.000000
+PASS 99 decoded duration 8
+PASS 100 pause freezes track 8
+PASS 101 canonical victory 8
+PASS 102 completion saved 8
+PASS 103 results real cover policy 8
+PASS 104 rewards cannot duplicate 8
+TIMING estimatedFast=151.27 typical=161.65 mastered=155.24; types=WideStraight,SquareStaircaseRight,SquareStaircaseLeft,PlatformGap,PrecisionPlatformChain,DescendingRamp,WideCurveRight,WallRunLeft,MultilevelStructure,LedgeClimb,SlideTunnel,VerticalDescent,SplitAndRejoin,VerticalBranch,AscendingRamp,JumpPadLaunch
+LEGACY 08 bpm=150 offsetMs=224.3 duration=170.088 difficulty=0.55 modules=40 prepareAndFixtureSeconds=16.55 cover=True
+PASS 105 packaged catalog entry 9
+PASS 106 difficulty grows 9
+PASS 107 sequential unlock 9
+PASS 108 launch 9
+PASS 109 actual gameplay active
+PASS 110 author BPM and measured phase 9
+PASS 111 valid route with NOVAS 9
+DURATION 09 manifest=194.450000 native=194.450000 difference=0.000000
+PASS 112 decoded duration 9
+PASS 113 pause freezes track 9
+PASS 114 canonical victory 9
+PASS 115 completion saved 9
+PASS 116 results real cover policy 9
+PASS 117 rewards cannot duplicate 9
+TIMING estimatedFast=177.40 typical=190.63 mastered=183.92; types=WideStraight,VerticalBranch,MultilevelStructure,SplitAndRejoin,SquareStaircaseRight,AscendingRamp,WallRunLeft,SquareStaircaseLeft,WideCurveLeft,JumpPadLaunch,DescendingRamp,WideCurveRight,PlatformGap,ElevatedPlatform,SlideTunnel
+LEGACY 09 bpm=124 offsetMs=0.0 duration=194.450 difficulty=0.60 modules=52 prepareAndFixtureSeconds=13.00 cover=True
+PASS 118 packaged catalog entry 10
+PASS 119 difficulty grows 10
+PASS 120 sequential unlock 10
+PASS 121 launch 10
+PASS 122 actual gameplay active
+PASS 123 author BPM and measured phase 10
+PASS 124 valid route with NOVAS 10
+DURATION 10 manifest=335.621000 native=335.621000 difference=0.000000
+PASS 125 decoded duration 10
+PASS 126 pause freezes track 10
+PASS 127 canonical victory 10
+PASS 128 completion saved 10
+PASS 129 results real cover policy 10
+PASS 130 rewards cannot duplicate 10
+TIMING estimatedFast=307.06 typical=330.17 mastered=315.45; types=WideStraight,VerticalBranch,SteppingPlatforms,PrecisionGauntlet,WideCurveRight,MultilevelStructure,SquareStaircaseLeft,SquareStaircaseRight,ElevatedPlatform,AdvancedParkourCombination,AscendingRamp,SplitAndRejoin,JumpPadLaunch,LedgeClimb,BounceChain,PlatformGap,WideCurveLeft,ZiplineOneWay,WallRunLeft,WallRunRight,DescendingRamp,ZiplineBidirectional,SlideTunnel
+LEGACY 10 bpm=160 offsetMs=371.5 duration=335.621 difficulty=0.65 modules=78 prepareAndFixtureSeconds=25.90 cover=False
+PASS 131 packaged catalog entry 11
+PASS 132 difficulty grows 11
+PASS 133 sequential unlock 11
+PASS 134 launch 11
+PASS 135 actual gameplay active
+PASS 136 author BPM and measured phase 11
+PASS 137 valid route with NOVAS 11
+DURATION 11 manifest=198.183000 native=198.183000 difference=0.000000
+PASS 138 decoded duration 11
+PASS 139 pause freezes track 11
+PASS 140 canonical victory 11
+PASS 141 completion saved 11
+PASS 142 results real cover policy 11
+PASS 143 rewards cannot duplicate 11
+TIMING estimatedFast=185.66 typical=198.01 mastered=189.06; types=WideStraight,MultilevelStructure,SplitAndRejoin,LedgeClimb,PrecisionGauntlet,SteppingPlatforms,VerticalBranch,JumpPadLaunch,SquareStaircaseLeft,WallJump,BounceChain,AscendingRamp,WallRunRight,DescendingRamp,SlideTunnel,ZiplineOneWay,WallRunLeft,SquareStaircaseRight,AdvancedParkourCombination,WideCurveRight,WallJumpChain
+LEGACY 11 bpm=149 offsetMs=0.0 duration=198.183 difficulty=0.70 modules=42 prepareAndFixtureSeconds=12.89 cover=True
+PASS 144 packaged catalog entry 12
+PASS 145 difficulty grows 12
+PASS 146 sequential unlock 12
+PASS 147 launch 12
+PASS 148 actual gameplay active
+PASS 149 author BPM and measured phase 12
+PASS 150 valid route with NOVAS 12
+DURATION 12 manifest=278.688000 native=278.688000 difference=0.000000
+PASS 151 decoded duration 12
+PASS 152 pause freezes track 12
+PASS 153 canonical victory 12
+PASS 154 completion saved 12
+PASS 155 results real cover policy 12
+PASS 156 rewards cannot duplicate 12
+TIMING estimatedFast=258.22 typical=276.98 mastered=265.74; types=WideStraight,MultilevelStructure,WideCurveLeft,SplitAndRejoin,SquareStaircaseRight,CombinedVerticalParkour,JumpPadLaunch,BounceChain,ElevatedPlatform,PlatformGap,AdvancedParkourCombination,AscendingRamp,LedgeClimb,ZiplineBidirectional,PrecisionGauntlet,VerticalBranch,WallRunRight,SquareStaircaseLeft,SlideTunnel
+LEGACY 12 bpm=161 offsetMs=52.9 duration=278.688 difficulty=0.75 modules=59 prepareAndFixtureSeconds=23.65 cover=False
+PASS 157 packaged catalog entry 13
+PASS 158 difficulty grows 13
+PASS 159 sequential unlock 13
+PASS 160 launch 13
+PASS 161 actual gameplay active
+PASS 162 author BPM and measured phase 13
+PASS 163 valid route with NOVAS 13
+DURATION 13 manifest=205.923000 native=205.923000 difference=0.000000
+PASS 164 decoded duration 13
+PASS 165 pause freezes track 13
+PASS 166 canonical victory 13
+PASS 167 completion saved 13
+PASS 168 results real cover policy 13
+PASS 169 rewards cannot duplicate 13
+TIMING estimatedFast=190.26 typical=203.32 mastered=193.19; types=WideStraight,PrecisionGauntlet,MultilevelStructure,CombinedVerticalParkour,PlatformGap,SquareStaircaseLeft,WallRunRight,SquareStaircaseRight,AdvancedParkourCombination,AscendingRamp,WallJumpChain,WallJump,SlideTunnel,WideCurveRight,LedgeClimb,WallRunLeft,ElevatedPlatform,VerticalBranch
+LEGACY 13 bpm=134 offsetMs=47.8 duration=205.923 difficulty=0.80 modules=41 prepareAndFixtureSeconds=17.78 cover=True
+PASS 170 packaged catalog entry 14
+PASS 171 difficulty grows 14
+PASS 172 sequential unlock 14
+PASS 173 launch 14
+PASS 174 actual gameplay active
+PASS 175 author BPM and measured phase 14
+PASS 176 valid route with NOVAS 14
+DURATION 14 manifest=201.931000 native=201.931000 difference=0.000000
+PASS 177 decoded duration 14
+PASS 178 pause freezes track 14
+PASS 179 canonical victory 14
+PASS 180 completion saved 14
+PASS 181 results real cover policy 14
+PASS 182 rewards cannot duplicate 14
+TIMING estimatedFast=185.73 typical=200.00 mastered=192.56; types=WideStraight,SquareStaircaseRight,WideCurveLeft,WideCurveRight,SplitAndRejoin,VerticalBranch,AdvancedParkourCombination,MultilevelStructure,WallRunRight,WallJump,CombinedVerticalParkour,DescendingRamp,PrecisionGauntlet,SquareStaircaseLeft,AscendingRamp,ElevatedPlatform,PlatformGap,SlideTunnel,BounceChain,SteppingPlatforms
+LEGACY 14 bpm=145 offsetMs=299.6 duration=201.931 difficulty=0.85 modules=49 prepareAndFixtureSeconds=13.18 cover=True
+PASS 183 packaged catalog entry 15
+PASS 184 difficulty grows 15
+PASS 185 sequential unlock 15
+PASS 186 launch 15
+PASS 187 actual gameplay active
+PASS 188 author BPM and measured phase 15
+PASS 189 valid route with NOVAS 15
+DURATION 15 manifest=185.172000 native=185.172000 difference=0.000000
+PASS 190 decoded duration 15
+PASS 191 pause freezes track 15
+PASS 192 canonical victory 15
+PASS 193 completion saved 15
+PASS 194 results real cover policy 15
+PASS 195 rewards cannot duplicate 15
+TIMING estimatedFast=169.84 typical=183.33 mastered=174.76; types=WideStraight,SquareStaircaseRight,CombinedVerticalParkour,VerticalDescent,ElevatedPlatform,WideCurveRight,AdvancedParkourCombination,DescendingRamp,AscendingRamp,SplitAndRejoin,ZiplineBidirectional,SquareStaircaseLeft,PrecisionPlatformChain,LedgeClimb,VerticalBranch,WideCurveLeft,ZiplineOneWay,SteppingPlatforms
+LEGACY 15 bpm=134 offsetMs=0.0 duration=185.172 difficulty=0.90 modules=43 prepareAndFixtureSeconds=13.61 cover=True
+PASS 196 all progression survives save reload
+PASS 197 catalog regression no runtime errors
+PASS COMPLETE finished checks=197 errors=0

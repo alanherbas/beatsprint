@@ -1,0 +1,242 @@
+[
+  {
+    "number": 1,
+    "previousOffsetMs": 0,
+    "offsetMs": 229.9,
+    "proposalApplied": true,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 229.9,
+      "strength": 0.1058,
+      "sectionAgreement": 0.9907,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 2,
+    "previousOffsetMs": 0,
+    "offsetMs": 0,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 226.9,
+      "strength": 0.1411,
+      "sectionAgreement": 0.8119,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 3,
+    "previousOffsetMs": 0,
+    "offsetMs": 0,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 36.7,
+      "strength": 0.0523,
+      "sectionAgreement": 0.5979,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 4,
+    "previousOffsetMs": 8.1,
+    "offsetMs": 8.1,
+    "proposalApplied": true,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0.0081,
+      "proposedMs": 8.1,
+      "strength": 0.1599,
+      "sectionAgreement": 0.96,
+      "applied": true,
+      "note": "Fixed-BPM onset phase; human listening pending"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 5,
+    "previousOffsetMs": 0,
+    "offsetMs": 282.2,
+    "proposalApplied": true,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 282.2,
+      "strength": 0.1159,
+      "sectionAgreement": 0.9097,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 6,
+    "previousOffsetMs": 403.3,
+    "offsetMs": 403.3,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0.4033,
+      "proposedMs": 403.3,
+      "strength": 0.1242,
+      "sectionAgreement": 0.8677,
+      "applied": true,
+      "note": "Fixed-BPM onset phase; human listening pending"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 7,
+    "previousOffsetMs": 0,
+    "offsetMs": 0,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 194.3,
+      "strength": 0.0205,
+      "sectionAgreement": 0.1883,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 8,
+    "previousOffsetMs": 0,
+    "offsetMs": 224.3,
+    "proposalApplied": true,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 224.3,
+      "strength": 0.0837,
+      "sectionAgreement": 0.963,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 9,
+    "previousOffsetMs": 0,
+    "offsetMs": 0,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 57.4,
+      "strength": 0.0525,
+      "sectionAgreement": 0.5615,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 10,
+    "previousOffsetMs": 371.5,
+    "offsetMs": 371.5,
+    "proposalApplied": true,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0.3715,
+      "proposedMs": 371.5,
+      "strength": 0.2014,
+      "sectionAgreement": 0.9959,
+      "applied": true,
+      "note": "Fixed-BPM onset phase; human listening pending"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 11,
+    "previousOffsetMs": 0,
+    "offsetMs": 0,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 21.1,
+      "strength": 0.0091,
+      "sectionAgreement": 0.4145,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 12,
+    "previousOffsetMs": 52.900000000000006,
+    "offsetMs": 52.900000000000006,
+    "proposalApplied": true,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0.0529,
+      "proposedMs": 52.9,
+      "strength": 0.2327,
+      "sectionAgreement": 0.9579,
+      "applied": true,
+      "note": "Fixed-BPM onset phase; human listening pending"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 13,
+    "previousOffsetMs": 47.800000000000004,
+    "offsetMs": 47.800000000000004,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0.0478,
+      "proposedMs": 47.8,
+      "strength": 0.1426,
+      "sectionAgreement": 0.8907,
+      "applied": true,
+      "note": "Fixed-BPM onset phase; human listening pending"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 14,
+    "previousOffsetMs": 299.59999999999997,
+    "offsetMs": 299.59999999999997,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0.2996,
+      "proposedMs": 299.6,
+      "strength": 0.121,
+      "sectionAgreement": 0.9362,
+      "applied": true,
+      "note": "Fixed-BPM onset phase; human listening pending"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  },
+  {
+    "number": 15,
+    "previousOffsetMs": 0,
+    "offsetMs": 0,
+    "proposalApplied": false,
+    "manualVerified": false,
+    "legacyEstimator": {
+      "offset": 0,
+      "proposedMs": 300.7,
+      "strength": 0.0868,
+      "sectionAgreement": 0.7574,
+      "applied": false,
+      "note": "Uncertain phase: keep zero, human listening required"
+    },
+    "rule": "Preserve accepted Ninajirachi; elsewhere agreement >= .90 and phase strength >= .06. Proposal requires listening."
+  }
+]

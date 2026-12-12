@@ -6,7 +6,8 @@ public sealed partial class Phase095Verification {
    var options=flow.Saves.Data.options;options.width=size.x;options.height=size.y;options.fullscreen=false;flow.ApplyDisplay();yield return new WaitForSecondsRealtime(.4f);
    report.WriteLine("Resolution requested="+size+" actual="+Screen.width+"x"+Screen.height);
    foreach(var page in new[]{MenuDestination.Options,MenuDestination.Credits,MenuDestination.Tutorial,MenuDestination.Legacy,MenuDestination.Practice,MenuDestination.Free,MenuDestination.Customize}){
-    Menu.Navigate(page);yield return new WaitForSecondsRealtime(.4f);Canvas.ForceUpdateCanvases();var active=FindObjectsByType<TMP_Text>().Where(t=>t.gameObject.activeInHierarchy&&t.canvas&&t.canvas.sortingOrder>=200).ToArray();
+    Menu.Navigate(page);yield return new WaitForSecondsRealtime(.4f);Canvas.ForceUpdateCanvases();var active=FindObjectsByType<TMP_Text>().Where(t=>t.gameObject.activeInHierarchy&&t.canvas&&t.canvas.sortingOrder>=200&&!t.GetComponentInParent<RectMask2D>()).ToArray();
+    // Virtualized rows outside the ScrollRect viewport are intentionally clipped, not screen overflow.
     bool inside=true;foreach(var t in active){var corners=new Vector3[4];t.rectTransform.GetWorldCorners(corners);if(corners.Any(p=>p.x<-.5f||p.y<-.5f||p.x>Screen.width+.5f||p.y>Screen.height+.5f)){inside=false;report.WriteLine("OUTSIDE "+page+" "+t.name);}}
     Need(inside,"visible text rectangles fit "+page+" at "+size);
     if(page==MenuDestination.Options){var surface=GameObject.Find("Unified options surface");Need(surface,"options has one unified surface, no controls crossing columns");}

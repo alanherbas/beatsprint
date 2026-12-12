@@ -1,0 +1,109 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 actual native window 1920x1080
+PASS 2 active button bounds inside viewport
+PASS 3 native dialog launched Audio
+PASS 4 actual Windows dialog canceled safely Audio
+PASS 5 Unity UI continued updating during dialog
+PASS 6 dialog preserves client resolution
+PASS 7 dialog cancel preserves library and scroll
+Audio: before=1920x1080/Windowed; returned=1920x1080/Windowed; restored=1920x1080/Windowed; owner=True; dpi=144
+PASS 8 active button bounds inside viewport
+PASS 9 native dialog launched Folder
+PASS 10 actual Windows dialog canceled safely Folder
+PASS 11 Unity UI continued updating during dialog
+PASS 12 dialog preserves client resolution
+PASS 13 dialog cancel preserves library and scroll
+Folder: before=1920x1080/Windowed; returned=1920x1080/Windowed; restored=1920x1080/Windowed; owner=True; dpi=144
+PASS 14 active button bounds inside viewport
+PASS 15 native dialog launched OpenZip
+PASS 16 actual Windows dialog canceled safely OpenZip
+PASS 17 Unity UI continued updating during dialog
+PASS 18 dialog preserves client resolution
+PASS 19 dialog cancel preserves library and scroll
+OpenZip: before=1920x1080/Windowed; returned=1920x1080/Windowed; restored=1920x1080/Windowed; owner=True; dpi=144
+PASS 20 active button bounds inside viewport
+PASS 21 Options Back preserves library 1920
+PASS 22 actual native window 1600x900
+PASS 23 active button bounds inside viewport
+PASS 24 native dialog launched Audio
+PASS 25 actual Windows dialog canceled safely Audio
+PASS 26 Unity UI continued updating during dialog
+PASS 27 dialog preserves client resolution
+PASS 28 dialog cancel preserves library and scroll
+Audio: before=1600x900/Windowed; returned=1600x900/Windowed; restored=1600x900/Windowed; owner=True; dpi=144
+PASS 29 active button bounds inside viewport
+PASS 30 native dialog launched Folder
+PASS 31 actual Windows dialog canceled safely Folder
+PASS 32 Unity UI continued updating during dialog
+PASS 33 dialog preserves client resolution
+PASS 34 dialog cancel preserves library and scroll
+Folder: before=1600x900/Windowed; returned=1600x900/Windowed; restored=1600x900/Windowed; owner=True; dpi=144
+PASS 35 active button bounds inside viewport
+PASS 36 native dialog launched OpenZip
+PASS 37 actual Windows dialog canceled safely OpenZip
+PASS 38 Unity UI continued updating during dialog
+PASS 39 dialog preserves client resolution
+PASS 40 dialog cancel preserves library and scroll
+OpenZip: before=1600x900/Windowed; returned=1600x900/Windowed; restored=1600x900/Windowed; owner=True; dpi=144
+PASS 41 active button bounds inside viewport
+PASS 42 Options Back preserves library 1600
+PASS 43 actual native window 1366x768
+PASS 44 active button bounds inside viewport
+PASS 45 native dialog launched Audio
+PASS 46 actual Windows dialog canceled safely Audio
+PASS 47 Unity UI continued updating during dialog
+PASS 48 dialog preserves client resolution
+PASS 49 dialog cancel preserves library and scroll
+Audio: before=1366x768/Windowed; returned=1366x768/Windowed; restored=1366x768/Windowed; owner=True; dpi=144
+PASS 50 active button bounds inside viewport
+PASS 51 native dialog launched Folder
+PASS 52 actual Windows dialog canceled safely Folder
+PASS 53 Unity UI continued updating during dialog
+PASS 54 dialog preserves client resolution
+PASS 55 dialog cancel preserves library and scroll
+Folder: before=1366x768/Windowed; returned=1366x768/Windowed; restored=1366x768/Windowed; owner=True; dpi=144
+PASS 56 active button bounds inside viewport
+PASS 57 native dialog launched OpenZip
+PASS 58 actual Windows dialog canceled safely OpenZip
+PASS 59 Unity UI continued updating during dialog
+PASS 60 dialog preserves client resolution
+PASS 61 dialog cancel preserves library and scroll
+OpenZip: before=1366x768/Windowed; returned=1366x768/Windowed; restored=1366x768/Windowed; owner=True; dpi=144
+PASS 62 active button bounds inside viewport
+PASS 63 Options Back preserves library 1366
+PASS 64 actual native window 1280x720
+PASS 65 active button bounds inside viewport
+PASS 66 native dialog launched Audio
+PASS 67 actual Windows dialog canceled safely Audio
+PASS 68 Unity UI continued updating during dialog
+PASS 69 dialog preserves client resolution
+PASS 70 dialog cancel preserves library and scroll
+Audio: before=1280x720/Windowed; returned=1280x720/Windowed; restored=1280x720/Windowed; owner=True; dpi=144
+PASS 71 active button bounds inside viewport
+PASS 72 native dialog launched Folder
+PASS 73 actual Windows dialog canceled safely Folder
+PASS 74 Unity UI continued updating during dialog
+PASS 75 dialog preserves client resolution
+PASS 76 dialog cancel preserves library and scroll
+Folder: before=1280x720/Windowed; returned=1280x720/Windowed; restored=1280x720/Windowed; owner=True; dpi=144
+PASS 77 active button bounds inside viewport
+PASS 78 native dialog launched OpenZip
+PASS 79 actual Windows dialog canceled safely OpenZip
+PASS 80 Unity UI continued updating during dialog
+PASS 81 dialog preserves client resolution
+PASS 82 dialog cancel preserves library and scroll
+OpenZip: before=1280x720/Windowed; returned=1280x720/Windowed; restored=1280x720/Windowed; owner=True; dpi=144
+PASS 83 active button bounds inside viewport
+PASS 84 Options Back preserves library 1280
+PASS 85 owned dialog preserves configured borderless fullscreen
+PASS 86 active button bounds inside viewport
+Audio: before=2560x1600/FullScreenWindow; returned=2560x1600/FullScreenWindow; restored=2560x1600/FullScreenWindow; owner=True; dpi=144
+PASS 87 tutorial gameplay has no unusable repeat button
+PASS 88 repeat explanation belongs to usable pause with cursor
+PASS 89 pause repeat opens real tutorial explanation
+READING songDelta=0.269333 deadlineDelta=0.000000 frontierDelta=0.000000 state=Playing
+PASS 90 same song continues while repeated explanation freezes deadline and frontier
+PASS 91 closing repeat returns to pause
+PASS 92 resume removes pause button from gameplay
+PASS 93 dialog/tutorial smoke without exceptions
+PASS COMPLETE finished checks=93 errors=0

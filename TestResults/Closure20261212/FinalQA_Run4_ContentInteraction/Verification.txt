@@ -1,0 +1,26 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 clean personal package seeds exactly 21 author-selected songs
+PASS 2 new factory selection replaces only the shipped catalogue, not user saves
+PASS 3 Acid costs author-confirmed 70 and is most expensive
+PASS 4 factory seed portable to a separate clean profile
+PASS 5 reseed preserves edits and manual BPM
+PASS 6 deleted factory song stays deleted after reseed
+PASS 7 old unambiguously free Acid repaired; paid history retained 0
+PASS 8 old unambiguously free Acid repaired; paid history retained 70
+PASS 9 native library metadata saved atomically
+PASS 10 four actual presentation files ready with menu104BPM
+PASS 11 M4A atom reader finds actual embedded 4x4 cover
+INTERACTION actual application focus=True
+PASS 12 selection preview performs no BPM analysis or level generation
+PASS 13 preview suspends real menu without stacking
+RETURN focus=True Menu and results audio:True:213.391:1.215986; Song edit preview:False:0:0
+PASS 14 actual menu resumes after preview
+PASS 15 glitch plays once during real intro before musical transport
+PASS 16 actual gameplay active
+PASS 17 presentation audio stopped before level song starts
+PASS 18 victory uses supplied one-shot after gameplay transport stops
+PASS 19 result rank and artwork never intersect
+PASS 20 victory cue does not restart or loop
+PASS 21 defeat uses supplied one-shot after timeout
+PASS 22 actual personal content integration without runtime exceptions
+PASS COMPLETE finished checks=22 errors=0

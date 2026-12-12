@@ -17,7 +17,7 @@ public sealed partial class Phase095Verification {
   Need(FindObjectsByType<MetroModeGlyph>().Any(g=>g.name=="NOVAS icon"&&g.mode==1),"NOVAS counter has four-point star icon");
   s.SetPaused(false);while(!s.ControlsAllowed)yield return null;yield return null;yield return Capture095("Compact_Music_HUD");
   var checkpoint=FindObjectsByType<ParkourCheckpoint>().OrderBy(c=>c.index).First();Activate(s,checkpoint);yield return null;
-  Need(checkpoint.GetComponentsInChildren<TMP_Text>().Any(t=>t.text.Contains("✓")),"real checkpoint activation confirms scanner visually");
+  Need(checkpoint.GetComponentsInChildren<TMP_Text>().Any(t=>t.text=="CHECKPOINT ACTIVADO"),"real checkpoint activation confirms scanner visually");
   s.view.Snap(checkpoint.safeSpawn.eulerAngles.y);s.view.enabled=false;s.view.transform.position=checkpoint.safeSpawn.position+checkpoint.safeSpawn.rotation*new Vector3(2,2.6f,-5);s.view.transform.LookAt(checkpoint.safeSpawn.position+Vector3.up*.8f);yield return null;yield return Capture095("Checkpoint_Scanner");s.view.enabled=true;yield return Home();Need(errors==0,"HUD and history integration has no critical errors");
  }
 }

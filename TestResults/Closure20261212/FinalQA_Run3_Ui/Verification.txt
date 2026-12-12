@@ -1,0 +1,102 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+Resolution requested=(1280, 720) actual=1280x720
+PASS 1 visible text rectangles fit Options at (1280, 720)
+PASS 2 options has one unified surface, no controls crossing columns
+PASS 3 keyboard focus restored for Options
+PASS 4 visible text rectangles fit Credits at (1280, 720)
+PASS 5 keyboard focus restored for Credits
+PASS 6 visible text rectangles fit Tutorial at (1280, 720)
+PASS 7 keyboard focus restored for Tutorial
+PASS 8 visible text rectangles fit Legacy at (1280, 720)
+PASS 9 keyboard focus restored for Legacy
+PASS 10 visible text rectangles fit Practice at (1280, 720)
+PASS 11 keyboard focus restored for Practice
+PASS 12 visible text rectangles fit Free at (1280, 720)
+PASS 13 keyboard focus restored for Free
+PASS 14 visible text rectangles fit Customize at (1280, 720)
+PASS 15 keyboard focus restored for Customize
+Resolution requested=(1366, 768) actual=1366x768
+PASS 16 visible text rectangles fit Options at (1366, 768)
+PASS 17 options has one unified surface, no controls crossing columns
+PASS 18 keyboard focus restored for Options
+PASS 19 visible text rectangles fit Credits at (1366, 768)
+PASS 20 keyboard focus restored for Credits
+PASS 21 visible text rectangles fit Tutorial at (1366, 768)
+PASS 22 keyboard focus restored for Tutorial
+PASS 23 visible text rectangles fit Legacy at (1366, 768)
+PASS 24 keyboard focus restored for Legacy
+PASS 25 visible text rectangles fit Practice at (1366, 768)
+PASS 26 keyboard focus restored for Practice
+PASS 27 visible text rectangles fit Free at (1366, 768)
+PASS 28 keyboard focus restored for Free
+PASS 29 visible text rectangles fit Customize at (1366, 768)
+PASS 30 keyboard focus restored for Customize
+Resolution requested=(1600, 900) actual=1600x900
+PASS 31 visible text rectangles fit Options at (1600, 900)
+PASS 32 options has one unified surface, no controls crossing columns
+PASS 33 keyboard focus restored for Options
+PASS 34 visible text rectangles fit Credits at (1600, 900)
+PASS 35 keyboard focus restored for Credits
+PASS 36 visible text rectangles fit Tutorial at (1600, 900)
+PASS 37 keyboard focus restored for Tutorial
+PASS 38 visible text rectangles fit Legacy at (1600, 900)
+PASS 39 keyboard focus restored for Legacy
+PASS 40 visible text rectangles fit Practice at (1600, 900)
+PASS 41 keyboard focus restored for Practice
+PASS 42 visible text rectangles fit Free at (1600, 900)
+PASS 43 keyboard focus restored for Free
+PASS 44 visible text rectangles fit Customize at (1600, 900)
+PASS 45 keyboard focus restored for Customize
+Resolution requested=(1920, 1080) actual=1920x1080
+PASS 46 visible text rectangles fit Options at (1920, 1080)
+PASS 47 options has one unified surface, no controls crossing columns
+PASS 48 keyboard focus restored for Options
+PASS 49 visible text rectangles fit Credits at (1920, 1080)
+PASS 50 keyboard focus restored for Credits
+PASS 51 visible text rectangles fit Tutorial at (1920, 1080)
+PASS 52 keyboard focus restored for Tutorial
+PASS 53 visible text rectangles fit Legacy at (1920, 1080)
+PASS 54 keyboard focus restored for Legacy
+PASS 55 visible text rectangles fit Practice at (1920, 1080)
+PASS 56 keyboard focus restored for Practice
+PASS 57 visible text rectangles fit Free at (1920, 1080)
+PASS 58 keyboard focus restored for Free
+PASS 59 visible text rectangles fit Customize at (1920, 1080)
+PASS 60 keyboard focus restored for Customize
+Resolution requested=(2560, 1440) actual=2560x1440
+PASS 61 visible text rectangles fit Options at (2560, 1440)
+PASS 62 options has one unified surface, no controls crossing columns
+PASS 63 keyboard focus restored for Options
+PASS 64 visible text rectangles fit Credits at (2560, 1440)
+PASS 65 keyboard focus restored for Credits
+PASS 66 visible text rectangles fit Tutorial at (2560, 1440)
+PASS 67 keyboard focus restored for Tutorial
+PASS 68 visible text rectangles fit Legacy at (2560, 1440)
+PASS 69 keyboard focus restored for Legacy
+PASS 70 visible text rectangles fit Practice at (2560, 1440)
+PASS 71 keyboard focus restored for Practice
+PASS 72 visible text rectangles fit Free at (2560, 1440)
+PASS 73 keyboard focus restored for Free
+PASS 74 visible text rectangles fit Customize at (2560, 1440)
+PASS 75 keyboard focus restored for Customize
+Resolution requested=(1600, 1000) actual=1600x1000
+PASS 76 visible text rectangles fit Options at (1600, 1000)
+PASS 77 options has one unified surface, no controls crossing columns
+PASS 78 keyboard focus restored for Options
+PASS 79 visible text rectangles fit Credits at (1600, 1000)
+PASS 80 keyboard focus restored for Credits
+PASS 81 visible text rectangles fit Tutorial at (1600, 1000)
+PASS 82 keyboard focus restored for Tutorial
+PASS 83 visible text rectangles fit Legacy at (1600, 1000)
+PASS 84 keyboard focus restored for Legacy
+PASS 85 visible text rectangles fit Practice at (1600, 1000)
+PASS 86 keyboard focus restored for Practice
+PASS 87 visible text rectangles fit Free at (1600, 1000)
+PASS 88 keyboard focus restored for Free
+PASS 89 visible text rectangles fit Customize at (1600, 1000)
+PASS 90 keyboard focus restored for Customize
+PASS 91 actual gameplay active
+PASS 92 actual initial reveal lasts 2–3 seconds before countdown
+PASS 93 intro and countdown did not consume useful song time
+PASS 94 responsive UI test without runtime errors
+PASS COMPLETE finished checks=94 errors=0

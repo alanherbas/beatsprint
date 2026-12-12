@@ -1,0 +1,17 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 history records canonical Mastered and credits only new NOVAS
+PASS 2 same result token cannot duplicate rewards or attempt history
+PASS 3 last defeat remains separate from best victory and Mastered
+PASS 4 additive schema3 history roundtrips without losing previous records
+PASS 5 actual gameplay active
+PASS 6 generated checkpoints use transverse scanner presentation
+PASS 7 scanner stays within existing activation width and adds no collider
+PASS 8 scanner stays within existing activation width and adds no collider
+PASS 9 scanner stays within existing activation width and adds no collider
+PASS 10 compact player displays actual destination artist
+PASS 11 NOVAS counter has four-point star icon
+PASS 12 actual checkpoint activation 1
+PASS 13 checkpoint captures authoritative BPM offset
+PASS 14 real checkpoint activation confirms scanner visually
+PASS 15 HUD and history integration has no critical errors
+PASS COMPLETE finished checks=15 errors=0

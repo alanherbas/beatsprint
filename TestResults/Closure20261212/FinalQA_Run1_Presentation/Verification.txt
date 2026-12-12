@@ -1,0 +1,90 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+Phase12: actual Windows presentation/animation/transport probes; listener muted, aesthetic approval remains manual.
+PASS 1 main menu uses one real 3D Original portrait
+PASS 2 30-bone deformable rig available from Resources in Windows
+PASS 3 visual asset adds no collider
+PASS 4 selection survives resolution 1920x1080
+PASS 5 menu controls remain inside actual viewport 1920x1080
+PASS 6 selection survives resolution 1600x900
+PASS 7 menu controls remain inside actual viewport 1600x900
+PASS 8 selection survives resolution 1366x768
+PASS 9 menu controls remain inside actual viewport 1366x768
+PASS 10 selection survives resolution 1280x720
+PASS 11 menu controls remain inside actual viewport 1280x720
+PASS 12 selection survives resolution 1920x1200
+PASS 13 menu controls remain inside actual viewport 1920x1200
+PASS 14 selection survives resolution 2560x1080
+PASS 15 menu controls remain inside actual viewport 2560x1080
+PASS 16 Original remains free; no new skin ownership created
+PASS 17 sample seeks to actual middle and fades in
+PASS 18 stopping preview preserves shared track asset
+PASS 19 selection does not generate a level or change recipe
+PASS 20 Tap/selection ownership cleanup 0
+PASS 21 Tap/selection ownership cleanup 1
+PASS 22 Tap/selection ownership cleanup 2
+PASS 23 repeated previews use a single AudioSource
+PASS 24 cancelling level preparation releases its context and audio
+PASS 25 hero reveal consumes no song or run time
+PASS 26 actual gameplay active
+PASS 27 intro hands off to initial countdown and first attempt
+PASS 28 gameplay uses actual Generic Animator without root motion
+PASS 29 placeholder hidden without deleting historical scene content
+PASS 30 Original materials resolve to URP Lit
+PASS 31 facial blink is a real imported blendshape
+GAIT_SAMPLE Walk thighRange=47.57 shinRange=53.24 degrees; complete exported cycle
+PASS 32 exported Walk moves both thigh and articulated knee across complete cycle
+PASS 33 dedicated elbow articulation clip imported in Windows
+ELBOW_SAMPLE range=95.000 sharedHingeAxisDot=1.000000
+PASS 34 exported elbow flexes through a shared aligned hinge without lateral twist
+ELBOW_DIRECTION min=18.629 max=100.752 degrees relative to reference flexion
+PASS 35 both exported locomotion arms bend in the same forward sense as reference elbow exercise
+PASS 36 multiple musical motif families instantiated in real generated route
+PASS 37 musical decoration is entirely noncolliding
+PASS 38 sculpted platform dressing exists without modifying gameplay collisions
+PASS 39 nine CC0 Kenney prefabs import without collision components
+PASS 40 new energy and UI shaders supported in Windows player
+PASS 41 physical sprint remains functional with new rig and decor
+PASS 42 ordinary pause freezes the authoritative music transport
+PASS 43 presentation does not mutate deterministic recipe
+FRAME_SAMPLE quality=0 resolution=1920x1080 n=120 meanMs=16.666 p95Ms=16.751; short idle fixture, not full-course benchmark
+FRAME_SAMPLE quality=2 resolution=1920x1080 n=120 meanMs=16.667 p95Ms=16.760; short idle fixture, not full-course benchmark
+PASS 44 new results UI receives real victory event (finish fixture, not full-course playthrough)
+PASS 45 restart does not replay hero reveal
+PASS 46 return to menu leaves no hidden gameplay preview
+PASS 47 new presentation has no runtime exceptions
+Final polish: actual skin purchases/equip on isolated QA save; real crouch/slide input and baked mesh contact.
+PASS 48 functional control Aero
+PASS 49 portrait remains available for Aero
+PASS 50 real shared-rig skin preview Aero
+PASS 51 functional control Bubblegum
+PASS 52 portrait remains available for Bubblegum
+PASS 53 real shared-rig skin preview Bubblegum
+PASS 54 functional control Acid
+PASS 55 portrait remains available for Acid
+PASS 56 real shared-rig skin preview Acid
+PASS 57 author-priced Acid denies insufficient balance
+PASS 58 functional control Comprar · 70 NOVAS
+PASS 59 functional control Confirmar
+PASS 60 author-priced Acid debits exactly once and equips
+PASS 61 equipped cosmetic survives JSON reload
+PASS 62 functional control Bubblegum
+PASS 63 functional control Comprar · 30 NOVAS
+PASS 64 purchase awaits explicit confirmation
+PASS 65 functional control Confirmar
+PASS 66 existing Bubblegum price charged once and cosmetic equipped
+PASS 67 actual gameplay active
+PASS 68 actual intro lasts 2 to 3 seconds before gameplay
+PASS 69 standing control enters distinct crouch
+CONTACT Crouch min=0.0041 max=0.9224 capsule=0.9500 scale=(100.00, 100.00, 92.00) bake=Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.00, 0.01) renderer=Center: (0.00, 0.42, -0.02), Extents: (0.44, 1.03, 0.41)
+PASS 70 Crouch visual feet stay on physical floor
+PASS 71 Crouch articulated silhouette fits crouched clearance
+PASS 72 actual sprint input enters slide
+CONTACT Slide min=0.0013 max=0.9655 capsule=0.9500 scale=(100.00, 100.00, 92.00) bake=Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.01, 0.01) renderer=Center: (0.00, 0.38, 4.79), Extents: (0.44, 1.03, 0.42)
+PASS 73 Slide visual feet stay on physical floor
+PASS 74 Slide articulated silhouette fits crouched clearance
+PASS 75 actual gameplay active
+PASS 76 equipped cosmetic used in real gameplay bubblegum
+PASS 77 actual gameplay active
+PASS 78 equipped cosmetic used in real gameplay acid
+PASS 79 final polish has no runtime exceptions
+PASS COMPLETE finished checks=79 errors=0

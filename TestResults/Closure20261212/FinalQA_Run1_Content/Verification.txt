@@ -1,0 +1,89 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 clean personal package seeds exactly 21 author-selected songs
+PASS 2 new factory selection replaces only the shipped catalogue, not user saves
+PASS 3 Acid costs author-confirmed 70 and is most expensive
+PASS 4 factory seed portable to a separate clean profile
+PASS 5 reseed preserves edits and manual BPM
+PASS 6 deleted factory song stays deleted after reseed
+PASS 7 old unambiguously free Acid repaired; paid history retained 0
+PASS 8 old unambiguously free Acid repaired; paid history retained 70
+PASS 9 native decode BEAT UP CHANEL$
+AUDIO BEAT UP CHANEL$ format=.mp3 duration=199.758400 declared=199.758400 decodeMs=4739.029 cache=False
+PASS 10 packaged artwork present BEAT UP CHANEL$
+PASS 11 native decode 4x4
+AUDIO 4x4 format=.m4a duration=211.835600 declared=211.835600 decodeMs=366.744 cache=False
+PASS 12 packaged artwork present 4x4
+PASS 13 native decode CRANK
+AUDIO CRANK format=.mp3 duration=176.352600 declared=176.352600 decodeMs=4251.574 cache=False
+PASS 14 packaged artwork present CRANK
+PASS 15 native decode Round & Round
+AUDIO Round & Round format=.mp3 duration=230.321600 declared=230.321600 decodeMs=5570.702 cache=False
+PASS 16 packaged artwork present Round & Round
+PASS 17 native decode hurt my feelings
+AUDIO hurt my feelings format=.mp3 duration=122.880000 declared=122.880000 decodeMs=2969.073 cache=False
+PASS 18 packaged artwork present hurt my feelings
+PASS 19 native decode Super Graphic Ultra Modern Girl
+AUDIO Super Graphic Ultra Modern Girl format=.mp3 duration=184.752000 declared=184.752000 decodeMs=4831.763 cache=False
+PASS 20 packaged artwork present Super Graphic Ultra Modern Girl
+PASS 21 native decode Naked In Manhattan
+AUDIO Naked In Manhattan format=.mp3 duration=212.016000 declared=212.016000 decodeMs=5543.008 cache=False
+PASS 22 packaged artwork present Naked In Manhattan
+PASS 23 native decode HOT TO GO!
+AUDIO HOT TO GO! format=.mp3 duration=185.688000 declared=185.688000 decodeMs=4864.525 cache=False
+PASS 24 packaged artwork present HOT TO GO!
+PASS 25 native decode Sports car
+AUDIO Sports car format=.mp3 duration=165.792000 declared=165.792000 decodeMs=4332.277 cache=False
+PASS 26 packaged artwork present Sports car
+PASS 27 native decode Femmebot (feat. Dorian Electra and Mykki Blanco)
+AUDIO Femmebot (feat. Dorian Electra and Mykki Blanco) format=.mp3 duration=219.036700 declared=219.036700 decodeMs=5194.568 cache=False
+PASS 28 packaged artwork present Femmebot (feat. Dorian Electra and Mykki Blanco)
+PASS 29 native decode Need to Know
+AUDIO Need to Know format=.mp3 duration=212.689000 declared=212.689000 decodeMs=5007.407 cache=False
+PASS 30 packaged artwork present Need to Know
+PASS 31 native decode Roll With Me
+AUDIO Roll With Me format=.m4a duration=201.804600 declared=201.804600 decodeMs=367.349 cache=False
+PASS 32 packaged artwork present Roll With Me
+PASS 33 native decode Battery Death
+AUDIO Battery Death format=.flac duration=198.183300 declared=198.183300 decodeMs=366.492 cache=False
+PASS 34 packaged artwork present Battery Death
+PASS 35 native decode Delete
+AUDIO Delete format=.flac duration=231.365600 declared=231.365600 decodeMs=399.254 cache=False
+PASS 36 packaged artwork present Delete
+PASS 37 native decode Fuck My Computer
+AUDIO Fuck My Computer format=.flac duration=190.577900 declared=190.577900 decodeMs=340.506 cache=False
+PASS 38 packaged artwork present Fuck My Computer
+PASS 39 native decode pink diamond
+AUDIO pink diamond format=.mp3 duration=124.008000 declared=124.008000 decodeMs=3231.175 cache=False
+PASS 40 packaged artwork present pink diamond
+PASS 41 native decode Need for Speed
+AUDIO Need for Speed format=.flac duration=195.154000 declared=195.154000 decodeMs=515.408 cache=False
+PASS 42 packaged artwork present Need for Speed
+PASS 43 native decode Used to Know Me
+AUDIO Used to Know Me format=.mp3 duration=146.338000 declared=146.338000 decodeMs=3460.205 cache=False
+PASS 44 packaged artwork present Used to Know Me
+PASS 45 native decode Club classics
+AUDIO Club classics format=.mp3 duration=153.552000 declared=153.552000 decodeMs=3960.076 cache=False
+PASS 46 packaged artwork present Club classics
+PASS 47 native decode Aquamarine
+AUDIO Aquamarine format=.mp3 duration=163.560000 declared=163.560000 decodeMs=4278.102 cache=False
+PASS 48 packaged artwork present Aquamarine
+PASS 49 native decode High Fashion
+AUDIO High Fashion format=.mp3 duration=199.080000 declared=199.080000 decodeMs=5208.307 cache=False
+PASS 50 packaged artwork present High Fashion
+PASS 51 native library metadata saved atomically
+PASS 52 four actual presentation files ready with menu104BPM
+PASS 53 M4A atom reader finds actual embedded 4x4 cover
+INTERACTION actual application focus=True
+PASS 54 selection preview performs no BPM analysis or level generation
+PASS 55 preview suspends real menu without stacking
+RETURN focus=True Menu and results audio:True:213.391:66.34664; Song edit preview:False:0:0
+PASS 56 actual menu resumes after preview
+PASS 57 glitch plays once during real intro before musical transport
+PASS 58 actual gameplay active
+PASS 59 presentation audio stopped before level song starts
+PASS 60 victory uses supplied one-shot after gameplay transport stops
+PASS 61 result rank and artwork never intersect
+PASS 62 victory cue does not restart or loop
+PASS 63 defeat uses supplied one-shot after timeout
+PASS 64 actual personal content integration without runtime exceptions
+PASS COMPLETE finished checks=64 errors=0

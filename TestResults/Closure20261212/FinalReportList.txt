@@ -1,0 +1,16 @@
+﻿FinalQA_Run1_Content/Verification.txt
+FinalQA_Run3_Critical/Verification.txt
+FinalQA_Run1_Tutorial/Verification.txt
+FinalQA_Run1_Palette/Verification.txt
+FinalQA_Run1_Physics/Integration.txt
+FinalQA_Run1_CheckpointAudio/Verification.txt
+FinalQA_Run1_Presentation/Verification.txt
+FinalQA_Run1_Library/Verification.txt
+FinalQA_Run2_Legacy/Verification.txt
+FinalQA_Run4_Hud/Verification.txt
+FinalQA_Run3_Ui/Verification.txt
+FinalQA_Run4_Dialogs/Verification.txt
+FinalQA_Run4_ContentInteraction/Verification.txt
+FinalQA_Run3_Visual/Verification.txt
+Editor_20261212_162535/Integration.txt
+NormalLaunch/Verification.txt
