@@ -12,7 +12,8 @@ public static class PremiumUi {
   Rule(p,75,155,1760,new Color(.1f,.35f,.9f,.45f));
   if(state=="Free"||state=="Playlists"){Card(p,"Library glass",45,225,670,725,new Color(.80f,.94f,1,.84f));Card(p,"Player glass",765,195,1070,755,new Color(.94f,.98f,1,.85f));}
   else if(state=="Legacy"){Card(p,"Record detail",1120,185,720,745,new Color(.9f,.97f,1,.85f));}
-  else if(state=="Options"||state=="Credits"){Card(p,"Control surface L",110,295,800,470,new Color(.85f,.95f,1,.87f));Card(p,"Control surface R",1005,295,800,470,new Color(.9f,.94f,1,.85f));}
+  else if(state=="Options"){Card(p,"Unified options surface",110,295,1690,470,new Color(.85f,.95f,1,.87f));}
+  else if(state=="Credits"){Card(p,"Credits authors",110,225,800,685,new Color(.85f,.95f,1,.87f));Card(p,"Credits resources",1005,225,800,685,new Color(.9f,.94f,1,.85f));}
   else if(state=="Practice"){Card(p,"Practice controls",100,275,800,520,new Color(.88f,.97f,1,.86f));Card(p,"Practice hero",985,245,810,555,new Color(.7f,.88f,1,.67f));}
   else if(state=="Tutorial"){for(int i=0;i<3;i++)Card(p,"Tutorial chapter "+i,80+i*590,300,550,435,new Color(.87f,.96f,1,.88f));}
   else Card(p,"Content glass",90,225,1730,700,new Color(.85f,.95f,1,.65f));

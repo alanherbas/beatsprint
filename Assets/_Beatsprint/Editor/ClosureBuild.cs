@@ -1,6 +1,7 @@
 using System;using System.IO;using System.Linq;using UnityEditor;using UnityEditor.Build.Reporting;
 namespace Beatsprint.Editor {
 public static class ClosureBuild {
+ public static void Ui(){Critical();}
  public static void Hud(){Critical();}
  public static void Audio(){
   if(!UnityEngine.Resources.Load<Beatsprint.Game.ShellAudioProfile>("ShellAudio"))AssetDatabase.CreateAsset(UnityEngine.ScriptableObject.CreateInstance<Beatsprint.Game.ShellAudioProfile>(),"Assets/_Beatsprint/Resources/ShellAudio.asset");
