@@ -6,6 +6,8 @@ public sealed class ParkourRhythmFeelSettings : ScriptableObject {
  [Header("Optional rhythm feedback — seconds, full beats only")]
  [Range(.01f,.1f)] public float perfectWindow=.05f;
  [Range(.05f,.2f)] public float goodWindow=.12f;
+ [Tooltip("Small timing allowance; GOOD remains wider. Does not change music tempo.")][Range(1,1.2f)] public float perfectWindowScale=1.12f;
+ public float EffectivePerfectWindow=>Mathf.Min(perfectWindow*perfectWindowScale,goodWindow*.9f);
  [Range(1,1.5f)] public float perfectMultiplier=1.25f,goodMultiplier=1.12f;
  public bool enableStyleScore,showActionLabel;
  [Header("Action effects — visual only")]

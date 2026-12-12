@@ -31,7 +31,7 @@ public sealed class RhythmActionEvaluator : MonoBehaviour {
  // Bounce/WallRun are integration seams only: no new movement ability is introduced.
  public void Record(ParkourRhythmAction action,float magnitude=1) {
   if(!clock||!clock.IsPlaying || (motor && motor.session && !motor.session.ControlsAllowed)) return;lastAction=action;songSeconds=clock.MusicTime;
-  Last=EvaluateAt(action,songSeconds,clock.Bpm,clock.Offset,settings?settings.perfectWindow:.05,settings?settings.goodWindow:.12,magnitude);errorToBeat=Last.error;
+  Last=EvaluateAt(action,songSeconds,clock.Bpm,clock.Offset,settings?settings.EffectivePerfectWindow:.05,settings?settings.goodWindow:.12,magnitude);errorToBeat=Last.error;
   precision=Mathf.Clamp01(1-(float)(System.Math.Abs(errorToBeat)/(clock.BeatDuration*.5)));Samples++;
   if(settings && settings.enableStyleScore)StyleScore+=PointsFor(Last.grade);
   Evaluated?.Invoke(Last);
