@@ -1,5 +1,5 @@
-﻿PASS 1 ordinary executable ran 15 seconds without QA mode
-PASS 2 native window closed normally with exit 0
+PASS 1 ordinary executable ran 15 seconds without QA mode
+PASS 2 native window closed normally
 PASS 3 Player log has no critical exception or shader error
 NOTE: BEATSPRINT_TEST_SAVE override is Editor-only; ordinary launch used the existing additive-seeded application profile. The attempted isolated-save assertion was invalid and is not claimed. Fresh 21-song seeding is covered separately by FinalQA_Run1_Content.
 PASS COMPLETE normal startup checks=3 errors=0

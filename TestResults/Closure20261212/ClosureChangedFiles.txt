@@ -161,6 +161,7 @@ A	Content/Audio/F57CF62921E0B97EB7E4.mp3
 A	Content/Audio/FCEE2D700F7174FB3FD9.mp3
 A	Content/manifest.json
 M	ProjectSettings/QualitySettings.asset
+A	Tools/Build/FinalizeClosure.ps1
 A	Tools/Build/RunClosureBuild.ps1
 A	Tools/Build/StagePersonalContent.py
 A	Tools/Build/VerifyClosure.ps1
