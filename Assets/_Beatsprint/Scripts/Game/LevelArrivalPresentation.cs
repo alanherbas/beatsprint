@@ -7,8 +7,8 @@ public sealed class LevelArrivalPresentation:MonoBehaviour {
   if(!flow||duration<=0)yield break;duration=Mathf.Clamp(duration,2,3);bool reduced=flow.Saves.Data.options.reducedMotion;
   var view=session.view;if(!view||!view.lens)yield break;var camera=view.transform;view.Snap(session.spawn.eulerAngles.y);Vector3 finalPosition=camera.position;Quaternion finalRotation=camera.rotation;view.enabled=false;
   var canvas=GameUI.Canvas("Song arrival",235);var panel=GameUI.Panel(canvas.transform,"Song title",new Color(.015f,.04f,.12f,.12f));panel.raycastTarget=false;
-  PremiumUi.Card(panel.transform,"Song arrival glass",65,700,1740,220,new Color(.025f,.13f,.38f,.8f));string title=flow.Current.mode==GameMode.Tutorial?"Tutorial":session.song?session.song.Title:"Beatsprint";
-  GameUI.Text(panel.transform,title,100,720,1600,115,58,Color.white);GameUI.Text(panel.transform,session.song?session.song.Artist:"",105,835,1500,60,28,GameUI.Cyan);GameUI.Text(panel.transform,"Espacio · Empezar",105,945,700,50,24,Color.white);
+  PremiumUi.Card(panel.transform,"Song arrival glass",65,700,1740,220,new Color(.025f,.13f,.38f,.8f));var destination=flow.Current.destination;string title=destination?.Title??(session.song?session.song.Title:"Beatsprint");
+  GameUI.Text(panel.transform,title,100,720,1600,115,58,Color.white);GameUI.Text(panel.transform,destination?.Artist??(session.song?session.song.Artist:""),105,835,1500,60,28,GameUI.Cyan);GameUI.Text(panel.transform,"Espacio · Empezar",105,945,700,50,24,Color.white);
   var group=panel.gameObject.AddComponent<CanvasGroup>();group.blocksRaycasts=false;
   float began=Time.realtimeSinceStartup;try{for(float time=0;time<duration;time+=Time.unscaledDeltaTime){if(session.State==ParkourRunState.Leaving)yield break;float p=Mathf.SmoothStep(0,1,time/duration);Vector3 target=session.motor.transform.position+Vector3.up*1.1f;Vector3 offset=Quaternion.Euler(0,Mathf.Lerp(145,205,p),0)*Vector3.back*3.8f+Vector3.up*.5f;
     // Respect generated architecture instead of sending the hero camera through it.

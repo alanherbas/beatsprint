@@ -16,6 +16,7 @@ public sealed partial class Phase095Verification:MonoBehaviour {
  IEnumerator Ready(){yield return Idle();float end=Time.realtimeSinceStartup+45;while((!Session||!Session.ControlsAllowed)&&Time.realtimeSinceStartup<end)yield return null;Need(Session&&Session.ControlsAllowed,"actual gameplay active");Session.captureMouse=false;}
  IEnumerator Home(){flow.MainMenuExplicit();while(!Menu||Session)yield return null;yield return null;}
  IEnumerator Work(){yield return null;yield return null;flow=GameFlowController.Instance;flow.Saves.Data.options.fullscreen=false;flow.Saves.Data.options.width=1920;flow.Saves.Data.options.height=1080;flow.ApplyDisplay();Menu.ShowMain();original=flow.content.catalog.generator;report.WriteLine($"Unity={Application.unityVersion} CPU={SystemInfo.processorType} GPU={SystemInfo.graphicsDeviceName}; muted automated audio, no human audibility assertion");
+  if(Environment.GetCommandLineArgs().Contains("--bs-closure-critical")){yield return ClosureCriticalCases();yield break;}
   if(Environment.GetCommandLineArgs().Contains("--bs-final-legacy")){yield return FinalLegacyCases();yield break;}
   if(Environment.GetCommandLineArgs().Contains("--bs-phase12")){yield return Phase12Cases();yield break;}
   if(Environment.GetCommandLineArgs().Contains("--bs-palette-modal")){yield return Phase11PaletteCases();yield break;}

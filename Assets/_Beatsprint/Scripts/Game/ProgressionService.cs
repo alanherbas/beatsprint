@@ -9,7 +9,7 @@ public sealed class ProgressionService {
   r.completed=true;r.mastered|=result.mastered;r.bestStyle=Math.Max(r.bestStyle,result.style);r.bestNovas=Math.Max(r.bestNovas,result.novas);if(r.bestSeconds<=0||result.seconds<r.bestSeconds)r.bestSeconds=result.seconds;if(!string.IsNullOrEmpty(result.rank)&&(string.IsNullOrEmpty(r.bestRank)||RankOrder(result.rank)>RankOrder(r.bestRank)))r.bestRank=result.rank;
   if(result.mode==GameMode.Legacy||result.mode==GameMode.Tutorial){int reward=Math.Max(0,result.novas-r.creditedNovas);save.Data.earned+=reward;r.creditedNovas=Math.Max(r.creditedNovas,result.novas);result.reward=reward;}
  }save.Save();}
- public bool Purchase(string id,int price){if(save.ReadOnly)return false;if(save.Data.owned.Contains(id))return true;if(price<0||save.Data.Wallet<price)return false;save.Data.spent+=price;save.Data.owned.Add(id);if(save.Save())return true;save.Data.spent-=price;save.Data.owned.Remove(id);return false;}
+ public bool Purchase(string id,int price){if(save.ReadOnly)return false;if(save.Data.owned.Contains(id))return true;if(price<0||id=="acid"&&price==0||save.Data.Wallet<price)return false;save.Data.spent+=price;save.Data.owned.Add(id);if(save.Save())return true;save.Data.spent-=price;save.Data.owned.Remove(id);return false;}
  static int RankOrder(string rank)=>rank=="S"?4:rank=="A"?3:rank=="B"?2:rank=="C"?1:0;
  public bool Equip(string id){if(save.ReadOnly||!save.Data.owned.Contains(id))return false;string previous=save.Data.equipped;save.Data.equipped=id;if(save.Save())return true;save.Data.equipped=previous;return false;}
 }
