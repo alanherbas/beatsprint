@@ -14,6 +14,8 @@ El GDD describe el diseño deseado; los informes y el código describen el estad
 
 ## Organización
 
+- [Pulido final 13.12.2026: etapas, QA y calibración pendiente](PULIDO_20261213.md).
+
 - [Cierre maestro 12.12.2026: subfases, Git y QA](CIERRE_MAESTRO_20261212.md).
 - [QA del cierre: evidencia, límites y checklist del autor](QA_CIERRE_20261212.md).
 
