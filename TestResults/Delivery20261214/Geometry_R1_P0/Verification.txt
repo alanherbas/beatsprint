@@ -1,0 +1,31 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 actual gameplay active
+PASS 2 runtime route recovery guard bound
+PASS 3 physical pad footprint launches at (0.00, 0.00, 0.00)
+PASS 4 pad does not duplicate its impulse in cooldown
+PASS 5 physical pad footprint launches at (0.88, 0.00, 0.00)
+PASS 6 pad does not duplicate its impulse in cooldown
+PASS 7 physical pad footprint launches at (-0.88, 0.00, 0.00)
+PASS 8 pad does not duplicate its impulse in cooldown
+PASS 9 physical pad footprint launches at (0.00, 0.00, 0.88)
+PASS 10 pad does not duplicate its impulse in cooldown
+PASS 11 physical pad footprint launches at (0.00, 0.00, -0.88)
+PASS 12 pad does not duplicate its impulse in cooldown
+PASS 13 physical pad footprint launches at (0.65, 0.00, 0.65)
+PASS 14 pad does not duplicate its impulse in cooldown
+PASS 15 swept CharacterController crossing catches pad between frames
+PASS 16 distant feet do not activate pad
+PASS 17 late-bound pad visual retains real scale
+PASS 18 legitimate twenty-metre descent has recoverable floor
+PASS 19 unrecoverable lateral void is rejected
+PASS 20 floor already far above feet is not a false landing
+BOARD feet=(1.80, 0.03, 0.00) entry=(0.00, 0.05, 0.00) grounded=True occupy=True
+PASS 21 safe grounded approach can board before late edge jump
+PASS 22 one-way cable does not offer return endpoint
+PASS 23 return direction remains explicit
+FATAL seconds=0.8491192 feet=2.248482 globalY=-12.8
+PASS 24 route recovery detects void before global death plane
+PASS 25 recovery guard preserves legitimate descending route
+PASS 26 contact and recovery fixes do not mutate deterministic recipe
+PASS 27 P0 integration has no runtime exceptions
+PASS COMPLETE finished checks=27 errors=0

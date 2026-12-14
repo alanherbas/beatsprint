@@ -4,6 +4,7 @@ namespace Beatsprint.Game {
 public sealed class ArtPresentationSettings:ScriptableObject {
  [Header("Menu and accessibility")][Range(40,200)]public float menuBpm=134;
  [Range(0,1)]public float visualIntensity=.75f;public bool reducedFlashes;
+ [Range(.1f,.45f)]public float ziplineEdgeOffset=.3f;
  [Header("Previews")][Range(.1f,1)]public float previewDebounce=.28f;
  [Range(.1f,1)]public float previewFade=.3f;[Range(.1f,.8f)]public float previewStartFraction=.42f;
  [Range(5,20)]public float previewSeconds=18;
