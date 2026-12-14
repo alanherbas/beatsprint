@@ -6,7 +6,7 @@ namespace Beatsprint.Game {
 [Serializable] public sealed class PackagedAudioCue {public string path;public float bpm,offset;}
 [Serializable] public sealed class PackagedShellAudio {public PackagedAudioCue menu,victory,defeat,intro;}
 [Serializable] public sealed class PackagedSongArtwork {public string songId,contentHash,path;}
-[Serializable] public sealed class DemoPackageManifest { public int version=1; public string packageId="class-095"; public LocalSong[] songs; public string legacyPath; public float legacyBpm=134;public PackagedLegacyEntry[] legacyLevels;public PackagedSongArtwork[] songArtwork;public PackagedShellAudio shellAudio; }
+[Serializable] public sealed class DemoPackageManifest { public int calibrationRevision; public int version=1; public string packageId="class-095"; public LocalSong[] songs; public string legacyPath; public float legacyBpm=134;public PackagedLegacyEntry[] legacyLevels;public PackagedSongArtwork[] songArtwork;public PackagedShellAudio shellAudio; }
 // External distribution data only. No private music or developer paths in assets.
 public static partial class DemoPackage {
  public static string Root=>Path.GetFullPath(Path.Combine(Application.dataPath,".."));
@@ -24,7 +24,7 @@ public static partial class DemoPackage {
  public static void Seed(SaveService saves){if(!Available||saves.ReadOnly)return;string marker=Path.Combine(saves.DirectoryPath,"demo095-seeded");string before=JsonUtility.ToJson(saves.Data);bool first=!File.Exists(marker),changed=false;var seen=saves.Data.shippedSongIds;
   if(!first&&seen.Count==0){seen.AddRange(new[]{"demo095-1","demo095-2","demo095-3"});changed=true;}
   foreach(var entry in Manifest.songs){var old=saves.Data.library.Find(s=>s.id==entry.id||!string.IsNullOrEmpty(s.contentHash)&&s.contentHash==entry.contentHash);string path=Resolve(entry.path);
-   if(old!=null){if(!File.Exists(old.path)){old.path=path;changed=true;}}else if(!seen.Contains(entry.id)){var song=JsonUtility.FromJson<LocalSong>(JsonUtility.ToJson(entry));song.path=path;song.manualBpm=true;song.bpmSource="Manual";song.analysisState="Ready";saves.Data.library.Add(song);changed=true;}
+   if(old!=null){if((old.id==entry.id||old.id.StartsWith("demo095-")||!File.Exists(old.path))&&old.path!=path){old.path=path;changed=true;}if(old.shippedCalibration<Manifest.calibrationRevision){old.bpm=entry.bpm;old.offset=entry.offset;old.manualBpm=true;old.bpmSource="Author";old.shippedCalibration=Manifest.calibrationRevision;changed=true;}}else if(!seen.Contains(entry.id)){var song=JsonUtility.FromJson<LocalSong>(JsonUtility.ToJson(entry));song.path=path;song.manualBpm=true;song.bpmSource="Manual";song.analysisState="Ready";song.shippedCalibration=Manifest.calibrationRevision;saves.Data.library.Add(song);changed=true;}
    if(!seen.Contains(entry.id)){seen.Add(entry.id);changed=true;}
   }
   if(changed&&!saves.Save()){JsonUtility.FromJsonOverwrite(before,saves.Data);return;}if(first){try{Directory.CreateDirectory(saves.DirectoryPath);File.WriteAllText(marker,"1");}catch(IOException e){Debug.LogWarning("Factory seed marker: "+e.GetType().Name);}}

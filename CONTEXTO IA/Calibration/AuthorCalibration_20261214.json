@@ -1,0 +1,285 @@
+{
+    "version": 1,
+    "songs": [
+        {
+            "id": "legacy:1:F57CF62921E0B97EB7E4",
+            "bpm": 120.0,
+            "offsetMs": 285.0,
+            "originalBpm": 120.0,
+            "originalOffsetMs": 229.90000915527345,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:2:156DAE568D69BCE288FC",
+            "bpm": 138.0,
+            "offsetMs": 305.0,
+            "originalBpm": 138.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:3:BA2CFA60BF9B908BB88D",
+            "bpm": 99.0,
+            "offsetMs": 70.0,
+            "originalBpm": 99.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:4:8CE3644C976F9884F54D",
+            "bpm": 106.0,
+            "offsetMs": 100.0,
+            "originalBpm": 106.0,
+            "originalOffsetMs": 8.100000381469727,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:5:9E836CFD1B89AA8EF295",
+            "bpm": 135.0,
+            "offsetMs": 400.0,
+            "originalBpm": 135.0,
+            "originalOffsetMs": 282.20001220703127,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:6:D80C0C6F304D283F6713",
+            "bpm": 138.0,
+            "offsetMs": 0.0,
+            "originalBpm": 138.0,
+            "originalOffsetMs": 403.29998779296877,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:7:A07C24C33D2D4BCACF03",
+            "bpm": 136.0,
+            "offsetMs": 0.0,
+            "originalBpm": 136.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:8:CFD4CF35AA50FA045595",
+            "bpm": 150.0,
+            "offsetMs": 225.0,
+            "originalBpm": 150.0,
+            "originalOffsetMs": 224.3000030517578,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:9:0132A7BC81816808DADE",
+            "bpm": 124.0,
+            "offsetMs": 500.0,
+            "originalBpm": 124.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:10:7DCA2A4063924FBC9E46",
+            "bpm": 160.0,
+            "offsetMs": 475.0,
+            "originalBpm": 160.0,
+            "originalOffsetMs": 371.5,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:11:A6D691B082D8969C25BB",
+            "bpm": 149.0,
+            "offsetMs": -10.0,
+            "originalBpm": 149.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:12:9942946DDD64C3326BB0",
+            "bpm": 161.0,
+            "offsetMs": 0.0,
+            "originalBpm": 161.0,
+            "originalOffsetMs": 52.900001525878909,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:13:E642085E8DD53B0266CA",
+            "bpm": 134.0,
+            "offsetMs": 75.0,
+            "originalBpm": 134.0,
+            "originalOffsetMs": 47.79999923706055,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:14:A40F5418250D54802767",
+            "bpm": 145.0,
+            "offsetMs": 0.0,
+            "originalBpm": 145.0,
+            "originalOffsetMs": 299.6000061035156,
+            "multiplier": 1.0
+        },
+        {
+            "id": "legacy:15:6B5C6E0AEF3562410241",
+            "bpm": 134.0,
+            "offsetMs": 245.0,
+            "originalBpm": 134.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:demo095-3:AE2A3E4510204AA231D3339FC21ED1B837D862C933C1A7AD2B9FCC709B187904",
+            "bpm": 134.0,
+            "offsetMs": 500.0,
+            "originalBpm": 134.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-38c8bcc44e93f6c8cb58:38C8BCC44E93F6C8CB583D7960F7B0C14773D1727D37949BC9E27515D2461DF4",
+            "bpm": 148.0,
+            "offsetMs": 500.0,
+            "originalBpm": 148.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-3dd0f567cd042e2711b5:3DD0F567CD042E2711B54CF9D09905ED0BB9A63E2EFDDCE88B97468F06EDD0D6",
+            "bpm": 140.0,
+            "offsetMs": 400.0,
+            "originalBpm": 140.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-785879b7abf091806a5a:785879B7ABF091806A5A06B94938229DAE2659C435233A86939FDEB062CD8EB2",
+            "bpm": 137.0,
+            "offsetMs": 200.0,
+            "originalBpm": 138.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-b1f5b96cadd0efef2ac6:B1F5B96CADD0EFEF2AC6037291D5063CC8B34FA5423444D7F414B256CE71AD01",
+            "bpm": 98.0,
+            "offsetMs": 50.0,
+            "originalBpm": 98.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-98653b420da3c4ce8c42:98653B420DA3C4CE8C4261C683E288C2E92C3EF2734EB09087CF293DF2E5CA7B",
+            "bpm": 126.0,
+            "offsetMs": 250.0,
+            "originalBpm": 126.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-04d4e8dadc4c444786e4:04D4E8DADC4C444786E41B1E65797610BD322C22C15A1D09435DCAF502F1AD76",
+            "bpm": 118.0,
+            "offsetMs": 250.0,
+            "originalBpm": 118.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-b02e021796afce2cefd1:B02E021796AFCE2CEFD1BC471CDFDFA3FA83AE8CE93251AE07F8B2A409A5D642",
+            "bpm": 140.0,
+            "offsetMs": 375.0,
+            "originalBpm": 140.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-b4f1c40354ee6d75fd21:B4F1C40354EE6D75FD21376E770CDD7805850EA781CFF6D981876905EDA7EB42",
+            "bpm": 107.0,
+            "offsetMs": 320.0,
+            "originalBpm": 107.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-3e568e8b7c5b232bb442:3E568E8B7C5B232BB442E6A5F0B1439FBBCD53518E6F480D0838A4013451CBD3",
+            "bpm": 130.0,
+            "offsetMs": 175.0,
+            "originalBpm": 130.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-70c48a30dfd946cae9e4:70C48A30DFD946CAE9E42178C47C6988CCFFDA61F6ED8B0869626BBD61F2FBD1",
+            "bpm": 130.0,
+            "offsetMs": 125.0,
+            "originalBpm": 130.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-b46b4501d8ea42eeb52e:B46B4501D8EA42EEB52E6E1388B0A3D6174B8AC6C4605C7330EB1FB73E65893F",
+            "bpm": 138.0,
+            "offsetMs": 25.0,
+            "originalBpm": 138.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-a6d691b082d8969c25bb:A6D691B082D8969C25BB9D7926FE667D87CE16C0FDB35AD2093B694814B521FF",
+            "bpm": 149.0,
+            "offsetMs": -10.0,
+            "originalBpm": 149.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-74bc7e47559ca8c961af:74BC7E47559CA8C961AF39CC138FB161162E2EAEFC075436939772AD86A3408B",
+            "bpm": 138.0,
+            "offsetMs": 0.0,
+            "originalBpm": 138.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-0432df13483efe578c06:0432DF13483EFE578C0647357D513F2F2D491EAF1C13D84067913A97126E8C54",
+            "bpm": 141.0,
+            "offsetMs": 250.0,
+            "originalBpm": 141.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-75d854d7c9df41791238:75D854D7C9DF41791238F0D0E583D8DD9561601656EDE3A80FC5F46770F4F538",
+            "bpm": 121.0,
+            "offsetMs": 300.0,
+            "originalBpm": 121.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-d9e3addacf1b5e5bfa6d:D9E3ADDACF1B5E5BFA6D7D912B5016B6D3536D167188665D5306B2CF0816C8C6",
+            "bpm": 118.0,
+            "offsetMs": 100.0,
+            "originalBpm": 118.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-fcee2d700f7174fb3fd9:FCEE2D700F7174FB3FD9972B7A5CEEB04A7F6D0DB2D81E4CAE30B48C634A359F",
+            "bpm": 145.0,
+            "offsetMs": 300.0,
+            "originalBpm": 145.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-9727e38d3562f2466d11:9727E38D3562F2466D11964D582CF5673CFCCB488434A066FB96CECF146C239C",
+            "bpm": 112.0,
+            "offsetMs": 300.0,
+            "originalBpm": 112.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        },
+        {
+            "id": "song:shipped-d5f4ae691c4ca631c2fb:D5F4AE691C4CA631C2FBABB4F5BA11676C22F79E64A9CA4D0AB4151FAFA3F20B",
+            "bpm": 91.0,
+            "offsetMs": 300.0,
+            "originalBpm": 91.0,
+            "originalOffsetMs": 0.0,
+            "multiplier": 1.0
+        }
+    ]
+}

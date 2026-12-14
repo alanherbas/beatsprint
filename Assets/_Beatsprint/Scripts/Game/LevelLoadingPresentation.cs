@@ -19,7 +19,7 @@ public sealed partial class GameFlowController {
  public bool PreparingLevel {get;private set;}public bool CanCancelPreparation {get;private set;}
  bool preparationCancelled;
  public void CancelPreparation(){if(CanCancelPreparation){preparationCancelled=true;Status="Cancelando…";}}
- bool AbandonPreparation(){if(!preparationCancelled)return false;ReleaseAudio();Current=null;Busy=PreparingLevel=CanCancelPreparation=false;Status="Preparación cancelada";return true;}
+ bool AbandonPreparation(){if(!preparationCancelled)return false;StopEditPreview();ReleaseAudio();Current=null;Busy=PreparingLevel=CanCancelPreparation=false;Status="Preparación cancelada";return true;}
  public void CompleteLevelPresentation(){PreparingLevel=CanCancelPreparation=false;}
 }
 }

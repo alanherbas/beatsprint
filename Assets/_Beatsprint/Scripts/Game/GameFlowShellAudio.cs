@@ -20,7 +20,7 @@ public sealed partial class GameFlowController {
  void SetPreviewRhythm(float bpm,float offset,float timeBase){previewBpm=bpm;previewOffset=offset;previewTimeBase=timeBase;}
  void StopShellAudio(){if(shellSource)shellSource.Stop();shellClip=null;shellResult=null;shellSuspended=false;}
  void LateUpdate(){
-  if(Saves==null)return;
+  if(Saves==null)return;if(PreparingLevel&&editSource&&editSource.isPlaying)editSource.volume=Mathf.MoveTowards(editSource.volume,Saves.Data.options.music*.45f,Time.unscaledDeltaTime*2);
   var profile=ShellAudioProfile.Current;
   if(arrivalEnding&&(!shellSource||!shellSource.isPlaying))arrivalCue=arrivalEnding=false;
   bool game=SceneManager.GetActiveScene().name=="Beatsprint_Game";
