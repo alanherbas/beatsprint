@@ -6,7 +6,7 @@ namespace Beatsprint.Parkour.Generation {
 public sealed class ParkourGraphWorld : MonoBehaviour {
  public ParkourGraphRoute graph;public ParkourSession session;
  public string RecipeHash=>graph&&graph.Ready?graph.Data.fingerprint:"";
- void Awake(){try{ValidateBakedWorld();ParkourLegacySlideSupports.Apply(gameObject,graph.Data);}catch(Exception){if(session){session.enabled=false;if(session.motor){session.motor.Lock(ParkourMotionState.Dead);session.motor.enabled=false;}if(session.chase)session.chase.enabled=false;if(session.clock)session.clock.Stop(BeatClock.MusicState.Waiting);}enabled=false;throw;}}
+ void Awake(){try{ValidateBakedWorld();ParkourLegacySlideSupports.Apply(gameObject,graph.Data);if(!session.GetComponent<FatalFallGuard>())session.gameObject.AddComponent<FatalFallGuard>().Bind(session,graph.Data);}catch(Exception){if(session){session.enabled=false;if(session.motor){session.motor.Lock(ParkourMotionState.Dead);session.motor.enabled=false;}if(session.chase)session.chase.enabled=false;if(session.clock)session.clock.Stop(BeatClock.MusicState.Waiting);}enabled=false;throw;}}
  void ValidateBakedWorld(){
   if(!graph||!graph.Ready||!session)throw new InvalidOperationException("Missing procedural parkour bindings.");
   var recipe=graph.Data;

@@ -1,5 +1,5 @@
 Shader "Beatsprint/ChaseOutline" {
- Properties { _BaseColor("Color",Color)=(1,.06,.35,.6) _ZTest("Depth Test",Float)=8 }
+ Properties { _BaseColor("Color",Color)=(1,.06,.35,.6) _ZTest("Depth Test",Float)=4 }
  SubShader {
   Tags {"RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent+20"}
   Pass {

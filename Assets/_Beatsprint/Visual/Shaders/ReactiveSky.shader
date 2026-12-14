@@ -4,6 +4,7 @@ Shader "Beatsprint/ReactiveSky" {
   Pass {
    Blend SrcAlpha OneMinusSrcAlpha
    ZWrite Off
+   ZTest LEqual
    Cull Off
    HLSLPROGRAM
    #pragma vertex vert

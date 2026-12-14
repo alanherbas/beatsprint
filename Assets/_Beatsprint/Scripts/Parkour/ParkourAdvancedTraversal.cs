@@ -5,7 +5,7 @@ namespace Beatsprint.Parkour {
 public sealed class ParkourAdvancedTraversal : MonoBehaviour {
  public ParkourMotor motor;public AdvancedParkourSettings settings;
  public bool IsWallRunning=>wall;public bool IsZiplining=>zip;
- public string ZiplinePrompt {get {if(zip)return zip.allowEarlyRelease?"Espacio · Soltar":"";if(!offer||!settings||ActiveTime<nextZip)return "";Vector3 entry=offerReverse?offer.EndFeet:offer.StartFeet;return Vector3.ProjectOnPlane(transform.position-entry,Vector3.up).magnitude<=Mathf.Min(settings.ziplineAttachReach,offer.attachRadius)&&Mathf.Abs(transform.position.y-entry.y)<=settings.ziplineAttachReach&&motor.CanOccupy(entry,motor.settings.standingHeight)?"E · Agarrar tirolina":"";}}
+ public string ZiplinePrompt {get {if(zip)return zip.allowEarlyRelease?"Espacio · Soltar":"";if(!settings||ActiveTime<nextZip)return "";var near=ParkourZipline.Nearby(motor,out _);return near?"E · Agarrar tirolina":"";}}
  public float CameraRoll=>wall?Mathf.Sign(Vector3.Dot(normal,Vector3.Cross(Vector3.up,direction)))*5:0;
  public string Context=>zip?"SPACE / C: soltar cable":offer?"E: agarrar tirolina":wall?"SPACE: impulso desde pared":"";
  public float ActiveTime {get;private set;}
@@ -28,7 +28,8 @@ public sealed class ParkourAdvancedTraversal : MonoBehaviour {
   if(motor.input.JumpPressed&&!motor.Grounded)jumpBufferedUntil=ActiveTime+settings.wallJumpBuffer;
   if(offer&&(offerReverse&&!offer.CanReturn||Vector3.ProjectOnPlane(motor.transform.position-(offerReverse?offer.EndFeet:offer.StartFeet),Vector3.up).magnitude>offer.endPointInteractionRadius))offer=null;
   if(zip){TickZip(dt);return true;}
-  if(offer&&motor.input.InteractPressed&&ActiveTime>=nextZip){Vector3 entry=offerReverse?offer.EndFeet:offer.StartFeet;Vector3 planar=Vector3.ProjectOnPlane(motor.transform.position-entry,Vector3.up);if(planar.magnitude<=Mathf.Min(settings.ziplineAttachReach,offer.attachRadius)&&Mathf.Abs(motor.transform.position.y-entry.y)<=settings.ziplineAttachReach&&motor.CanOccupy(entry,motor.settings.standingHeight)){zip=offer;zipReverse=offerReverse;zipDistance=zipSpeed=0;wall=null;motor.BeginExternalState(ParkourMotionState.Ziplining);Cue(ParkourSound.LedgeGrab);TickZip(dt);return true;}}
+  if(motor.input.InteractPressed&&ActiveTime>=nextZip){offer=ParkourZipline.Nearby(motor,out offerReverse);}
+  if(offer&&motor.input.InteractPressed&&ActiveTime>=nextZip){Vector3 entry=offerReverse?offer.EndFeet:offer.StartFeet;Vector3 planar=Vector3.ProjectOnPlane(motor.transform.position-entry,Vector3.up);if(offer.CanBoard(motor,offerReverse)){zip=offer;zipReverse=offerReverse;zipDistance=zipSpeed=0;wall=null;motor.BeginExternalState(ParkourMotionState.Ziplining);Cue(ParkourSound.LedgeGrab);TickZip(dt);return true;}}
   if(motor.Grounded){usedWalls.Clear();lastJumpWall=null;wall=null;jumpBufferedUntil=-1;return false;}
   if(motor.State==ParkourMotionState.Climbing||motor.State==ParkourMotionState.LedgeHanging)return false;
   if(wall){
