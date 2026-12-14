@@ -14,6 +14,9 @@ El GDD describe el diseño deseado; los informes y el código describen el estad
 
 ## Organización
 
+- [Estabilización de entrega 14.12.2026](DELIVERY_20261214.md).
+- [Cambios pendientes para el GDD, sin editar DOCX](CHANGELOG_GDD_PENDING.md).
+
 - [QA del pulido, ajustes y checklist manual](QA_PULIDO_20261213.md).
 - [Calibrador musical: abrir, ajustar, guardar y aprobar](CALIBRADOR_MUSICAL.md).
 

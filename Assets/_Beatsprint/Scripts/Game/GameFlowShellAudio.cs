@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 namespace Beatsprint.Game {
 public sealed partial class GameFlowController {
- AudioSource shellSource;AudioClip shellClip;GameResult shellResult;
+ public double MenuStartupSeconds {get;private set;}=-1;double menuStartupEpoch;AudioSource shellSource;AudioClip shellClip;GameResult shellResult;
  public bool VictoryPresentationActive {get;set;}
  bool shellSuspended,shellPreviewPreparing,arrivalCue,arrivalEnding;float previewBpm,previewOffset,previewTimeBase;bool applicationFocused=true;
  public void BeginArrivalCue(){StopEditPreview();StopShellAudio();arrivalEnding=false;arrivalCue=true;}
@@ -16,7 +16,7 @@ public sealed partial class GameFlowController {
    return (Time.unscaledTimeAsDouble-fallbackBeatEpoch)*ArtPresentationSettings.Current.menuBpm/60;
   }
  }
- System.Collections.IEnumerator QuietShell(){shellPreviewPreparing=true;while(shellSource&&shellSource.isPlaying&&shellSource.volume>.001f)yield return null;shellPreviewPreparing=false;}
+ System.Collections.IEnumerator QuietShell(int generation=-1){shellPreviewPreparing=true;try{while(shellSource&&shellSource.isPlaying&&shellSource.volume>.001f){if(generation>=0&&generation!=previewGeneration)yield break;yield return null;}}finally{if(generation<0||generation==previewGeneration)shellPreviewPreparing=false;}}
  void SetPreviewRhythm(float bpm,float offset,float timeBase){previewBpm=bpm;previewOffset=offset;previewTimeBase=timeBase;}
  void StopShellAudio(){if(shellSource)shellSource.Stop();shellClip=null;shellResult=null;shellSuspended=false;}
  void LateUpdate(){
@@ -34,7 +34,7 @@ public sealed partial class GameFlowController {
   float target=preview?0:Saves.Data.options.music*(arrivalCue?profile.introGain:result==null?Mathf.Clamp01(profile.menuGain*Mathf.Pow(10,profile.menuGainDb/20)):profile.resultGain);
   // Preview owns audibility exclusively; remember the menu cursor while suspended.
   if(preview){shellSource.volume=Mathf.MoveTowards(shellSource.volume,0,Time.unscaledDeltaTime/Mathf.Max(.1f,profile.fadeSeconds));if(shellSource.volume<=.001f){if(shellSource.isPlaying)shellSource.Pause();shellSuspended=true;}}
-  else {if(shellSuspended){shellSource.UnPause();if(!shellSource.isPlaying)shellSource.Play();shellSuspended=false;}shellSource.volume=Mathf.MoveTowards(shellSource.volume,target,Time.unscaledDeltaTime/Mathf.Max(.1f,profile.fadeSeconds));}
+  else {if(shellSuspended){shellSource.UnPause();if(!shellSource.isPlaying)shellSource.Play();shellSuspended=false;}shellSource.volume=Mathf.MoveTowards(shellSource.volume,target,Time.unscaledDeltaTime/Mathf.Max(.1f,profile.fadeSeconds));if(wanted==profile.menu&&shellSource.isPlaying&&shellSource.volume>.001f&&MenuStartupSeconds<0)MenuStartupSeconds=Time.realtimeSinceStartupAsDouble-menuStartupEpoch;}
  }
 }
 }

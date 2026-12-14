@@ -10,7 +10,7 @@ public interface IMusicPcmSource {
  bool Read(float[] destination,int offsetFrames,int countFrames);
 }
 public sealed class MusicAnalysisResult {
- public MusicAnalysisProfile profile;
+ public bool profileCacheHit;public string cacheWarning;public MusicAnalysisProfile profile;
  public double elapsedMilliseconds;
  public long estimatedWorkingBytes,managedMemoryDelta;
 }

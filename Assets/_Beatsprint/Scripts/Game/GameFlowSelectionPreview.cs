@@ -13,9 +13,9 @@ public sealed partial class GameFlowController {
  IEnumerator SelectionPreview(int version,string path,AudioClip clip,float duration,float bpm,float offset,float window,bool repeat,float point,string choice){
   var settings=ArtPresentationSettings.Current;yield return new WaitForSecondsRealtime(settings.previewDebounce);if(version!=selectionPreviewVersion)yield break;
   if(editSource&&editSource.isPlaying){float volume=editSource.volume;for(float t=0;t<settings.previewFade;t+=Time.unscaledDeltaTime){if(version!=selectionPreviewVersion)yield break;editSource.volume=volume*(1-t/settings.previewFade);yield return null;}}
-  if(version!=selectionPreviewVersion)yield break;int owner=OpenRhythmEditor();
+  if(version!=selectionPreviewVersion)yield break;int owner=OpenRhythmEditor(),expectedGeneration=previewGeneration;
   float span=window>0?window:settings.previewSeconds;float start=Mathf.Clamp(point>=0?point:duration*settings.previewStartFraction,0,Mathf.Max(0,duration-span));
-  if(clip){yield return QuietShell();if(owner!=editOwner)yield break;SetPreviewRhythm(bpm,offset,0);previewClipOwned=false;editClip=clip;EnsurePreviewSource();editSource.clip=clip;editSource.volume=0;editSource.time=start;editSource.Play();StartCoroutine(FadePreview(previewGeneration,true));}
+  if(clip){yield return QuietShell(expectedGeneration);if(owner!=editOwner||expectedGeneration!=previewGeneration)yield break;SetPreviewRhythm(bpm,offset,0);previewClipOwned=false;editClip=clip;EnsurePreviewSource();editSource.clip=clip;editSource.volume=0;editSource.time=start;editSource.Play();StartCoroutine(FadePreview(previewGeneration,true));}
   else {StartEditPreview(owner,path,null,start);SetPreviewRhythm(bpm,offset,start);}
   // StartEditPreview resets selectionPreview while releasing the preceding session.
   ChoicePreviewSongId=choice;int generation=previewGeneration;float elapsed=0;

@@ -1,0 +1,14 @@
+# CHANGELOG_GDD_PENDING — 14.12.2026
+
+DOCX maestro intacto. Notas de implementación para revisión del propietario, no sustituyen aprobación ni versión canónica.
+
+- Calibración final:35registros reales del JSON del autor, BPM y offset firmados por identidad/hash. Se consolidan en catálogo portable; release sin componente/entrada F8. La herramienta y copia fuente se conservan en desarrollo. Offset positivo retrasa beats, negativo adelanta; nunca se suma dos veces. Revisar secciones8,11,14,15,19.
+- Biblioteca de fábrica23temas: restaurar CSIRAC y anthems, reutilizando bytes ya existentes en Legacy. Reparación de rutas factory y aplicación de calibración una vez por revisión; futuras ediciones/borrados permanecen. No se borra audio del usuario.
+- Loading: preview de destino más suave, continuando selección si ya sonaba; propietario único y corte antes de intro/countdown. Música de menú priorizada en inicialización. Volumen menú+3dB ya aprobado conservado, no se suma otra vez.
+- Countdown con anclaje central real; checkpoint orientado por avance local del activador y normal del piso. Retirar placa negra, etiqueta de mundo pequeña y confirmación glass no obstructiva.
+- Agarre de tirolina cerca/fuera del borde solo cuando la posición resulta dentro del corredor libre certificado; offset configurable. Sin mover plataformas ni cambiar impulso/velocidad. Seguir validación física/manual.
+- Materiales emisivos activos de verdad en instancias runtime; rim nocturno más ancho dentro de malla original, variantes deterministas de paredes, cable/pad/bordes más legibles. Housing auxiliar de luces oculto de día, luces reales independientes. Billboarding selectivo de ondas sin desplazarlas. Intensidad y accesibilidad conservadas.
+- Tutorial con padding y sin pie desbordado; JUGAR más notorio; playlists drag vertical continuo con ghost/placeholder y desplazamiento suave, sin flechas visibles. Selector playlist/ZIP aprobado permanece.
+- Caché de perfiles propia y versionada por hash+BPM+offset+parámetros; trabajo de análisis/expresión fuera de UI, límite40perfiles. Datos precomputados permitidos en paquete cuando están validados. Copiado PCM con presupuesto de milisegundos, manteniendo muestras y reloj. Documentar medidas reales, no prometer reproducción instantánea.
+
+Estado: implementación y QA en curso. Consulta DELIVERY_20261214.md e informe final de aceptación para distinguir pruebas automatizadas/Editor/Windows y revisión humana pendiente. Música comercial permanece solo en paquete personal previamente autorizado por el propietario; no hay publicación pública de sus bytes.

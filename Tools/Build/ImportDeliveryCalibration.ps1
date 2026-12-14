@@ -5,7 +5,7 @@ $cal=Get-Content -LiteralPath $InputJson -Raw -Encoding utf8|ConvertFrom-Json
 $m=Get-Content Content/manifest.json -Raw -Encoding utf8|ConvertFrom-Json
 if($cal.version-ne1-or!$cal.songs){throw 'Invalid author calibration'}
 $seen=@{};$rows=@();$byHash=@{}
-foreach($v in $cal.songs){if($seen.ContainsKey($v.id)-or$v.bpm-lt30-or$v.bpm-gt300-or[double]::IsNaN($v.bpm)-or[double]::IsInfinity($v.offsetMs)-or[math]::Abs($v.offsetMs)-gt60000){throw 'Invalid/duplicate calibration'};$seen[$v.id]=$true
+foreach($v in $cal.songs){if($seen.ContainsKey($v.id)-or$v.bpm-lt30-or$v.bpm-gt300-or[double]::IsNaN($v.bpm)-or[double]::IsInfinity($v.bpm)-or[double]::IsNaN($v.offsetMs)-or[double]::IsInfinity($v.offsetMs)-or[math]::Abs($v.offsetMs)-gt60000){throw 'Invalid/duplicate calibration'};$seen[$v.id]=$true
  if($v.id -match '^legacy:(\d+):(.+)$'){$e=@($m.legacyLevels|Where-Object {$_.number-eq[int]$Matches[1] -and [IO.Path]::GetFileNameWithoutExtension($_.path)-eq$Matches[2]});if($e.Count-ne1){throw ('Unmatched ID '+$v.id)};$e=$e[0];$hash=(Get-FileHash -LiteralPath $e.path).Hash}
  elseif($v.id -match '^song:(.+):([A-Fa-f0-9]{64})$'){$hash=$Matches[2];$e=@($m.songs|Where-Object {$_.contentHash-eq$hash});if($e.Count-ne1){throw ('Unmatched song '+$v.id)};$e=$e[0]}
  else{throw ('Unknown identity '+$v.id)}

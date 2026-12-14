@@ -1,0 +1,25 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+INTERACTION actual application focus=True
+PASS 1 launch real signal sample 15
+PASS 2 actual gameplay active
+PASS 3 generated bidirectional cable exists
+PASS 4 actual generated cable HDR emission enabled
+PASS 5 actual generated jump pad exists
+PASS 6 actual pad night material emits across visible disc
+PASS 7 actual pad night material emits across visible disc
+PASS 8 actual pad night material emits across visible disc
+PASS 9 boarding has stable launch floor behind external hook
+PASS 10 generated hook reachable from actual platform approach
+PASS 11 actual E attaches generated offset cable
+PASS 12 generated cable arrives on exit platform
+PASS 13 actual E attaches return endpoint
+PASS 14 offset cable preserves return destination
+PASS 15 launch real signal sample 5
+PASS 16 actual gameplay active
+PASS 17 actual generated parkour walls present
+PASS 18 wall retains physical marking and seeded luminous finish
+PASS 19 wall retains physical marking and seeded luminous finish
+PASS 20 wall retains physical marking and seeded luminous finish
+PASS 21 wall retains physical marking and seeded luminous finish
+PASS 22 generated signal objects and cable physics no runtime errors
+PASS COMPLETE finished checks=22 errors=0

@@ -18,6 +18,10 @@ public sealed partial class Phase095Verification:MonoBehaviour {
  IEnumerator Work(){yield return null;yield return null;flow=GameFlowController.Instance;flow.Saves.Data.options.fullscreen=false;flow.Saves.Data.options.width=1920;flow.Saves.Data.options.height=1080;flow.ApplyDisplay();Menu.ShowMain();original=flow.content.catalog.generator;report.WriteLine($"Unity={Application.unityVersion} CPU={SystemInfo.processorType} GPU={SystemInfo.graphicsDeviceName}; muted automated audio, no human audibility assertion");
   if(Environment.GetCommandLineArgs().Contains("--bs-polish-selectors")){yield return PolishSelectorCases();yield break;}
   if(Environment.GetCommandLineArgs().Contains("--bs-polish-experience")){yield return PolishExperienceCases();yield break;}
+  if(Environment.GetCommandLineArgs().Contains("--bs-delivery-signals")){yield return DeliverySignalCases();yield break;}
+  if(Environment.GetCommandLineArgs().Contains("--bs-delivery-cache")){yield return DeliveryCacheCases();yield break;}
+  if(Environment.GetCommandLineArgs().Contains("--bs-delivery-visual")){yield return DeliveryVisualCases();yield break;}
+  if(Environment.GetCommandLineArgs().Contains("--bs-delivery-geometry")){yield return DeliveryGeometryCases();yield break;}
   if(Environment.GetCommandLineArgs().Contains("--bs-delivery-audio")){yield return DeliveryAudioCases();yield break;}
   if(Environment.GetCommandLineArgs().Contains("--bs-polish-p0")){yield return PolishGameplayCases();yield break;}
   if(Environment.GetCommandLineArgs().Contains("--bs-closure-library")){yield return ClosureLibraryCases();yield break;}
