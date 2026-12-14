@@ -7,7 +7,12 @@ public sealed class ArtPresentationSettings:ScriptableObject {
  [Header("Previews")][Range(.1f,1)]public float previewDebounce=.28f;
  [Range(.1f,1)]public float previewFade=.3f;[Range(.1f,.8f)]public float previewStartFraction=.42f;
  [Range(5,20)]public float previewSeconds=18;
- [Header("Initial level reveal")][Range(0,4)]public float introSeconds=2.6f;
+ [Header("Initial level reveal")][Range(0,8)]public float introSeconds=4.4f;
+ [Range(2,4)]public float victorySeconds=2.8f;
+ [Range(0,3)]public float nightCharacterRim=1.8f;
+ [Range(16,120)]public int skylineBuildings=72;
+ [Range(0,16)]public int distantBeams=10;
+ [Range(0,.22f)]public float whiteBeatVignette=.11f;
  [Header("World decor budgets")][Range(8,96)]public int decorStations=48;
  [Range(30,160)]public float decorDistance=85;
  [Header("World moods — deterministic bars, not an inferred drop detector")]

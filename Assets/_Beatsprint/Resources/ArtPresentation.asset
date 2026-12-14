@@ -19,7 +19,12 @@ MonoBehaviour:
   previewFade: 0.3
   previewStartFraction: 0.42
   previewSeconds: 18
-  introSeconds: 2.6
+  introSeconds: 4.4
+  victorySeconds: 2.8
+  nightCharacterRim: 1.8
+  skylineBuildings: 72
+  distantBeams: 10
+  whiteBeatVignette: 0.11
   decorStations: 64
   decorDistance: 85
   barsPerMood: 8

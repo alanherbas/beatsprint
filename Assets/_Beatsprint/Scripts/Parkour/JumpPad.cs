@@ -5,8 +5,8 @@ public sealed class JumpPad : MonoBehaviour {
  [Min(1)]public float launchSpeed=8,horizontalImpulse=8,verticalImpulse=12;
  [Min(.1f)]public float cooldown=.6f;[Range(0,.2f)]public float visualPulseStrength=.08f;
  [Min(.1f)]public float footprintRadius=.9f;[Range(.05f,.5f)]public float footClearance=.28f;
- Vector3 rest=Vector3.one;float envelope;ParkourSession session;ParkourMotor observed;
- void Start(){if(visualRoot)rest=visualRoot.localScale;var box=GetComponent<BoxCollider>();if(box&&box.isTrigger){box.size=new Vector3(footprintRadius*2,2,footprintRadius*2);box.center=Vector3.up*.85f;}Connect();}
+ Vector3 rest=Vector3.one;float envelope;ParkourSession session;ParkourMotor observed;Renderer surface;MaterialPropertyBlock glow;
+ void Start(){if(visualRoot){rest=visualRoot.localScale;surface=visualRoot.GetComponent<Renderer>();glow=new MaterialPropertyBlock();}var box=GetComponent<BoxCollider>();if(box&&box.isTrigger){box.size=new Vector3(footprintRadius*2,2,footprintRadius*2);box.center=Vector3.up*.85f;}Connect();}
  void OnEnable(){Connect();}
  void Connect(){if(observed)return;observed=FindAnyObjectByType<ParkourMotor>();if(observed)observed.Traversed+=Swept;}
  void OnDisable(){if(observed)observed.Traversed-=Swept;observed=null;}
@@ -25,6 +25,6 @@ public sealed class JumpPad : MonoBehaviour {
   if(!motor.advanced.TryPad(this,direction*Mathf.Min(launchSpeed,horizontalImpulse),verticalImpulse,cooldown))return false;
   session=motor.session;envelope=1;return true;
  }
- void LateUpdate(){if(!visualRoot||session&&session.Paused)return;if(session&&session.State!=ParkourRunState.Active)envelope=0;envelope=Mathf.MoveTowards(envelope,0,Time.deltaTime*4);visualRoot.localScale=rest*(1+envelope*visualPulseStrength);}
+ void LateUpdate(){if(!visualRoot||session&&session.Paused)return;if(session&&session.State!=ParkourRunState.Active)envelope=0;envelope=Mathf.MoveTowards(envelope,0,Time.deltaTime*4);visualRoot.localScale=rest*(1+envelope*visualPulseStrength);if(surface){surface.GetPropertyBlock(glow);glow.SetColor("_EmissionColor",new Color(.5f,1,.03f)*(.3f+Shader.GetGlobalFloat("_BSNightAmount")+envelope*2));surface.SetPropertyBlock(glow);}}
 }
 }
