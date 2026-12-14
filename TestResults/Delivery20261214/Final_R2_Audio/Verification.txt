@@ -1,0 +1,93 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 approved revision and complete 23-song factory catalogue
+PASS 2 author calibration exact legacy:1:F57CF62921E0B97EB7E4
+PASS 3 author calibration exact legacy:2:156DAE568D69BCE288FC
+PASS 4 author calibration exact legacy:3:BA2CFA60BF9B908BB88D
+PASS 5 author calibration exact legacy:4:8CE3644C976F9884F54D
+PASS 6 author calibration exact legacy:5:9E836CFD1B89AA8EF295
+PASS 7 author calibration exact legacy:6:D80C0C6F304D283F6713
+PASS 8 author calibration exact legacy:7:A07C24C33D2D4BCACF03
+PASS 9 author calibration exact legacy:8:CFD4CF35AA50FA045595
+PASS 10 author calibration exact legacy:9:0132A7BC81816808DADE
+PASS 11 author calibration exact legacy:10:7DCA2A4063924FBC9E46
+PASS 12 author calibration exact legacy:11:A6D691B082D8969C25BB
+PASS 13 author calibration exact legacy:12:9942946DDD64C3326BB0
+PASS 14 author calibration exact legacy:13:E642085E8DD53B0266CA
+PASS 15 author calibration exact legacy:14:A40F5418250D54802767
+PASS 16 author calibration exact legacy:15:6B5C6E0AEF3562410241
+PASS 17 author calibration exact song:demo095-3:AE2A3E4510204AA231D3339FC21ED1B837D862C933C1A7AD2B9FCC709B187904
+PASS 18 author calibration exact song:shipped-38c8bcc44e93f6c8cb58:38C8BCC44E93F6C8CB583D7960F7B0C14773D1727D37949BC9E27515D2461DF4
+PASS 19 author calibration exact song:shipped-3dd0f567cd042e2711b5:3DD0F567CD042E2711B54CF9D09905ED0BB9A63E2EFDDCE88B97468F06EDD0D6
+PASS 20 author calibration exact song:shipped-785879b7abf091806a5a:785879B7ABF091806A5A06B94938229DAE2659C435233A86939FDEB062CD8EB2
+PASS 21 author calibration exact song:shipped-b1f5b96cadd0efef2ac6:B1F5B96CADD0EFEF2AC6037291D5063CC8B34FA5423444D7F414B256CE71AD01
+PASS 22 author calibration exact song:shipped-98653b420da3c4ce8c42:98653B420DA3C4CE8C4261C683E288C2E92C3EF2734EB09087CF293DF2E5CA7B
+PASS 23 author calibration exact song:shipped-04d4e8dadc4c444786e4:04D4E8DADC4C444786E41B1E65797610BD322C22C15A1D09435DCAF502F1AD76
+PASS 24 author calibration exact song:shipped-b02e021796afce2cefd1:B02E021796AFCE2CEFD1BC471CDFDFA3FA83AE8CE93251AE07F8B2A409A5D642
+PASS 25 author calibration exact song:shipped-b4f1c40354ee6d75fd21:B4F1C40354EE6D75FD21376E770CDD7805850EA781CFF6D981876905EDA7EB42
+PASS 26 author calibration exact song:shipped-3e568e8b7c5b232bb442:3E568E8B7C5B232BB442E6A5F0B1439FBBCD53518E6F480D0838A4013451CBD3
+PASS 27 author calibration exact song:shipped-70c48a30dfd946cae9e4:70C48A30DFD946CAE9E42178C47C6988CCFFDA61F6ED8B0869626BBD61F2FBD1
+PASS 28 author calibration exact song:shipped-b46b4501d8ea42eeb52e:B46B4501D8EA42EEB52E6E1388B0A3D6174B8AC6C4605C7330EB1FB73E65893F
+PASS 29 author calibration exact song:shipped-a6d691b082d8969c25bb:A6D691B082D8969C25BB9D7926FE667D87CE16C0FDB35AD2093B694814B521FF
+PASS 30 author calibration exact song:shipped-74bc7e47559ca8c961af:74BC7E47559CA8C961AF39CC138FB161162E2EAEFC075436939772AD86A3408B
+PASS 31 author calibration exact song:shipped-0432df13483efe578c06:0432DF13483EFE578C0647357D513F2F2D491EAF1C13D84067913A97126E8C54
+PASS 32 author calibration exact song:shipped-75d854d7c9df41791238:75D854D7C9DF41791238F0D0E583D8DD9561601656EDE3A80FC5F46770F4F538
+PASS 33 author calibration exact song:shipped-d9e3addacf1b5e5bfa6d:D9E3ADDACF1B5E5BFA6D7D912B5016B6D3536D167188665D5306B2CF0816C8C6
+PASS 34 author calibration exact song:shipped-fcee2d700f7174fb3fd9:FCEE2D700F7174FB3FD9972B7A5CEEB04A7F6D0DB2D81E4CAE30B48C634A359F
+PASS 35 author calibration exact song:shipped-9727e38d3562f2466d11:9727E38D3562F2466D11964D582CF5673CFCCB488434A066FB96CECF146C239C
+PASS 36 author calibration exact song:shipped-d5f4ae691c4ca631c2fb:D5F4AE691C4CA631C2FBABB4F5BA11676C22F79E64A9CA4D0AB4151FAFA3F20B
+PASS 37 portable factory bytes and duration BEAT UP CHANEL$
+PASS 38 actual preview decoder BEAT UP CHANEL$
+PASS 39 portable factory bytes and duration 4x4
+PASS 40 actual preview decoder 4x4
+PASS 41 portable factory bytes and duration CRANK
+PASS 42 actual preview decoder CRANK
+PASS 43 portable factory bytes and duration Round & Round
+PASS 44 actual preview decoder Round & Round
+PASS 45 portable factory bytes and duration hurt my feelings
+PASS 46 actual preview decoder hurt my feelings
+PASS 47 portable factory bytes and duration Super Graphic Ultra Modern Girl
+PASS 48 actual preview decoder Super Graphic Ultra Modern Girl
+PASS 49 portable factory bytes and duration Naked In Manhattan
+PASS 50 actual preview decoder Naked In Manhattan
+PASS 51 portable factory bytes and duration HOT TO GO!
+PASS 52 actual preview decoder HOT TO GO!
+PASS 53 portable factory bytes and duration Sports car
+PASS 54 actual preview decoder Sports car
+PASS 55 portable factory bytes and duration Femmebot (feat. Dorian Electra and Mykki Blanco)
+PASS 56 actual preview decoder Femmebot (feat. Dorian Electra and Mykki Blanco)
+PASS 57 portable factory bytes and duration Need to Know
+PASS 58 actual preview decoder Need to Know
+PASS 59 portable factory bytes and duration Roll With Me
+PASS 60 actual preview decoder Roll With Me
+PASS 61 portable factory bytes and duration Battery Death
+PASS 62 actual preview decoder Battery Death
+PASS 63 portable factory bytes and duration Delete
+PASS 64 actual preview decoder Delete
+PASS 65 portable factory bytes and duration Fuck My Computer
+PASS 66 actual preview decoder Fuck My Computer
+PASS 67 portable factory bytes and duration pink diamond
+PASS 68 actual preview decoder pink diamond
+PASS 69 portable factory bytes and duration Need for Speed
+PASS 70 actual preview decoder Need for Speed
+PASS 71 portable factory bytes and duration Used to Know Me
+PASS 72 actual preview decoder Used to Know Me
+PASS 73 portable factory bytes and duration Club classics
+PASS 74 actual preview decoder Club classics
+PASS 75 portable factory bytes and duration Aquamarine
+PASS 76 actual preview decoder Aquamarine
+PASS 77 portable factory bytes and duration High Fashion
+PASS 78 actual preview decoder High Fashion
+PASS 79 portable factory bytes and duration anthems
+PASS 80 actual preview decoder anthems
+PASS 81 portable factory bytes and duration CSIRAC
+PASS 82 actual preview decoder CSIRAC
+PASS 83 clean factory seed complete without developer files
+PASS 84 historical entries rebind and apply approved offset
+PASS 85 subsequent user edit preserved and migration idempotent
+PASS 86 release calibration gate matches build type
+PASS 87 release has no exposed F8 screen component
+PASS 88 preview starts before level entry
+PASS 89 actual gameplay active
+PASS 90 loading preview releases before gameplay
+PASS 91 delivery audio and calibration no runtime errors
+PASS COMPLETE finished checks=91 errors=0

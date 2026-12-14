@@ -1,0 +1,73 @@
+Unity=6000.5.5f1 classDemo=True CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU RAM=32175MB; automation muted
+PASS 1 separate class-demo distribution flag active
+PASS 2 one main Play action
+PASS 3 keyboard/EventSystem focus selects intended mode
+PASS 4 selected mode routes to Tutorial
+PASS 5 mode Back returns to main
+PASS 6 selected mode routes to Legacy
+PASS 7 mode Back returns to main
+PASS 8 selected mode routes to Practice
+PASS 9 mode Back returns to main
+PASS 10 selected mode routes to Free
+PASS 11 mode Back returns to main
+PASS 12 Tutorial visible name replaces FIRST FLOW
+PASS 13 Options Back restores prior library
+RESOLUTION requested=1280x720 actual=1280x720 mode=Windowed
+PASS 14 native 1280x720
+PASS 15 original synthetic AAC fixture exists
+PASS 16 M4A AAC import completes
+PASS 17 Tap BPM autoplays M4A preview
+PASS 18 Tap cancel releases audio
+PASS 19 edit Back retains library
+PASS 20 cancel song deletion does not duplicate return frames
+PASS 21 purchase cancel restores character list
+PASS 22 Customize Back preserves previous library
+PASS 23 twelve-file queue starts
+PASS 24 pending song is not playable
+PASS 25 launch preparation does not suspend queue
+PASS 26 actual gameplay active
+PASS 27 single persistent queue and audio listener
+PASS 28 game pause does not suspend import
+IMPORT paused count=2->2 stage=Analysing
+PASS 29 existing options usable during synchronized pause
+PASS 30 options Back returns to pause
+PASS 31 topological player/frontier bar exists
+PASS 32 player HUD has no directional/debug chase alerts
+PASS 33 complete physical song route while importing
+PASS 34 import count increased during preparation/gameplay
+PASS 35 music playback state continuous during physical traversal
+PASS 36 results do not suspend queue
+IMPORT full-route before=1 after=8 found=12 pending=4 traversalSeconds=37.494 frames=2249 meanMs=16.668 p95Ms=16.737 maxMs=18.009; listener muted, not subjective audibility
+PASS 37 Free result returns to library
+PASS 38 completed batch entries preserved and visible
+PASS 39 finished batch has zero pending work
+PASS 40 completed import offers Close instead of Cancel
+PASS 41 dismissed completion does not remain an importing banner
+PASS 42 no import banner on main menu
+PASS 43 cancel before commit preserves all complete songs and removes staging
+PASS 44 15-track catalog and first playable entry
+PASS 45 actual gameplay active
+PASS 46 packaged Legacy author BPM
+PASS 47 packaged Legacy route and grace
+PASS 48 actual terminal arrival creates results
+PASS 49 next Legacy unlocks after canonical victory
+PASS 50 actual gameplay active
+PASS 51 native deadline enters real five-second grace
+PASS 52 pause freezes grace with demo HUD
+PASS 53 native finish during grace wins
+DEADLINE graceWallSeconds=4.995 state=GameOver cause=MUSIC TIME EXPIRED
+PASS 54 grace expires after five active seconds into GameOver
+PASS 55 timeout produces defeat results
+PASS 56 GameOver retry starts music/player from beginning without regeneration
+PASS 57 actual gameplay active
+PASS 58 HUD player icon follows real backward progress
+PASS 59 Practice still has no inappropriate musical deadline
+PASS 60 legible cable and endpoint presentation exists
+PASS 61 endpoint decorations add no active colliders
+PASS 62 context prompt matches real attachment reach
+PASS 63 actual attach and release prompt
+PASS 64 cable forward traversal reaches safe end
+PASS 65 bidirectional cable can reattach from far end
+PASS 66 electric cable returns safely
+PASS 67 no runtime errors
+PASS COMPLETE finished assertions=67 errors=0

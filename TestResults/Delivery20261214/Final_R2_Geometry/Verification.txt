@@ -1,0 +1,14 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 countdown camera center (1920, 1080)
+PASS 2 countdown camera center (1600, 900)
+PASS 3 countdown camera center (1280, 720)
+PASS 4 countdown camera center (1366, 768)
+PASS 5 checkpoint transverse frame on rotated/sloped support (0.00, 90.00, 0.00)
+PASS 6 no opaque checkpoint black rectangle
+PASS 7 checkpoint transverse frame on rotated/sloped support (18.00, 180.00, 0.00)
+PASS 8 no opaque checkpoint black rectangle
+PASS 9 checkpoint transverse frame on rotated/sloped support (-12.00, 270.00, 0.00)
+PASS 10 no opaque checkpoint black rectangle
+PASS 11 compact glass confirmation bound to real checkpoint events
+PASS 12 delivery geometry UI no runtime errors
+PASS COMPLETE finished checks=12 errors=0

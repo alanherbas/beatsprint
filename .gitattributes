@@ -21,3 +21,5 @@ TestResults/Polish20261213/**/*.txt whitespace=-blank-at-eol,-blank-at-eof
 
 # Preserve the author's calibration backup exactly, including original line endings.
 "CONTEXTO IA/Calibration/*.json" -text
+
+TestResults/Delivery20261214/**/*.txt whitespace=-blank-at-eol,-blank-at-eof

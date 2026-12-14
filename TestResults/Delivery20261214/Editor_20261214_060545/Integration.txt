@@ -1,0 +1,47 @@
+PASS 1 Editor resolves the same 23-song / 15-level source catalogue
+PASS 2 Editor packaged Legacy selector exposes all 15 entries
+PHYSICS QA uses controlled input-state injection into the ordinary motor, no collider/trajectory changes. Native key bindings remain a human acceptance item.
+PASS 3 original AAC/M4A fixture available
+PASS 4 M4A real Windows decoder creates complete PCM/AudioClip
+PASS 5 AAC negotiated sample rate/channels match encoded source
+PASS 6 M4A individual import and BPM analysis
+PASS 7 AAC decoded PCM feeds existing BPM detector
+Editor batch explicitly supplies focused audio state; native window focus is validated in Player.
+PASS 8 M4A preview actually playing
+PASS 9 M4A preview ownership cleanup
+PASS 10 corrupt M4A rejected without a clip
+PASS 11 real game active
+PASS 12 new calibrated recipe and deadline certificate
+PASS 13 locked-mouse HUD has no pause button
+ESC observed paused=True cursor=None editor=True key=False pressed=False enabled=False instruction=False state=Active
+PASS 14 pause releases cursor (real session API)
+NOT ASSERTED cursor lock in hidden Editor GameView; native test required.
+PHYSICAL walk speed=6.000 settings=6/9
+PASS 15 physical steady movement matches captured profile
+PHYSICAL sprint speed=8.999 settings=6/9
+PASS 16 physical steady movement matches captured profile
+PHYSICAL slide initial=9.246 maximum=14
+PHYSICAL wallRun entered=True speed=7.009 configured=7; setup begins airborne beside marked wall, no teleport during traversal
+PHYSICAL zipline entered=True seconds=1.367 topSpeed=10.000 configured=10 distance=12; real E input/advanced traversal
+PHYSICAL climb detected=True seconds=0.617 configured=0.6; ordinary held jump into marked ledge
+IMPORT state=Active stage=BeforeCommit suspended=False resource=False averageMs=16.691 managed=949989376 imported=1 failed=0 samples=37
+PASS 17 completed import publishes during active gameplay
+PASS 18 gameplay cancel retains completed records and removes staging
+IMPORT GAMEPLAY samples=37 meanMs=16.820 p95Ms=16.729; short idle platform sample, not whole-game benchmark
+PASS 19 actual five-second grace
+PASS 20 pause freezes grace
+PASS 21 valid finish during grace creates results
+PASS 22 Free results return to library
+PASS 23 real game active
+PASS 24 deadline expiry blocks gameplay
+PASS 25 timeout restarts from beginning without regeneration
+PASS 26 real game active
+PASS 27 Practice uses requested duration and loop, no inappropriate music deadline
+PASS 28 calibration file imported 45
+PASS 29 real game active
+PASS 30 estimated target interval 45
+PHYSICAL duration=45 seed=45 modules=23 estimatedFast=41.528 measured=42.567 state=Finished steps=115/23 outcome=in progress; ordinary motor/keyboard, chase disabled only for isolated timing
+MASTERED physical novas=93/93 lead=39.016 state=Finished
+PASS 31 physical full-NOVA route wins within deadline and chase
+PASS 32 no critical runtime errors
+PASS COMPLETE finished assertions=32 errors=0

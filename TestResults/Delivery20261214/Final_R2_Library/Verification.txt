@@ -1,0 +1,37 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 existing native import pipeline mp3
+PASS 2 existing native import pipeline wav
+PASS 3 existing native import pipeline ogg
+PASS 4 existing native import pipeline flac
+PASS 5 four format fixtures added without altering shipped catalogue
+INTERACTION actual application focus=True
+PASS 6 functional control Editar canción
+PASS 7 editor Back discards draft and restores selected library scroll
+PASS 8 functional control + Crear playlist
+PASS 9 functional control Guardar
+PASS 10 actual playlist create UI
+PASS 11 membership uses stable IDs without duplicates
+PASS 12 playlist reorder persists
+PASS 13 rename preserves membership and order
+PASS 14 shuffle is reproducible and plays every member once
+PASS 15 remove from playlist preserves song in library
+PASS 16 functional control Renombrar
+PASS 17 functional control Guardar
+PASS 18 actual playlist rename UI
+PASS 19 playlist session launch accepted
+PASS 20 actual gameplay active
+PASS 21 linear playlist starts its first ordered member
+PASS 22 functional control Siguiente canción
+PASS 23 actual gameplay active
+PASS 24 next playlist result advances to correct second member
+PASS 25 playlist results return to the same playlist context
+PASS 26 ZIP roundtrip preserves playlist order and stable song IDs
+PASS 27 ZIP preserves original audio, manual BPM and offset
+PASS 28 malicious ZIP path rejected without altering valid library
+PASS 29 functional control Borrar
+PASS 30 functional control Borrar playlist
+PASS 31 actual delete playlist UI preserves library songs
+PASS 32 delete library record cleans playlist references without deleting original audio
+PASS 33 save reload retains correct catalogue and playlist state
+PASS 34 library and playlist integration without runtime exceptions
+PASS COMPLETE finished checks=34 errors=0

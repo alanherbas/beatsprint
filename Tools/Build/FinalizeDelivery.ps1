@@ -26,7 +26,7 @@ if($files|Where-Object {$_.FullName-match 'DoNotShip|BackUpThisFolder|CONTEXTO I
 $form='https://docs.google.com/forms/d/e/1FAIpQLSeI7yFKEmK4Iv1OXd_pf1GawHjZ26F8Kgvz5x405A4Sy-NXdQ/viewform?usp=dialog'
 if(!(Get-Content -LiteralPath (Join-Path $target 'Formulario.txt') -Raw -Encoding utf8).Contains($form)){throw 'Author form URL changed'}
 $commit=(git rev-parse HEAD).Trim();$assembly=(Get-FileHash -LiteralPath (Join-Path $target 'Beatsprint_Data/Managed/Assembly-CSharp.dll')).Hash
-$info="BEATSPRINT - Windows x64`r`nSource checkpoint: $commit`r`nAssembly SHA256: $assembly`r`nLibrary: 23 songs. Legacy: 15 levels. Release build. Author calibration revision 1 applied; F8 disabled.`r`n"
+$info="BEATSPRINT - Windows x64`r`nGenerated: $(Get-Date -Format o)`r`nSource checkpoint: $commit`r`nAssembly SHA256: $assembly`r`nLibrary: 23 songs. Legacy: 15 levels. Release build. Author calibration revision 1 applied; F8 disabled.`r`n"
 [IO.File]::WriteAllText((Join-Path $target 'BUILD_INFO.txt'),$info,[Text.UTF8Encoding]::new($false))
 $files=@(Get-ChildItem -LiteralPath $target -Recurse -File)
 $zipPath=$target+'.zip';$temporary=$target+'.checked.zip'

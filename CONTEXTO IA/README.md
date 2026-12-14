@@ -14,6 +14,7 @@ El GDD describe el diseño deseado; los informes y el código describen el estad
 
 ## Organización
 
+- [Aceptación, pruebas, calibración y build final](ACCEPTANCE_DELIVERY_20261214.md).
 - [Estabilización de entrega 14.12.2026](DELIVERY_20261214.md).
 - [Cambios pendientes para el GDD, sin editar DOCX](CHANGELOG_GDD_PENDING.md).
 

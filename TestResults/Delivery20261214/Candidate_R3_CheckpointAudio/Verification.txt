@@ -1,0 +1,82 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 original three-minute PCM file imported
+PASS 2 actual gameplay active
+PASS 3 two actual safe route checkpoints available
+PASS 4 actual checkpoint activation 1
+PASS 5 checkpoint captures authoritative BPM offset
+A1 mode=explicit accelerated seek setup checkpoint=65.005333s segment=4 offset=0.125000
+DEATH 1 actualSongTime=90.005333
+PASS 6 death/fade already holds checkpoint time
+PASS 7 retry enters real countdown
+PASS 8 five-second retry countdown consumes no song time
+PASS 9 retry1 real AudioSource cursor aligns with DSP master
+PASS 10 retry1 restarts at checkpoint, not death time
+DSP READ retry1 before=65.125333 after=65.125333 beat=145 remaining=119.874667
+PASS 11 retry1 beat/phase/deadline share restored time
+CURSOR retry1 saved=65.005333 master=65.125333 actualSampleSeconds=65.125375 tolerance=0.115333 beat=145 phase=0.167411
+PASS 12 checkpoint position/frontier restore safely
+PASS 13 checkpoint restores its topological segment
+DEATH 2 actualSongTime=90.005333
+PASS 14 death/fade already holds checkpoint time
+PASS 15 retry enters real countdown
+PASS 16 five-second retry countdown consumes no song time
+PASS 17 retry2 real AudioSource cursor aligns with DSP master
+PASS 18 retry2 restarts at checkpoint, not death time
+DSP READ retry2 before=65.146667 after=65.146667 beat=145 remaining=119.853333
+PASS 19 retry2 beat/phase/deadline share restored time
+CURSOR retry2 saved=65.005333 master=65.146667 actualSampleSeconds=65.146625 tolerance=0.115333 beat=145 phase=0.215056
+PASS 20 checkpoint position/frontier restore safely
+PASS 21 checkpoint restores its topological segment
+DEATH 3 actualSongTime=90.005333
+PASS 22 death/fade already holds checkpoint time
+PASS 23 retry enters real countdown
+PASS 24 five-second retry countdown consumes no song time
+PASS 25 retry3 real AudioSource cursor aligns with DSP master
+PASS 26 retry3 restarts at checkpoint, not death time
+DSP READ retry3 before=65.168000 after=65.168000 beat=145 remaining=119.832000
+PASS 27 retry3 beat/phase/deadline share restored time
+CURSOR retry3 saved=65.005333 master=65.168000 actualSampleSeconds=65.168000 tolerance=0.115333 beat=145 phase=0.262700
+PASS 28 checkpoint position/frontier restore safely
+PASS 29 checkpoint restores its topological segment
+PASS 30 no duplicate beat callback within a transport generation
+PASS 31 three deaths never regenerate recipe
+PASS 32 pause freezes restored musical time
+PASS 33 pause/resume real AudioSource cursor aligns with DSP master
+PASS 34 pause/resume restarts at checkpoint, not death time
+DSP READ pause/resume before=65.181333 after=65.181333 beat=145 remaining=119.818667
+PASS 35 pause/resume beat/phase/deadline share restored time
+CURSOR pause/resume saved=65.005333 master=65.181333 actualSampleSeconds=65.181250 tolerance=0.115333 beat=145 phase=0.292478
+PASS 36 actual checkpoint activation 2
+PASS 37 checkpoint captures authoritative BPM offset
+PASS 38 second checkpoint real AudioSource cursor aligns with DSP master
+PASS 39 second checkpoint restarts at checkpoint, not death time
+DSP READ second checkpoint before=110.026667 after=110.026667 beat=245 remaining=74.973333
+PASS 40 second checkpoint beat/phase/deadline share restored time
+CURSOR second checkpoint saved=110.013333 master=110.026667 actualSampleSeconds=110.026625 tolerance=0.115333 beat=245 phase=0.447056
+PASS 41 second checkpoint remains active
+PASS 42 explicit restart clears checkpoint and starts song0
+PASS 43 no checkpoint real AudioSource cursor aligns with DSP master
+PASS 44 no checkpoint restarts at checkpoint, not death time
+DSP READ no checkpoint before=0.013333 after=0.013333 beat=-1 remaining=184.986667
+PASS 45 no checkpoint beat/phase/deadline share restored time
+CURSOR no checkpoint saved=0.000000 master=0.013333 actualSampleSeconds=0.013250 tolerance=0.115333 beat=-1 phase=0.750611
+PASS 46 mp3 imports through actual decoder
+PASS 47 actual gameplay active
+PASS 48 actual checkpoint activation 1
+PASS 49 checkpoint captures authoritative BPM offset
+PASS 50 mp3 real AudioSource cursor aligns with DSP master
+PASS 51 mp3 restarts at checkpoint, not death time
+DSP READ mp3 before=5.147333 after=5.147333 beat=11 remaining=43.032667
+PASS 52 mp3 beat/phase/deadline share restored time
+CURSOR mp3 saved=5.013333 master=5.147333 actualSampleSeconds=5.147302 tolerance=0.115333 beat=11 phase=0.216544
+PASS 53 m4a imports through actual decoder
+PASS 54 actual gameplay active
+PASS 55 actual checkpoint activation 1
+PASS 56 checkpoint captures authoritative BPM offset
+PASS 57 m4a real AudioSource cursor aligns with DSP master
+PASS 58 m4a restarts at checkpoint, not death time
+DSP READ m4a before=5.147333 after=5.147333 beat=11 remaining=41.880667
+PASS 59 m4a beat/phase/deadline share restored time
+CURSOR m4a saved=5.013333 master=5.147333 actualSampleSeconds=5.147347 tolerance=0.115333 beat=11 phase=0.216544
+PASS 60 no critical runtime errors
+PASS COMPLETE finished checks=60 errors=0

@@ -1,0 +1,21 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 clean personal package seeds all author-selected songs
+PASS 2 restored historical factory tracks coexist with author catalogue
+PASS 3 Acid costs author-confirmed 70 and is most expensive
+PASS 4 factory seed portable to a separate clean profile
+PASS 5 reseed preserves edits and manual BPM
+PASS 6 deleted factory song stays deleted after reseed
+PASS 7 old unambiguously free Acid repaired; paid history retained 0
+PASS 8 old unambiguously free Acid repaired; paid history retained 70
+PASS 9 native library metadata saved atomically
+PASS 10 four actual presentation files ready with menu104BPM
+PASS 11 M4A atom reader finds actual embedded 4x4 cover
+INTERACTION actual application focus=True
+PASS 12 selection preview performs no BPM analysis or level generation
+PASS 13 preview suspends real menu without stacking
+RETURN focus=True Menu and results audio:True:213.391:1.557324; Song edit preview:False:0:0
+PASS 14 actual menu resumes after preview
+FAIL System.InvalidOperationException: glitch plays once during real intro before musical transport
+  at Beatsprint.Game.Phase095Verification.Need (System.Boolean ok, System.String text) [0x00003] in <22b41aa6507845069ff8f53f5f1a389d>:0 
+  at Beatsprint.Game.Phase095Verification+<ClosureContentCases>d__4.MoveNext () [0x00c05] in <22b41aa6507845069ff8f53f5f1a389d>:0 
+  at Beatsprint.Game.Phase095Verification+<Safe>d__50.MoveNext () [0x00050] in <22b41aa6507845069ff8f53f5f1a389d>:0  checks=14 errors=0

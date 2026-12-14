@@ -1,0 +1,106 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 precompute actual PCM BEAT UP CHANEL$
+PASS 2 warm analysis exact fingerprint BEAT UP CHANEL$
+CACHE BEAT UP CHANEL$ bpm=134 offset=0.5 coldMs=1514.514 warmMs=79.458 decodeMs=4759.294 pcmHit=False
+PASS 3 precompute actual PCM 4x4
+PASS 4 warm analysis exact fingerprint 4x4
+CACHE 4x4 bpm=148 offset=0.5 coldMs=1349.538 warmMs=79.433 decodeMs=383.377 pcmHit=False
+PASS 5 precompute actual PCM CRANK
+PASS 6 warm analysis exact fingerprint CRANK
+CACHE CRANK bpm=140 offset=0.4 coldMs=1315.793 warmMs=75.588 decodeMs=4256.431 pcmHit=False
+PASS 7 precompute actual PCM Round & Round
+PASS 8 warm analysis exact fingerprint Round & Round
+CACHE Round & Round bpm=137 offset=0.2 coldMs=1697.834 warmMs=81.103 decodeMs=5571.067 pcmHit=False
+PASS 9 precompute actual PCM hurt my feelings
+PASS 10 warm analysis exact fingerprint hurt my feelings
+CACHE hurt my feelings bpm=98 offset=0.05 coldMs=899.119 warmMs=48.307 decodeMs=2975.633 pcmHit=False
+PASS 11 precompute actual PCM Super Graphic Ultra Modern Girl
+PASS 12 warm analysis exact fingerprint Super Graphic Ultra Modern Girl
+CACHE Super Graphic Ultra Modern Girl bpm=126 offset=0.25 coldMs=1598.579 warmMs=75.354 decodeMs=4839.210 pcmHit=False
+PASS 13 precompute actual PCM Naked In Manhattan
+PASS 14 warm analysis exact fingerprint Naked In Manhattan
+CACHE Naked In Manhattan bpm=118 offset=0.25 coldMs=1715.528 warmMs=98.871 decodeMs=5539.373 pcmHit=False
+PASS 15 precompute actual PCM HOT TO GO!
+PASS 16 warm analysis exact fingerprint HOT TO GO!
+CACHE HOT TO GO! bpm=140 offset=0.375 coldMs=1500.124 warmMs=75.259 decodeMs=4868.820 pcmHit=False
+PASS 17 precompute actual PCM Sports car
+PASS 18 warm analysis exact fingerprint Sports car
+CACHE Sports car bpm=107 offset=0.32 coldMs=1323.475 warmMs=73.942 decodeMs=4340.274 pcmHit=False
+PASS 19 precompute actual PCM Femmebot (feat. Dorian Electra and Mykki Blanco)
+PASS 20 warm analysis exact fingerprint Femmebot (feat. Dorian Electra and Mykki Blanco)
+CACHE Femmebot (feat. Dorian Electra and Mykki Blanco) bpm=130 offset=0.175 coldMs=1621.899 warmMs=98.026 decodeMs=5205.115 pcmHit=False
+PASS 21 precompute actual PCM Need to Know
+PASS 22 warm analysis exact fingerprint Need to Know
+CACHE Need to Know bpm=130 offset=0.125 coldMs=1606.657 warmMs=78.810 decodeMs=5002.796 pcmHit=False
+PASS 23 precompute actual PCM Roll With Me
+PASS 24 warm analysis exact fingerprint Roll With Me
+CACHE Roll With Me bpm=138 offset=0.025 coldMs=1282.306 warmMs=75.114 decodeMs=366.207 pcmHit=False
+PASS 25 precompute actual PCM Battery Death
+PASS 26 warm analysis exact fingerprint Battery Death
+CACHE Battery Death bpm=149 offset=-0.01 coldMs=1260.827 warmMs=75.967 decodeMs=366.391 pcmHit=False
+PASS 27 precompute actual PCM Delete
+PASS 28 warm analysis exact fingerprint Delete
+CACHE Delete bpm=138 offset=0 coldMs=1491.234 warmMs=98.635 decodeMs=399.869 pcmHit=False
+PASS 29 precompute actual PCM Fuck My Computer
+PASS 30 warm analysis exact fingerprint Fuck My Computer
+CACHE Fuck My Computer bpm=136 offset=0 coldMs=1232.472 warmMs=76.602 decodeMs=349.880 pcmHit=False
+PASS 31 precompute actual PCM pink diamond
+PASS 32 warm analysis exact fingerprint pink diamond
+CACHE pink diamond bpm=141 offset=0.25 coldMs=1007.572 warmMs=50.427 decodeMs=3240.604 pcmHit=False
+PASS 33 precompute actual PCM Need for Speed
+PASS 34 warm analysis exact fingerprint Need for Speed
+CACHE Need for Speed bpm=121 offset=0.3 coldMs=1481.271 warmMs=99.159 decodeMs=516.554 pcmHit=False
+PASS 35 precompute actual PCM Used to Know Me
+PASS 36 warm analysis exact fingerprint Used to Know Me
+CACHE Used to Know Me bpm=118 offset=0.1 coldMs=1107.554 warmMs=52.560 decodeMs=3508.120 pcmHit=False
+PASS 37 precompute actual PCM Club classics
+PASS 38 warm analysis exact fingerprint Club classics
+CACHE Club classics bpm=145 offset=0.3 coldMs=1223.556 warmMs=72.281 decodeMs=3960.186 pcmHit=False
+PASS 39 precompute actual PCM Aquamarine
+PASS 40 warm analysis exact fingerprint Aquamarine
+CACHE Aquamarine bpm=112 offset=0.3 coldMs=1325.477 warmMs=74.483 decodeMs=4284.024 pcmHit=False
+PASS 41 precompute actual PCM High Fashion
+PASS 42 warm analysis exact fingerprint High Fashion
+CACHE High Fashion bpm=91 offset=0.3 coldMs=1657.772 warmMs=97.321 decodeMs=5200.441 pcmHit=False
+PASS 43 precompute actual PCM anthems
+PASS 44 warm analysis exact fingerprint anthems
+CACHE anthems bpm=150 offset=0.225 coldMs=1529.043 warmMs=78.200 decodeMs=4453.444 pcmHit=False
+PASS 45 precompute actual PCM CSIRAC
+PASS 46 warm analysis exact fingerprint CSIRAC
+CACHE CSIRAC bpm=145 offset=0 coldMs=1611.638 warmMs=98.701 decodeMs=383.000 pcmHit=False
+PASS 47 precompute actual PCM 360
+PASS 48 warm analysis exact fingerprint 360
+CACHE 360 bpm=120 offset=0.285 coldMs=1441.971 warmMs=72.243 decodeMs=3533.254 pcmHit=False
+PASS 49 precompute actual PCM Fame is a Gun
+PASS 50 warm analysis exact fingerprint Fame is a Gun
+CACHE Fame is a Gun bpm=138 offset=0.305 coldMs=1842.928 warmMs=98.896 decodeMs=4899.004 pcmHit=False
+PASS 51 precompute actual PCM DTLA
+PASS 52 warm analysis exact fingerprint DTLA
+CACHE DTLA bpm=99 offset=0.07 coldMs=1692.006 warmMs=101.086 decodeMs=683.174 pcmHit=False
+PASS 53 precompute actual PCM Like That
+PASS 54 warm analysis exact fingerprint Like That
+CACHE Like That bpm=106 offset=0.1 coldMs=1576.150 warmMs=77.604 decodeMs=4038.100 pcmHit=False
+PASS 55 precompute actual PCM Unlock it (Lock It) - feat. Kim Petras and Jay Park
+PASS 56 warm analysis exact fingerprint Unlock it (Lock It) - feat. Kim Petras and Jay Park
+CACHE Unlock it (Lock It) - feat. Kim Petras and Jay Park bpm=135 offset=0.4 coldMs=2253.445 warmMs=105.887 decodeMs=5596.800 pcmHit=False
+PASS 57 precompute actual PCM iPod Touch
+PASS 58 warm analysis exact fingerprint iPod Touch
+CACHE iPod Touch bpm=138 offset=0 coldMs=1648.972 warmMs=99.201 decodeMs=449.904 pcmHit=False
+PASS 59 precompute actual PCM 101
+PASS 60 warm analysis exact fingerprint 101
+CACHE 101 bpm=124 offset=0.5 coldMs=1590.951 warmMs=97.539 decodeMs=499.758 pcmHit=False
+PASS 61 precompute actual PCM Want U So Bad
+PASS 62 warm analysis exact fingerprint Want U So Bad
+CACHE Want U So Bad bpm=160 offset=0.475 coldMs=3186.894 warmMs=157.568 decodeMs=8296.503 pcmHit=False
+PASS 63 precompute actual PCM SPOTLIGHT
+PASS 64 warm analysis exact fingerprint SPOTLIGHT
+CACHE SPOTLIGHT bpm=161 offset=0 coldMs=2369.738 warmMs=127.860 decodeMs=7317.131 pcmHit=False
+PASS 65 precompute actual PCM Up N Down
+PASS 66 warm analysis exact fingerprint Up N Down
+CACHE Up N Down bpm=134 offset=0.075 coldMs=1627.220 warmMs=78.439 decodeMs=4974.635 pcmHit=False
+PASS 67 precompute actual PCM Freak It
+PASS 68 warm analysis exact fingerprint Freak It
+CACHE Freak It bpm=134 offset=0.245 coldMs=1375.672 warmMs=77.658 decodeMs=566.466 pcmHit=False
+PROFILE_DIRECTORY C:\Users\HP\OneDrive\Documentos\Unity Projects\Beatsprint\TestResults\Delivery20261214\Polish_R1_Cache\profile\music-profiles-v1
+PASS 69 bounded versioned analysis cache no runtime errors
+PASS COMPLETE finished checks=69 errors=0
