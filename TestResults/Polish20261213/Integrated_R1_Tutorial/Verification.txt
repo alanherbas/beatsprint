@@ -1,0 +1,39 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 clean first Tutorial attempt before any deaths
+PASS 2 new tutorial authoring version in recipe
+PASS 3 chain module has two parallel collider boxes 26
+PASS 4 opposed walls at supported separation 26
+PASS 5 chain wall height and length 26
+PASS 6 chain module has two parallel collider boxes 38
+PASS 7 opposed walls at supported separation 38
+PASS 8 chain wall height and length 38
+PASS 9 single-wall introduction retained before two alternating sections
+PASS 10 actual floor contact exists in reproduction fixture
+PASS 11 old predicate would reject grounded lesson due to chase warning
+PASS 12 new mandatory lesson has bounded teaching protection
+PASS 13 first-visit lesson cannot be killed by advancing frontier
+PASS 14 approved sole music transport remains playing
+PASS 15 first cable is physically usable after teaching
+PASS 16 first and second visits need no death to unlock advice
+PASS 17 physical support inside capsule survives former outer-ray rejection
+PASS 18 confirmed floor recovers stale Falling presentation without teleport
+PASS 19 new advice defers actual airborne manoeuvre
+PASS 20 pending protection is bounded, not indefinite invulnerability
+GENERATED CHAIN jumps=6 contacts=-1,1,-1,1,-1,1 state=Running local=(-0.80, 0.04, 32.64)
+PASS 21 three physical wall jumps alternate A-B-A in generated module
+PASS 22 wall chain reaches actual safe landing platform
+PASS 23 repeat tutorial restores identical new recipe without regeneration
+PASS 24 actual gameplay active
+PASS 25 Practice profile remains valid without teaching overrides seed=1 difficulty=0.15
+PASS 26 actual gameplay active
+PASS 27 Practice profile remains valid without teaching overrides seed=1 difficulty=0.8
+PASS 28 actual gameplay active
+PASS 29 Practice profile remains valid without teaching overrides seed=42 difficulty=0.15
+PASS 30 actual gameplay active
+PASS 31 Practice profile remains valid without teaching overrides seed=42 difficulty=0.8
+PASS 32 actual gameplay active
+PASS 33 Practice profile remains valid without teaching overrides seed=251106 difficulty=0.15
+PASS 34 actual gameplay active
+PASS 35 Practice profile remains valid without teaching overrides seed=251106 difficulty=0.8
+PASS 36 integrated Phase11 run without console exceptions
+PASS COMPLETE finished checks=36 errors=0

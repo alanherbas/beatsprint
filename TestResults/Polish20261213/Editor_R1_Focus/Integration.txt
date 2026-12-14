@@ -1,0 +1,12 @@
+PASS 1 Editor resolves the same 21-song / 15-level source catalogue
+PASS 2 Editor packaged Legacy selector exposes all 15 entries
+PHYSICS QA uses controlled input-state injection into the ordinary motor, no collider/trajectory changes. Native key bindings remain a human acceptance item.
+PASS 3 original AAC/M4A fixture available
+PASS 4 M4A real Windows decoder creates complete PCM/AudioClip
+PASS 5 AAC negotiated sample rate/channels match encoded source
+PASS 6 M4A individual import and BPM analysis
+PASS 7 AAC decoded PCM feeds existing BPM detector
+FAIL System.Exception: M4A preview actually playing
+  at Beatsprint.Game.Phase093bVerification.Need (System.Boolean value, System.String text) [0x0003c] in C:\Users\HP\OneDrive\Documentos\Unity Projects\Beatsprint\Assets\_Beatsprint\Scripts\Game\Phase093bVerification.cs:13 
+  at Beatsprint.Game.Phase093bVerification+<Work>d__26.MoveNext () [0x00431] in C:\Users\HP\OneDrive\Documentos\Unity Projects\Beatsprint\Assets\_Beatsprint\Scripts\Game\Phase093bVerification.cs:26 
+  at Beatsprint.Game.Phase093bVerification+<Safe>d__20.MoveNext () [0x00044] in C:\Users\HP\OneDrive\Documentos\Unity Projects\Beatsprint\Assets\_Beatsprint\Scripts\Game\Phase093bVerification.cs:12  assertions=7 errors=0

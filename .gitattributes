@@ -15,3 +15,6 @@ Assets/_Beatsprint/ThirdParty/**/License.txt whitespace=-blank-at-eol,-blank-at-
 *.wav -text
 Content/Audio/** filter=lfs diff=lfs merge=lfs -text
 Assets/_Beatsprint/Audio/Music/freak_it.wav filter=lfs diff=lfs merge=lfs -text
+
+# Preserve generated Unity QA stack traces byte for byte; source whitespace checks remain enabled.
+TestResults/Polish20261213/**/*.txt whitespace=-blank-at-eol,-blank-at-eof

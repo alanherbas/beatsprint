@@ -1,0 +1,41 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+Closure critical: real Windows destination transition, native audio, skin bounds and contextual pause. Isolated profile, listener muted. Definitive Acid price awaits author.
+PASS 1 first Legacy launch accepted
+PASS 2 destination resolved before first loading frame
+PASS 3 actual gameplay active
+PASS 4 functional control Siguiente nivel
+PASS 5 next-level loading resolves destination N+1, never previous result
+PASS 6 actual loading canvas displays next title and artist
+PASS 7 actual loading has destination album cover
+PASS 8 actual gameplay active
+PASS 9 one immutable snapshot shared through async load and gameplay
+PASS 10 player and conductor use same destination metadata
+PASS 11 functional control Volver a Legacy
+PASS 12 pause returns to Legacy selector and current selection
+PASS 13 contextual return has no overlapping music
+PASS 14 next unavailable level remains locked
+PASS 15 defined locked Legacy entries are labeled Bloqueado
+PASS 16 appearance swap idempotent bunnybot
+PASS 17 no avatar-attached orbit bunnybot
+PASS 18 no giant residual render bounds bunnybot
+PASS 19 approved shared mesh preserved bunnybot
+PASS 20 appearance swap idempotent aero
+PASS 21 no avatar-attached orbit aero
+PASS 22 no giant residual render bounds aero
+PASS 23 approved shared mesh preserved aero
+PASS 24 appearance swap idempotent bubblegum
+PASS 25 no avatar-attached orbit bubblegum
+PASS 26 no giant residual render bounds bubblegum
+PASS 27 approved shared mesh preserved bubblegum
+PASS 28 appearance swap idempotent acid
+PASS 29 no avatar-attached orbit acid
+PASS 30 no giant residual render bounds acid
+PASS 31 approved shared mesh preserved acid
+PASS 32 Acid has bright pearl base and glossy surface
+PASS 33 fresh save never grants Acid free
+PASS 34 insufficient NOVAS deny paid Acid (fixture price, not product price)
+PASS 35 paid cosmetic debited once
+PASS 36 duplicate purchase cannot charge again
+PASS 37 paid cosmetic selection survives save reload
+PASS 38 critical closure without runtime exceptions
+PASS COMPLETE finished checks=38 errors=0

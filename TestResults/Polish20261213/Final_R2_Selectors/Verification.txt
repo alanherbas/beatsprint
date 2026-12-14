@@ -1,0 +1,21 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+INTERACTION actual application focus=True
+PASS 1 wheel selection never auto launches a mode
+PASS 2 wheel selection never auto launches a mode
+PASS 3 wheel selection never auto launches a mode
+PASS 4 wheel selection never auto launches a mode
+PASS 5 tutorial has one context-aware start action
+PASS 6 each visible track has a real three-line drag handle
+PASS 7 drag event inserts track at target without loss or duplication
+PASS 8 drag order persists through fresh save reload
+PASS 9 song chooser keeps recycling and uses actual checkboxes
+PASS 10 song chooser replaces prototype bracket labels
+PASS 11 Play does not modify selection
+PASS 12 thirty-second sample loops from its own beginning
+PASS 13 focus loss suspends preview
+PASS 14 focus return restores selected preview instead of stacking menu
+PASS 15 same row control stops its preview
+PASS 16 ZIP selector reuses the same rich music-row component
+PASS 17 leaving chooser releases preview
+PASS 18 selector and playlist polish no runtime errors
+PASS COMPLETE finished checks=18 errors=0

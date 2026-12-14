@@ -1,0 +1,22 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+PASS 1 mini player hidden under cinematic song panel
+PASS 2 actual gameplay active
+INTRO seconds=4.217160 configured=4.4
+PASS 3 cinematic reading interval increased before countdown
+PASS 4 intro and countdown did not consume song budget
+PASS 5 mini player fades in only after gameplay starts
+PASS 6 musical edge and styled countdown bound to actual session
+PASS 7 deterministic combined skyline adds depth without collisions
+PASS 8 night rim shader follows actual environment
+PASS 9 Bubblegum and Acid affect distinct live world palettes
+PASS 10 result recorded once before celebration
+PASS 11 celebration keeps song briefly and blocks death/reward duplication
+PASS 12 transport ends before results action layer
+PASS 13 development calibration retained
+PASS 14 calibrator exposes numeric signed offset
+PASS 15 full-track calibration seeking uses real audio samples
+PASS 16 development override applies without rewriting shipped metadata
+PASS 17 calibration JSON export preserved
+PASS 18 calibrator close releases its playback ownership
+PASS 19 polish experience no runtime exceptions
+PASS COMPLETE finished checks=19 errors=0

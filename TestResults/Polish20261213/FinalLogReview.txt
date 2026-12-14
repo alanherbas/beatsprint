@@ -1,0 +1,5 @@
+﻿Packaged Player logs scanned=4
+Critical exception/error prefixes=
+0
+All four QA reports PASS/errors=0. Audio muted; no human listening approval.
+Runtime DLL matches QA build SHA256 A74B3ACAC6230B9AEFCD955C5649BD166DBE23AAF85B7B2B14A20AA8BD1E5C08
