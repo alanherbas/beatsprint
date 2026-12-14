@@ -14,6 +14,7 @@ public sealed class ParkourSession : MonoBehaviour {
  public ParkourSettings settings;public ParkourMotor motor;public ParkourInput input;public BeatClock clock;public MusicTrackData song;
  public ParkourProgress progress;public ChaseZoneController chase;public ParkourOrbitCamera view;public Transform spawn;
  public ParkourRetryMusic retryMusic=ParkourRetryMusic.ResumeCheckpointTime;
+ public bool KeepVictoryTransport {get;set;}
  public bool captureMouse=true;public bool InstructionOpen {get;set;}public Func<bool> CompletionGuard {get;set;}
  public MusicDeadlineController deadline;
  public ParkourRunState State {get;private set;}
@@ -42,7 +43,7 @@ public sealed class ParkourSession : MonoBehaviour {
  void Update() {if(InIntro)return;
   if(TutorialReading&&repeatBase>0)clock.RepeatPlaybackUntil=repeatBase+TutorialTimeCredit;
   if(input.PausePressed && !InstructionOpen && State!=ParkourRunState.Finished&&State!=ParkourRunState.GameOver) SetPaused(!Paused);
-  if(input.RestartPressed && (State==ParkourRunState.Finished||State==ParkourRunState.GameOver)) RestartLevel();
+  if(input.RestartPressed && !(KeepVictoryTransport&&State==ParkourRunState.Finished&&clock.IsPlaying) && (State==ParkourRunState.Finished||State==ParkourRunState.GameOver)) RestartLevel();
   if(Paused) return;
   if(State==ParkourRunState.Countdown && clock.IsPlaying) State=ParkourRunState.Active;
   if(State==ParkourRunState.Dying) {deathTimer-=Time.deltaTime;if(deathTimer<=0) BeginAttempt();}
@@ -80,7 +81,7 @@ public sealed class ParkourSession : MonoBehaviour {
  public ParkourFinishDetector finishDetector {get;internal set;}
  public void Win(){if(finishDetector){finishDetector.CheckCurrent();return;}if(!ControlsAllowed||progress.Distance<progress.route.Length-3)return;RegisterArrival(clock.MusicTime);}
  public bool RegisterArrival(double songTime){if(State!=ParkourRunState.Active||Paused||!clock||!clock.IsPlaying)return false;if(CompletionGuard!=null&&!CompletionGuard())return false;if(deadline&&deadline.Enabled){if(!MusicDeadlineController.ArrivalIsValid(songTime-TutorialTimeCredit,deadline.Limit)||deadline.State==MusicDeadlineState.GameOver||deadline.State==MusicDeadlineState.Victory)return false;deadline.RequestFinish(songTime);}else CommitVictory();return true;}
- internal void CommitVictory(){if(State!=ParkourRunState.Active)return;State=ParkourRunState.Finished;motor.Lock(ParkourMotionState.Grounded);clock.Stop(BeatClock.MusicState.Finished);CursorState();Finished?.Invoke();}
+ internal void CommitVictory(){if(State!=ParkourRunState.Active)return;State=ParkourRunState.Finished;motor.Lock(ParkourMotionState.Grounded);if(!KeepVictoryTransport)clock.Stop(BeatClock.MusicState.Finished);CursorState();Finished?.Invoke();}
  public bool ResumeTutorial(ParkourCheckpointSnapshot snapshot,bool rehearsal=false){if((rehearsal?CompletionGuard==null||State!=ParkourRunState.Active:State!=ParkourRunState.Countdown||Attempts!=1)||snapshot.routeDistance<0||snapshot.routeDistance>=progress.route.Length||!motor.CanOccupy(snapshot.position,settings.standingHeight))return false;if(!Physics.Raycast(snapshot.position+Vector3.up*.2f,Vector3.down,out var hit,.7f,settings.environmentMask,QueryTriggerInteraction.Ignore)||hit.normal.y<.7f)return false;Checkpoint=snapshot;activated.Clear();activated.Add(snapshot.index);if(!rehearsal)Attempts--;BeginAttempt();return true;}
  public void RestartLevel() {activated.Clear();Checkpoint=new ParkourCheckpointSnapshot {position=spawn.position,rotation=spawn.rotation,routeDistance=0,leadDistance=settings.initialLeadDistance,index=0,label="Start"};BeginAttempt();}
  public void RetryCheckpoint() {if(State==ParkourRunState.GameOver&&deadline&&deadline.fullRestartOnTimeout)RestartLevel();else if(State==ParkourRunState.Dying) BeginAttempt();}
