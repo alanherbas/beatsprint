@@ -1,0 +1,12 @@
+Unity=6000.5.5f1 CPU=Intel(R) Core(TM) Ultra 9 275HX GPU=NVIDIA GeForce RTX 5080 Laptop GPU; muted automated audio, no human audibility assertion
+INTERACTION actual application focus=True
+PASS 1 actual gameplay active
+PASS 2 day hides only auxiliary lamp sphere renderers
+PASS 3 actual night drives shader emission
+PASS 4 approved character renderer present for night checks
+PASS 5 bounded night silhouette bunnybot
+PASS 6 bounded night silhouette aero
+PASS 7 bounded night silhouette bubblegum
+PASS 8 bounded night silhouette acid
+PASS 9 night rendering no runtime errors
+PASS COMPLETE finished checks=9 errors=0

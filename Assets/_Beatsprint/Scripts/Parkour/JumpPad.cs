@@ -25,6 +25,6 @@ public sealed class JumpPad : MonoBehaviour {
   if(!motor.advanced.TryPad(this,direction*Mathf.Min(launchSpeed,horizontalImpulse),verticalImpulse,cooldown))return false;
   session=motor.session;envelope=1;return true;
  }
- void LateUpdate(){if(!visualRoot||session&&session.Paused)return;if(session&&session.State!=ParkourRunState.Active)envelope=0;envelope=Mathf.MoveTowards(envelope,0,Time.deltaTime*4);visualRoot.localScale=rest*(1+envelope*visualPulseStrength);if(surface){surface.GetPropertyBlock(glow);glow.SetColor("_EmissionColor",new Color(.5f,1,.03f)*(.3f+Shader.GetGlobalFloat("_BSNightAmount")+envelope*2));surface.SetPropertyBlock(glow);}}
+ void LateUpdate(){if(!visualRoot||session&&session.Paused)return;if(session&&session.State!=ParkourRunState.Active)envelope=0;envelope=Mathf.MoveTowards(envelope,0,Time.deltaTime*4);visualRoot.localScale=rest*(1+envelope*visualPulseStrength);if(surface){surface.GetPropertyBlock(glow);glow.SetColor("_BaseColor",new Color(.5f,1,.03f));glow.SetColor("_EmissionColor",new Color(.5f,1,.03f)*(.5f+Shader.GetGlobalFloat("_BSNightAmount")*4+envelope*2));surface.SetPropertyBlock(glow);}}
 }
 }
