@@ -15,7 +15,7 @@ namespace Beatsprint.Game {
 public sealed class PreviewAudio {public AudioClip clip;public string hash,error;public PreviewTimings timings=new PreviewTimings();}
 // One bounded fragment, no catalogue preload and no analysis. Unity APIs stay on main thread.
 public static class PreviewAudioLoader {
- const int Version=1;const float Seconds=20;
+ const int Version=2;const float Seconds=32;
  [Serializable] sealed class Identity {public long length,ticks;public string hash;}
  sealed class Pcm {public float[] samples;public int frames,channels,rate;public string hash;public bool identityHit,pcmHit,fragmentHit,native;public double identityMs,cacheMs,readDecodeMs;}
  public static IEnumerator Load(string path,string root,float start,PreviewAudio result,CancellationToken token){

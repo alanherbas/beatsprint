@@ -14,6 +14,9 @@ El GDD describe el diseño deseado; los informes y el código describen el estad
 
 ## Organización
 
+- [Calibrador musical: abrir, ajustar, guardar y aprobar](CALIBRADOR_MUSICAL.md).
+
+- [Punto de reanudación del pulido](RETOMAR_PULIDO_20261213.md).
 - [Pulido final 13.12.2026: etapas, QA y calibración pendiente](PULIDO_20261213.md).
 
 - [Cierre maestro 12.12.2026: subfases, Git y QA](CIERRE_MAESTRO_20261212.md).

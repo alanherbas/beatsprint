@@ -18,7 +18,7 @@ namespace Beatsprint.Game {
   root=Environment.GetEnvironmentVariable("BEATSPRINT_TEST_SAVE")??root;
  #endif
   if(StandaloneVerification.Enabled||Phase082StandaloneVerification.Enabled)root=StandaloneVerification.SaveRoot;
-  gameObject.AddComponent<DeveloperPresentation>();Saves=new SaveService(root);DemoPackage.Seed(Saves);Progression=new ProgressionService(Saves);Imports=gameObject.AddComponent<MusicImportQueue>();Imports.Initialize(this);gameObject.AddComponent<ScreenPresentation>();gameObject.AddComponent<LevelLoadingPresentation>();ApplyDisplay();StartCoroutine(LoadShellPackage());}
+  gameObject.AddComponent<DeveloperPresentation>();Saves=new SaveService(root);DemoPackage.Seed(Saves);if(!GetComponent<MusicCalibrationScreen>())gameObject.AddComponent<MusicCalibrationScreen>();Progression=new ProgressionService(Saves);Imports=gameObject.AddComponent<MusicImportQueue>();Imports.Initialize(this);gameObject.AddComponent<ScreenPresentation>();gameObject.AddComponent<LevelLoadingPresentation>();ApplyDisplay();StartCoroutine(LoadShellPackage());}
  public void DismissStatus(){if(!Busy)Status="";}
  public void ApplyDisplay()=>ScreenPresentation.Apply(Saves.Data.options);
  public bool Launch(GameLevel level,bool preview=false){if(Busy||!level)return false;if(level.mode==GameMode.Legacy&&DemoPackage.HasLegacy(level.number)&&(!DemoPackage.LoadedLegacyTrack||DemoPackage.LoadedLegacyNumber!=level.number||Math.Abs(DemoPackage.LoadedLegacyTrack.Bpm-LevelDestination.ForLegacy(level,DemoPackage.Entry(level.number)).Bpm)>.001||Math.Abs(DemoPackage.LoadedLegacyTrack.BeatOffsetSeconds-LevelDestination.ForLegacy(level,DemoPackage.Entry(level.number)).Offset)>.0001)){if(!Progression.Unlocked(level)||loadingDemoLegacy)return false;StartCoroutine(PreparePackagedLegacy(level));return true;}if(DemoPackage.Available&&level.mode==GameMode.Legacy&&level.number==1&&!DemoPackage.LegacyTrack){if(!Progression.Unlocked(level)||loadingDemoLegacy)return false;StartCoroutine(PrepareDemoLegacy(level));return true;}if(!DemoBuildProfile.CanOffer(level)){Status="Próximamente";return false;}bool demoLegacy=DemoBuildProfile.IsClassDemo&&level.mode==GameMode.Legacy&&(level.number==1||DemoPackage.HasLegacy(level.number));if(demoLegacy)preview=true;if(!Progression.Unlocked(level))return false;if(preview&&!Debug.isDebugBuild&&!StandaloneVerification.Enabled&&!demoLegacy){Status="La prueba provisional está disponible en desarrollo.";return false;}if(level.mode==GameMode.Legacy&&!level.OfficialAudio&&!preview&&!DemoPackage.HasLegacy(level.number)){Status="Canción pendiente. Usa la prueba de desarrollo claramente identificada.";return false;}
@@ -61,7 +61,7 @@ UnityEditor.EditorApplication.isPlaying=false;
 Application.Quit();
 #endif
 }
- void OnApplicationPause(bool value){if(value){StopEditPreview();Saves?.Save();}}void OnApplicationQuit(){StopEditPreview();Saves?.Save();}
+ void OnApplicationPause(bool value){OnApplicationFocus(!value);if(value)Saves?.Save();}void OnApplicationQuit(){StopEditPreview();Saves?.Save();}
  [Serializable]sealed class CachedRecipe {public string source,json;public float chaseBlend=.4f,manoeuvreBudget=3.5f;}
 }
 }

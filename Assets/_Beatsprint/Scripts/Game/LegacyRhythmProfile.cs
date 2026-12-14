@@ -14,8 +14,8 @@ public sealed class LegacyRhythmProfile:ScriptableObject {
  public static void Resolve(int number,float fallbackBpm,float fallbackOffset,out float bpm,out float offset){
   bpm=fallbackBpm;offset=fallbackOffset;if(!cached)cached=Resources.Load<LegacyRhythmProfile>("LegacyRhythm");if(!cached)return;
   var e=Array.Find(cached.tracks,x=>x!=null&&x.enabled&&x.level==number);
-  if(e==null||!float.IsFinite(e.bpm)||e.bpm<30||e.bpm>300||!float.IsFinite(e.offsetMs))return;
-  bpm=e.bpm;offset=e.offsetMs*.001f;
+  if(e==null||!float.IsFinite(e.bpm)||e.bpm<30||e.bpm>300||!float.IsFinite(e.offsetMs)){RhythmCalibrationStore.Resolve(RhythmCalibrationStore.LegacyId(number),ref bpm,ref offset);return;}
+  bpm=e.bpm;offset=e.offsetMs*.001f;RhythmCalibrationStore.Resolve(RhythmCalibrationStore.LegacyId(number),ref bpm,ref offset);
  }
 }
 }

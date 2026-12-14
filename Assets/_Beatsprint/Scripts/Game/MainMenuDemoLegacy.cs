@@ -9,8 +9,8 @@ public sealed partial class MainMenuUI {
   GameUI.Text(page,available?(track?.artist??"Audio de desarrollo"):"",1160,625,650,42,26);
   PreviewNowPlaying.Create(page,1160,675,650);
   var recordDetail=flow.Saves.Data.Record(item.id+(DemoPackage.HasLegacy(item.number)?"":".preview"));
-  string state=!available?"Próximamente":!unlocked?"Bloqueado · Completa el tutorial y el nivel anterior.":recordDetail.mastered||recordDetail.previewMastered?"MASTERED · NOVAS "+recordDetail.bestNovas:recordDetail.completed||recordDetail.previewCompleted?"Completado · Mejor estilo "+Mathf.Max(recordDetail.bestStyle,recordDetail.previewBestStyle):"Sin jugar · Llega a la meta antes de que acabe la canción.";
-  GameUI.Text(page,state,1160,725,650,55,23);var play=GameUI.Button(page,available?"Jugar":"Próximamente",1160,805,650,80,()=>flow.Launch(item,true),available?GameUI.Cyan:Color.white);play.interactable=available&&unlocked;
+  string state=!available?"Próximamente":!unlocked?"Bloqueado · Completa el tutorial y el nivel anterior.":recordDetail.mastered||recordDetail.previewMastered?"MASTERED · NOVAS "+recordDetail.bestNovas:recordDetail.completed||recordDetail.previewCompleted?"Completado · Mejor estilo "+Mathf.Max(recordDetail.bestStyle,recordDetail.previewBestStyle):"Pendiente · Llega a la meta antes de que acabe la canción.";
+  if(recordDetail.completed||recordDetail.previewCompleted){int total=recordDetail.bestTotalNovas>0?recordDetail.bestTotalNovas:recordDetail.lastRun?.totalNovas??0;state+="\n<b>Mejor:</b> NOVAS "+recordDetail.bestNovas+" / "+(total>0?total.ToString():"—")+" · STYLE "+Mathf.Max(recordDetail.bestStyle,recordDetail.previewBestStyle)+" · "+recordDetail.bestRank;if(recordDetail.lastRun!=null)state+="\nÚltima: "+(recordDetail.lastRun.victory?"Completado":"No completado")+" · STYLE "+recordDetail.lastRun.style;}GameUI.Text(page,state,1160,735,650,95,21);var play=GameUI.Button(page,available?"Jugar":"Próximamente",1160,850,650,80,()=>flow.Launch(item,true),available?GameUI.Cyan:Color.white);play.interactable=available&&unlocked;
  }
 }
 }
