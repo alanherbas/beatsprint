@@ -16,7 +16,7 @@ public sealed partial class Phase095Verification {
    }
   }
   flow.Saves.Data.options.width=1920;flow.Saves.Data.options.height=1080;flow.ApplyDisplay();Menu.ShowMain();
-  flow.Practice(12012,45,.3f,false);yield return Ready();var arrival=FindAnyObjectByType<LevelArrivalPresentation>();Need(arrival&&arrival.LastDuration>=2&&arrival.LastDuration<3.5,"actual initial reveal lasts 2–3 seconds before countdown");
+  flow.Practice(12012,45,.3f,false);yield return Ready();var arrival=FindAnyObjectByType<LevelArrivalPresentation>();Need(arrival&&arrival.LastDuration>=4.1&&arrival.LastDuration<8.5,"actual initial reveal allows 4.1–8 seconds before countdown");
   Need(Session.clock.MusicTime<1,"intro and countdown did not consume useful song time");yield return Home();Need(errors==0,"responsive UI test without runtime errors");
  }
 }

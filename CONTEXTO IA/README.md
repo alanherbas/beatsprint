@@ -14,6 +14,7 @@ El GDD describe el diseño deseado; los informes y el código describen el estad
 
 ## Organización
 
+- [QA del pulido, ajustes y checklist manual](QA_PULIDO_20261213.md).
 - [Calibrador musical: abrir, ajustar, guardar y aprobar](CALIBRADOR_MUSICAL.md).
 
 - [Punto de reanudación del pulido](RETOMAR_PULIDO_20261213.md).
